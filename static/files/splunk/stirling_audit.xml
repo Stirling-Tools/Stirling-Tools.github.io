@@ -15,7 +15,7 @@
     <panel>
       <title>Failed logins by source IP</title>
       <table>
-        <search><query>index=stirling_audit event_type=USER_LOGIN action=failure | stats count as attempts latest(_time) as last_seen by src | eval last_seen=strftime(last_seen,"%F %T") | sort - attempts</query><earliest>-24h</earliest><latest>now</latest></search>
+        <search><query>index=stirling_audit event_type IN (USER_LOGIN, USER_FAILED_LOGIN) action=failure | stats count as attempts latest(_time) as last_seen by src | eval last_seen=strftime(last_seen,"%F %T") | sort - attempts</query><earliest>-24h</earliest><latest>now</latest></search>
       </table>
     </panel>
     <panel>

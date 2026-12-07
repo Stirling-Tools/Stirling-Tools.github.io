@@ -192,7 +192,7 @@ Field names follow Splunk's Common Information Model where one fits, so `user`, 
 | `action` | `failure` | `success`, `failure` or `unknown` |
 | `app` | `Stirling-PDF` | Always `Stirling-PDF` |
 | `node` | `stirling-web-1` | The Stirling PDF instance that recorded it. See [Several instances](#several-instances) |
-| `user` | `admin` | The account. For a sign-in, the username that was tried, even if it doesn't exist |
+| `user` | `admin` | The account. For a sign-in through the login page, the username that was tried, even if it doesn't exist |
 | `src` | `203.0.113.50` | Client IP address. Behind a proxy, see the note in [Fail2Ban](./Fail2Ban.md) |
 | `origin` | `WEB` | Where the request came from, such as `WEB`, `API` or `SYSTEM` |
 | `request_id` | `8c74a48c-…` | Matches `requestId` on application log lines from the same request |
@@ -203,14 +203,14 @@ Field names follow Splunk's Common Information Model where one fits, so `user`, 
 | `duration_ms` | `213` | How long the operation took |
 | `details` | `{"source":"AI","files":[…]}` | Everything else the event carries. `details.source` says what ran a tool: `WEB` for a person, `AUTOMATION`, `AI`, `API` or `SYSTEM`. Also file names and sizes |
 
-Secrets such as passwords and tokens are masked before an event is written.
+Values stored under names that mark them as secrets, such as passwords, passphrases, tokens, API keys, client secrets and one-time codes, are replaced with `********` before an event is written, as is the value of a secret setting such as the licence key. Uploaded files are recorded by name and size only. Masking goes by name, so a secret sent under an ordinary name is not masked: keep the audit level at 2 or below unless you need the request details level 3 records.
 
 ## Searches
 
-Failed sign-ins by IP address:
+Failed sign-ins by IP address. Sign-ins through the login page are `USER_LOGIN` events; sign-ins through a single sign-on provider that fail are `USER_FAILED_LOGIN` events, which have no `user`:
 
 ```
-index=stirling_audit event_type=USER_LOGIN action=failure
+index=stirling_audit event_type IN (USER_LOGIN, USER_FAILED_LOGIN) action=failure
 | stats count as attempts values(user) as users_tried latest(_time) as last_seen by src
 | convert ctime(last_seen)
 | sort - attempts
