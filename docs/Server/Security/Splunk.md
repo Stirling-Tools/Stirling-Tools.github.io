@@ -174,6 +174,30 @@ Up to 1 GB of rotated audit files and 256 MB of rotated application logs are kep
 
 If you use Docker's `splunk` logging driver, use the non-blocking settings in [Docker logging driver](#docker-logging-driver).
 
+## Reading logs on the server
+
+If Splunk or the network is down, nothing is lost: Stirling PDF keeps writing `info.log` and `audit.log` to disk, and the forwarder sends what it missed once it can reach Splunk again, provided that is within the time covered in [Busy servers](#busy-servers).
+
+To read JSON logs on the server meanwhile, pipe them through [jq](https://jqlang.org/) to get one readable line per entry. Lines that aren't JSON, such as the startup lines, are printed as they are:
+
+```bash
+tail -f logs/info.log | jq -rR '. as $line | try (fromjson | "\(.["@timestamp"]) \(.log.level) \(.log.logger) \(.message)") catch $line'
+```
+
+For a container, read its console output on the Docker host instead: replace `tail -f logs/info.log` with `docker logs -f stirling-pdf 2>&1`.
+
+Only warnings and errors, with stack traces:
+
+```bash
+jq -rR 'fromjson? | select(.log.level == "WARN" or .log.level == "ERROR") | "\(.["@timestamp"]) \(.log.level) \(.message)" + (if .error.stack_trace then "\n" + .error.stack_trace else "" end)' logs/info.log
+```
+
+Everything logged for one request, using the `request_id` from an audit event:
+
+```bash
+jq -rR --arg id "REQUEST_ID" 'fromjson? | select(.requestId == $id) | "\(.["@timestamp"]) \(.log.level) \(.message)"' logs/info.log
+```
+
 ## Audit event fields
 
 ```json
