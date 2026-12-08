@@ -365,6 +365,7 @@ export function renderPage({ page, bodyHtml, spaces, prev, next, headings, siteU
 ${navbar()}
 <div class="layout">
 ${sidebarHtml(spaces, page)}
+<div class="page-panel">
 <main class="content" id="content">
   <article class="doc">
     ${articleInner({ page, bodyHtml, editUrl, spaces })}
@@ -372,6 +373,7 @@ ${sidebarHtml(spaces, page)}
   ${pagerHtml(prev, next)}
 </main>
 ${tocHtml(headings)}
+</div>
 </div>
 ${footerHtml()}
 <div class="sidebar-backdrop"></div>
@@ -386,6 +388,7 @@ export function render404({ spaces, siteUrl }) {
 ${navbar()}
 <div class="layout">
 ${sidebarHtml(spaces, null)}
+<div class="page-panel">
 <main class="content">
   <article class="doc notfound">
     <h1>Page not found</h1>
@@ -393,6 +396,7 @@ ${sidebarHtml(spaces, null)}
   </article>
 </main>
 <aside class="toc"></aside>
+</div>
 </div>
 ${footerHtml()}
 <div class="sidebar-backdrop"></div>

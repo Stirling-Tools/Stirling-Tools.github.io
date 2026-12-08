@@ -1,31 +1,45 @@
-/* Design mirrored from the Stirling portal "Developer docs" surface
-   (frontend/editor/src/portal/views/DeveloperDocs.css) with its token values
-   inlined, since this site has no runtime theme system. */
+/* Design mirrored from the Stirling PDF portal "Developer docs" surface
+   (frontend/src/editor/core/components/docs/DeveloperDocs.css), with the
+   light and midnight token values from frontend/src/editor/core/theme/colors.css
+   inlined, since this site has no runtime theme system.
 
+   The *-text tokens are the colours to use for text: --c-primary, --c-warning
+   and the rest are tuned for icons and borders and are too light to read as
+   text on the light theme. */
 :root {
-  --c-bg: #f5f4f1;
+  --c-bg: #f5f4f1;            /* paper */
   --c-bg-raised: #ffffff;
-  --c-surface: #fbfaf8;
-  --c-bg-subtle: #efede8;
-  --c-hover: #ecebe6;
-  --c-code-bg: #f0eee9;
-  --c-text: #292524;
-  --c-text-muted: #57534e;
-  --c-text-subtle: #6f6a64;
-  --c-border-subtle: #e2dfd8;
+  --c-surface: #fafafa;       /* snow */
+  --c-bg-subtle: #f0f0f0;     /* surface-sunken */
+  --c-hover: #f9fafb;         /* gray-50 */
+  --c-active: #f3f4f6;        /* gray-100 */
+  --c-code-bg: #f0f0f0;
+  --c-text: #373530;          /* ink */
+  --c-text-muted: #4b5563;    /* gray-600 */
+  --c-text-subtle: #5d636d;   /* gray-550 */
+  --c-border-subtle: #e5e7eb; /* gray-200 */
   --c-primary: #3b82f6;
   --c-primary-hover: #2563eb;
+  --c-accent-text: #1d4ed8;
   --c-brand: #af3434;
   --c-success: #16a34a;
+  --c-success-text: #15803d;
   --c-danger: #dc2626;
+  --c-danger-text: #b91c1c;
   --c-warning: #d97706;
+  --c-warning-text: #b45309;
   --radius-sm: 4px;
   --radius-md: 8px;
   --radius-lg: 12px;
+  --radius-panel: 0.625rem;
   --radius-pill: 9999px;
   --motion-fast: 0.15s ease;
   --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
   --font-mono: "SF Mono", "Fira Code", Menlo, Consolas, "DejaVu Sans Mono", monospace;
+  /* Reading text sits on white panels over the paper canvas, as in the app. */
+  --c-panel: #ffffff;
+  --c-panel-border: var(--c-border-subtle);
+  --panel-gap: 0.75rem;
   --navbar-h: 4.625rem;
 }
 
@@ -35,6 +49,10 @@
   --c-surface: #1a1a1d;
   --c-bg-subtle: #1f1f23;
   --c-hover: #232327;
+  --c-active: #232327;
+  /* Dark mode keeps its flat layout: panels blend into the canvas. */
+  --c-panel: transparent;
+  --c-panel-border: transparent;
   --c-code-bg: #1c1c1f;
   --c-text: #fafafa;
   --c-text-muted: #a1a1aa;
@@ -42,15 +60,19 @@
   --c-border-subtle: rgba(255, 255, 255, 0.07);
   --c-primary: #3b82f6;
   --c-primary-hover: #1d4ed8;
+  --c-accent-text: #3b82f6;
   --c-danger: #ef4444;
+  --c-danger-text: #ef4444;
   --c-warning: #f59e0b;
+  --c-warning-text: #f59e0b;
   --c-success: #22c55e;
+  --c-success-text: #22c55e;
 }
 
 * { box-sizing: border-box; }
 
 /* Theme-aware scrollbars (page + sidebar/toc rails) */
-:root { --scrollbar-thumb: #d6d3cd; --scrollbar-thumb-hover: #a8a29e; }
+:root { --scrollbar-thumb: #d1d5db; --scrollbar-thumb-hover: #9ca3af; }
 [data-theme="dark"] { --scrollbar-thumb: #3f3f46; --scrollbar-thumb-hover: #52525b; }
 html { scrollbar-color: var(--scrollbar-thumb) transparent; }
 ::-webkit-scrollbar { width: 10px; height: 10px; }
@@ -428,27 +450,47 @@ body {
 
 /* ── Layout: sidebar / content / toc ─────────────────────────────────────── */
 
+/* The sidebar and the page (article + ToC) are separate panels on the canvas. */
 .layout {
   display: grid;
-  grid-template-columns: 17rem minmax(0, 1fr) 15rem;
+  grid-template-columns: 17rem minmax(0, 1fr);
+  gap: var(--panel-gap);
   max-width: 100rem;
   margin: 0 auto;
+  padding: var(--panel-gap);
 }
 /* Align the sidebar edge with the navbar brand on wide screens. */
 @media (min-width: 90rem) {
-  .layout { padding: 0 60px; }
+  .layout { padding: var(--panel-gap) 60px; }
 }
+
+.page-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 15rem;
+  min-width: 0;
+  background: var(--c-panel);
+  border: 1px solid var(--c-panel-border);
+  border-radius: var(--radius-panel);
+}
+body[data-layout="home"] .page-panel { grid-template-columns: minmax(0, 1fr); }
 
 /* ── Left nav ────────────────────────────────────────────────────────────── */
 
 .sidebar {
   position: sticky;
-  top: var(--navbar-h);
-  height: calc(100vh - var(--navbar-h));
+  top: calc(var(--navbar-h) + var(--panel-gap));
+  height: calc(100vh - var(--navbar-h) - 2 * var(--panel-gap));
   overflow-y: auto;
-  border-right: 1px solid var(--c-border-subtle);
+  background: var(--c-panel);
+  border: 1px solid var(--c-panel-border);
+  border-radius: var(--radius-panel);
   padding: 1.25rem 0 2rem;
   scrollbar-width: thin;
+}
+/* Without visible panels, keep the rule between the sidebar and the page. */
+[data-theme="dark"] .sidebar {
+  border-radius: 0;
+  border-right-color: var(--c-border-subtle);
 }
 
 .sidebar-search { padding: 0 0.75rem 0.75rem; }
@@ -480,7 +522,7 @@ body {
 }
 .space-home:hover { background: var(--c-hover); color: var(--c-text); }
 .space-home:focus-visible { outline: 2px solid var(--c-primary); outline-offset: -2px; }
-body[data-layout="home"] .space-home { color: var(--c-text); font-weight: 600; background: var(--c-hover); }
+body[data-layout="home"] .space-home { color: var(--c-text); font-weight: 600; background: var(--c-active); }
 .space-head {
   display: flex;
   align-items: center;
@@ -516,7 +558,7 @@ body[data-layout="home"] .space-home .space-icon { color: var(--c-text); }
 .space .side-link.active {
   color: var(--c-text);
   font-weight: 600;
-  background: var(--c-hover);
+  background: var(--c-active);
 }
 .space .side-category { margin-top: 0.1rem; }
 .space .side-cat-label {
@@ -564,7 +606,7 @@ body[data-layout="home"] .space-home .space-icon { color: var(--c-text); }
 .side-link:hover { background: var(--c-hover); color: var(--c-text); }
 .side-link.active {
   background: color-mix(in srgb, var(--c-primary) 12%, var(--c-surface));
-  color: var(--c-primary);
+  color: var(--c-accent-text);
   font-weight: 600;
 }
 
@@ -580,7 +622,7 @@ body[data-layout="home"] .space-home .space-icon { color: var(--c-text); }
   padding: 0.4rem 0.25rem 0.4rem 1rem;
 }
 .side-cat-label:hover { color: var(--c-text-muted); }
-.side-cat-label.active { color: var(--c-primary); background: none; }
+.side-cat-label.active { color: var(--c-accent-text); background: none; }
 
 .side-caret {
   display: inline-flex;
@@ -646,7 +688,7 @@ body { display: flex; flex-direction: column; min-height: 100vh; }
   text-decoration: none;
   transition: color var(--motion-fast), border-color var(--motion-fast);
 }
-.doc a.doc-space:hover { color: var(--c-primary); border-color: var(--c-primary); text-decoration: none; }
+.doc a.doc-space:hover { color: var(--c-accent-text); border-color: var(--c-primary); text-decoration: none; }
 
 
 /* <Badge> pill, e.g. "Login required" after a heading or in a table cell */
@@ -703,13 +745,13 @@ p > .badge:first-child, td > .badge:first-child, li > .badge:first-child { margi
   transition: opacity var(--motion-fast);
 }
 .anchor-heading:hover .anchor-link { opacity: 1; }
-.anchor-link:hover { color: var(--c-primary); }
+.anchor-link:hover { color: var(--c-accent-text); }
 
 .doc p, .doc ul, .doc ol { margin: 0 0 0.875rem; }
 .doc li { margin: 0.25rem 0; }
 .doc li > p { margin-bottom: 0.25rem; }
 
-.doc a { color: var(--c-primary); text-decoration: none; }
+.doc a { color: var(--c-accent-text); text-decoration: none; }
 .doc a:hover { text-decoration: underline; }
 
 .doc code {
@@ -860,6 +902,7 @@ p > .badge:first-child, td > .badge:first-child, li > .badge:first-child { margi
 
 .admonition {
   --adm-color: var(--c-text-subtle);
+  --adm-text: var(--adm-color);
   margin: 0 0 0.875rem;
   padding: 0.75rem 0.875rem;
   border: 1px solid var(--c-border-subtle);
@@ -869,10 +912,10 @@ p > .badge:first-child, td > .badge:first-child, li > .badge:first-child { margi
   font-size: 0.875rem;
 }
 .admonition-note { --adm-color: var(--c-text-subtle); }
-.admonition-info { --adm-color: var(--c-primary); }
-.admonition-tip { --adm-color: var(--c-success); }
-.admonition-warning, .admonition-caution { --adm-color: var(--c-warning); }
-.admonition-danger { --adm-color: var(--c-danger); }
+.admonition-info { --adm-color: var(--c-primary); --adm-text: var(--c-accent-text); }
+.admonition-tip { --adm-color: var(--c-success); --adm-text: var(--c-success-text); }
+.admonition-warning, .admonition-caution { --adm-color: var(--c-warning); --adm-text: var(--c-warning-text); }
+.admonition-danger { --adm-color: var(--c-danger); --adm-text: var(--c-danger-text); }
 
 .admonition-heading {
   display: flex;
@@ -880,7 +923,7 @@ p > .badge:first-child, td > .badge:first-child, li > .badge:first-child { margi
   gap: 0.4rem;
   font-size: 0.875rem;
   font-weight: 600;
-  color: var(--adm-color);
+  color: var(--adm-text);
   margin-bottom: 0.375rem;
 }
 .admonition-content > :last-child { margin-bottom: 0; }
@@ -1015,8 +1058,8 @@ body[data-layout="home"] .doc { max-width: 58rem; }
 
 .toc {
   position: sticky;
-  top: var(--navbar-h);
-  height: calc(100vh - var(--navbar-h));
+  top: calc(var(--navbar-h) + var(--panel-gap));
+  height: calc(100vh - var(--navbar-h) - 2 * var(--panel-gap));
   overflow-y: auto;
   padding: 1.5rem 0.75rem;
   scrollbar-width: thin;
@@ -1051,7 +1094,7 @@ body[data-layout="home"] .doc { max-width: 58rem; }
 .toc-l3 a { padding-left: 1.25rem; font-size: 0.75rem; }
 .toc a:hover { color: var(--c-text); }
 .toc a.active {
-  color: var(--c-primary);
+  color: var(--c-accent-text);
   border-left-color: var(--c-primary);
   font-weight: 600;
 }
@@ -1071,7 +1114,7 @@ body[data-layout="home"] .doc { max-width: 58rem; }
   color: var(--c-text-subtle);
   text-decoration: none;
 }
-.doc-source a:hover { color: var(--c-primary); text-decoration: underline; }
+.doc-source a:hover { color: var(--c-accent-text); text-decoration: underline; }
 
 /* ── Pager ───────────────────────────────────────────────────────────────── */
 
@@ -1098,7 +1141,7 @@ body[data-layout="home"] .doc { max-width: 58rem; }
 .pager-link:hover { border-color: var(--c-text-subtle); }
 .pager-next { text-align: right; }
 .pager-dir { font-size: 0.75rem; color: var(--c-text-subtle); }
-.pager-title { font-size: 0.875rem; font-weight: 600; color: var(--c-primary); }
+.pager-title { font-size: 0.875rem; font-weight: 600; color: var(--c-accent-text); }
 
 /* ── Footer — matches the stirling.com site footer (always dark) ─────────── */
 
@@ -1256,7 +1299,7 @@ body[data-layout="home"] .doc { max-width: 58rem; }
 /* ── Responsive ──────────────────────────────────────────────────────────── */
 
 @media (max-width: 72rem) {
-  .layout { grid-template-columns: 17rem minmax(0, 1fr); }
+  .page-panel { grid-template-columns: minmax(0, 1fr); }
   .toc { display: none; }
 }
 
@@ -1265,7 +1308,9 @@ body[data-layout="home"] .doc { max-width: 58rem; }
 }
 
 @media (max-width: 60rem) {
-  .layout { grid-template-columns: 1fr; }
+  .layout { grid-template-columns: 1fr; padding: 0; gap: 0; }
+  /* Phones: the page panel goes edge to edge. */
+  .page-panel { border-width: 0; border-radius: 0; }
   .menu-toggle { display: inline-flex; }
 
   .sidebar {
@@ -1276,7 +1321,9 @@ body[data-layout="home"] .doc { max-width: 58rem; }
     width: min(20rem, 85vw);
     height: auto;
     background: var(--c-bg-raised);
+    border: 0;
     border-right: 1px solid var(--c-border-subtle);
+    border-radius: 0;
     transform: translateX(-102%);
     transition: transform 0.2s ease;
     z-index: 40;
