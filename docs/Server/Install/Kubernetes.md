@@ -21,7 +21,7 @@ Put your overrides in `values.yaml`. The chart's [default values.yaml](https://g
 
 ```yaml
 image:
-  tag: "3.2.0"
+  tag: "3.5.0"
 
 persistence:
   enabled: true
@@ -67,6 +67,13 @@ envs:
         name: stirling-sso
         key: client-secret
 ```
+
+## OpenShift
+
+The chart detects OpenShift and runs under the restricted SCC as is: the pod takes the UID and group OpenShift assigns, so no extra values are needed.
+
+- **Other platforms that assign a random UID:** set `deployment.arbitraryUid: true`, and `securityContext.fsGroup: null` if they assign the group too.
+- **`helm template` or GitOps:** there is no cluster to detect, so pass `--api-versions security.openshift.io/v1`, or set both values above.
 
 ## Clustering
 
