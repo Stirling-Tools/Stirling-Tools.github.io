@@ -1011,6 +1011,11 @@ body[data-layout="home"] .doc { max-width: 58rem; }
 .tab-panel.active { display: block; padding-top: 1rem; }
 .tab-panel > :last-child { margin-bottom: 0; }
 
+/* <Tabs variant="prominent">: same tabs, larger and in the accent colour */
+.tabs-prominent .tab-list { gap: 0 1.75rem; border-bottom-width: 2px; }
+.tabs-prominent .tab-btn { font-size: 1rem; font-weight: 600; margin-bottom: -2px; border-bottom-width: 3px; }
+.tabs-prominent .tab-btn.active { color: var(--c-primary); border-bottom-color: var(--c-primary); }
+
 /* ── ToC (right rail) ────────────────────────────────────────────────────── */
 
 .toc {
