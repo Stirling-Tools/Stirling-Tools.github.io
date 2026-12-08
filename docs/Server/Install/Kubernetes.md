@@ -73,7 +73,7 @@ envs:
 The chart detects OpenShift and runs under the restricted SCC as is: the pod takes the UID and group OpenShift assigns, so no extra values are needed.
 
 - **Other platforms that assign a random UID:** set `deployment.arbitraryUid: true`, and `securityContext.fsGroup: null` if they assign the group too.
-- **`helm template` or GitOps:** there is no cluster to detect, so pass `--api-versions security.openshift.io/v1`, or set both values above.
+- **`helm template` or GitOps:** these render without asking the Kubernetes API, so they cannot see OpenShift. Pass `--api-versions security.openshift.io/v1`, or set both values above.
 
 ## Clustering
 
