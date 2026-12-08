@@ -76,50 +76,6 @@
     } catch (e) {}
   }
 
-  // ── Kapa launcher hover colour ───────────────────────────────────────────
-  // Its hover derives from the project colour (bright blue). Keep a subtle
-  // override alive; the widget re-renders and re-injects styles at will, so an
-  // observer re-asserts it (last in DOM, current hashed classes) each time.
-
-  (function fixKapaHover(attempts) {
-    var c = doc.querySelector('#kapa-widget-container');
-    if (!c || !c.shadowRoot) {
-      if (attempts > 0) setTimeout(function () { fixKapaHover(attempts - 1); }, 500);
-      return;
-    }
-    var root = c.shadowRoot;
-    var ensure = function () {
-      var btn = root.querySelector('button');
-      var sels = ['button:has(img)'];
-      if (btn) {
-        [].forEach.call(btn.classList, function (x) {
-          if (/^mantine-[a-z0-9]+$/.test(x) && x !== 'mantine-active' && x !== 'mantine-focus-auto') {
-            sels.push('.' + x);
-          }
-        });
-      }
-      // Kapa tints the launcher's border with the project colour; on the black
-      // button that reads as a stray coloured outline, so neutralise it.
-      var css = sels.join(', ') +
-        ' { border-color: rgba(255, 255, 255, 0.16) !important; }\n' +
-        sels.map(function (s) { return s + ':hover'; }).join(', ') +
-        ' { background-color: #1f1f23 !important; }';
-      var style = root.querySelector('#stirling-kapa-hover');
-      if (!style) {
-        style = doc.createElement('style');
-        style.id = 'stirling-kapa-hover';
-      }
-      if (style.textContent !== css) style.textContent = css;
-      if (root.lastElementChild !== style) root.appendChild(style);
-    };
-    ensure();
-    var pending = null;
-    new MutationObserver(function () {
-      if (pending) return;
-      pending = setTimeout(function () { pending = null; ensure(); }, 100);
-    }).observe(root, { childList: true, subtree: true });
-  })(20);
-
   // ── Delegated interactions (attached once, survive every content swap) ────
 
   function selectTab(tabsEl, value) {
