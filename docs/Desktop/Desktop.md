@@ -15,7 +15,7 @@ On a [managed installation](./Managed-Deployment.md), your administrator can req
 |---|---|
 | Windows 10 or 11 (x64) | [MSI installer](https://files.stirlingpdf.com/win-installer.exe) |
 | Windows on ARM | [Setup .exe](https://github.com/Stirling-Tools/Stirling-PDF/releases/latest/download/Stirling-PDF-windows-arm64-setup.exe) |
-| macOS 10.15 or later (Apple silicon and Intel) | [DMG](https://files.stirlingpdf.com/mac-installer.dmg) |
+| macOS 12 or later (Apple silicon and Intel) | [DMG](https://files.stirlingpdf.com/mac-installer.dmg) |
 | Linux (x86_64) | [DEB](https://files.stirlingpdf.com/linux-installer.deb) · [RPM](https://files.stirlingpdf.com/linux-installer.rpm) · [AppImage](https://files.stirlingpdf.com/linux-installer.AppImage) |
 
 <Cards cols="3">
