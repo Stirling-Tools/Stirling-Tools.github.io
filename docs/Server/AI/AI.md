@@ -23,7 +23,7 @@ AI is off by default in every image. For what users can do with AI, see [AI assi
 | **Run your own engine** | An AI engine you host, using a model provider you choose, such as Claude, GPT or a local model. You hold the keys and pay the provider. | [Run the AI engine](./Run-the-AI-Engine.md) |
 | **Use Stirling Cloud AI** | No engine, provider key or model choice. AI runs on Stirling Cloud and is billed to the Stirling account this server is linked to. | [Use Stirling Cloud AI from your server](./Use-Stirling-Cloud-AI.md) |
 
-Without an Enterprise licence, AI tools count against the server's monthly [processing allowance](../Licensing/Connect-to-Stirling-Cloud.md#processing-allowance), even with your own engine and provider key.
+Without an Enterprise licence, AI tools count against the server's monthly [credits](../Licensing/Connect-to-Stirling-Cloud.md#credits-on-your-server), even with your own engine and provider key.
 
 For what each option sends off the server, see [AI security](./AI-Security.md).
 

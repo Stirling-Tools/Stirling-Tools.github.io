@@ -7,7 +7,7 @@ sidebar_label: Breaking changes
 
 # Breaking changes
 
-Check this list before you upgrade. Most servers only need the backup and upgrade steps in [Upgrading from V1](./Upgrading.md).
+Check this list before you upgrade. Most servers only need the backup and upgrade steps in [Upgrading your server](./Upgrading.md).
 
 ## 3.x
 

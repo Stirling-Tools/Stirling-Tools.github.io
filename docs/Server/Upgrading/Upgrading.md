@@ -1,18 +1,23 @@
 ---
 sidebar_position: 0
-title: Upgrading from V1
-description: Back up, upgrade and check a self-hosted server moving from Stirling PDF V1 to V2 or later, and roll back if you need to.
+title: Upgrading your server
+description: Upgrade a self-hosted server from any version, including 2.x and 3.x releases and V1 (0.x and 1.x), and roll back if you need to.
 sidebar_label: Overview
 ---
 
-# Upgrading from V1
+# Upgrading your server
 
-Settings, users, API keys and the database carry over, but the database is upgraded in place, so back up first. These steps take a V1 server straight to the current release.
+Settings, users, API keys and the database carry over on every upgrade, but the database is upgraded in place, so back up first.
+
+## Which steps you need
+
+- **From 2.0 or later** (for example 2.7.0 or 3.4.0): back up `configs/`, check [Breaking changes](./Breaking-Changes.md) for every version between yours and the new one, then follow [Upgrade](#upgrade) and [After upgrading](#after-upgrading).
+- **From V1** (any 0.x or 1.x release): follow every step on this page. They take a V1 server straight to the current release.
 
 ## Before you upgrade
 
 1. Read [Breaking changes](./Breaking-Changes.md), especially if you customised the UI, disabled tools by ID, use SAML or run the JAR.
-2. Write down the exact V1 image tag or JAR version you run now, in case you need to roll back.
+2. Write down the exact image tag or JAR version you run now, in case you need to roll back.
 3. Stop the server and back up:
    - the `configs` folder, which holds `settings.yml`, `custom_settings.yml`, the built-in database and any licence file
    - `customFiles`, `pipeline` and any extra OCR language files
@@ -20,9 +25,9 @@ Settings, users, API keys and the database carry over, but the database is upgra
 
    ```bash
    # Bind mount
-   cp -a ./configs ./configs-v1-backup
+   cp -a ./configs ./configs-backup
    # Named volume or no mount
-   docker cp stirling-pdf:/configs ./configs-v1-backup
+   docker cp stirling-pdf:/configs ./configs-backup
    ```
 
 4. If you can, try the upgrade on a copy of this data first.
@@ -48,14 +53,14 @@ Use `latest-fat` or `latest-ultra-lite` if that's the variant you ran, or pin a 
 
 ### JAR
 
-1. Install Java 25. V1 ran on Java 17.
-2. Stop the V1 server.
+1. Install Java 25 if you don't have it. V1 ran on Java 17.
+2. Stop the server.
 3. Download the new JAR from [GitHub Releases](https://github.com/Stirling-Tools/Stirling-PDF/releases): `Stirling-PDF-with-login.jar` if you use login, otherwise `Stirling-PDF.jar`.
 4. Replace the old JAR and start it from the same folder, so it finds `configs/`.
 
 See [Install with Java (JAR)](../Install/JAR.md).
 
-## What happens on first start
+## What happens on first start after V1
 
 - `settings.yml` is rewritten in the current format. Your values are kept, new settings get defaults and removed ones are dropped. See [Settings changes](./Settings-Changes.md).
 - The database is upgraded in place.
@@ -79,10 +84,10 @@ Check that:
 
    ```bash
    mv ./configs ./configs-after-upgrade
-   cp -a ./configs-v1-backup ./configs
+   cp -a ./configs-backup ./configs
    ```
 
 3. If you use an external database, restore its pre-upgrade backup.
-4. Start the V1 image tag or JAR you noted before upgrading.
+4. Start the image tag or JAR you noted before upgrading.
 
-Don't start V1 against a database the new version has already upgraded.
+Don't start an older version against a database the new version has already upgraded.

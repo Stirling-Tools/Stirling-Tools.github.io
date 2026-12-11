@@ -1,24 +1,24 @@
 ---
 sidebar_position: 2
 title: Connect to Stirling Cloud
-description: Link a self-hosted server to your Stirling Cloud account to use its plan and processing allowance, and see what the link sends.
+description: Link a self-hosted server to your Stirling Cloud account to use its plan and credits, and see what the link sends.
 sidebar_label: Connect to Stirling Cloud
 ---
 
 # Connect to Stirling Cloud
 
-Link your server to your Stirling Cloud account to use its plan, users and processing allowance. Linking is optional on the Enterprise plan.
+Link your server to your Stirling Cloud account to use its plan, users and credits. Linking is how a Free or Team server gets more than 1,000 credits a month, including for a server used only through the API. It is optional on the Enterprise plan.
 
 Linking gives the server:
 
 - The Team plan, when your account has it.
 - Your account's user allowance.
-- Your account's processing allowance, in place of the server's own 1,000 units a month.
+- Your team's credits, in place of the server's own 1,000 free credits a month, and pay-as-you-go when the team owner turns on the Processor plan.
 - Access to Stirling Cloud AI. See [Use Stirling Cloud AI from your server](../AI/Use-Stirling-Cloud-AI.md).
 
-## Processing allowance
+## Credits on your server
 
-Using the tools by hand never counts. These do:
+Using the tools by hand never uses credits. These do:
 
 | Work | Counted as |
 |---|---|
@@ -27,11 +27,11 @@ Using the tools by hand never counts. These do:
 | AI tools | AI |
 | PDF tool calls made with an API key | API |
 
-An unlinked server gets 1,000 units a month. A file uses one unit per 25 pages or per 5 MB, whichever gives more. No file uses more than 1,000 units.
+A credit is counted the same way as on Stirling Cloud: one credit covers one file of up to 25 pages and 5 MB, every input file of a multi-file operation counts, and a call or step that fails uses no credits. See [How credits are counted](../../Cloud/Plans-and-Billing.md#how-credits-are-counted).
 
-When the units run out, automation, AI and API calls stop until the next month. Manual tools keep working.
+An unlinked server gets 1,000 free credits a month. When they run out, automation, AI and API calls stop until the next month and API calls return HTTP `402` with `ACCOUNT_LINK_REQUIRED`. Manual tools keep working.
 
-A linked server uses the allowance and unit rules of your Stirling Cloud account instead. The Team plan raises the allowance to 2,500 units a month.
+A linked server uses your team's monthly credits instead (2,500 on the Team plan), and pay-as-you-go on the [Processor plan](../../Cloud/Plans-and-Billing.md#turn-on-the-processor-plan).
 
 ## Connect your server
 
@@ -47,7 +47,7 @@ Only the account owner can approve a server. If the address doesn't use HTTPS, S
 
 [![Your server sends its user count, usage totals and instance details every 24 hours and receives its plan, Team allowance and processing credits.](/img/account-linking-explained.png)](/img/account-linking-explained.png)
 
-When you connect, the server sends its name and address. It then syncs straight away and every 24 hours: it sends its user count, processing-unit totals and instance ID, and gets back your account's plan, user allowance and remaining credits. No PDFs, filenames or user lists are sent.
+When you connect, the server sends its name and address. It then syncs straight away and every 24 hours: it sends its user count, credits used and instance ID, and gets back your account's plan, user allowance and remaining credits. No PDFs, filenames or user lists are sent.
 
 If the server can't confirm its plan with Stirling Cloud for 3 days, the Team plan features and processing that come from the link pause until it reconnects. Installed licence keys and your data are not affected.
 

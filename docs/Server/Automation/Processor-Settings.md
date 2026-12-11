@@ -143,6 +143,6 @@ On a [cluster](../Operations/Clustering.md), every node must have the same `STIR
 
 Ingestion and Classification need AI set up on the server ([AI on your server](../AI/AI.md)). Ingestion also needs DocParse (`docparse.enabled`, on by default). See [Ingestion](../../Processor/Policies/Ingestion.md) and [Classification](../../Processor/Policies/Classification.md) for what each one needs.
 
-## Usage allowance
+## Credits
 
-Without an Enterprise licence, Processor runs count against the server's monthly usage allowance. See [Connect to Stirling Cloud](../Licensing/Connect-to-Stirling-Cloud.md) for allowances and linking.
+Without an Enterprise licence, Processor runs use the server's monthly credits. See [Connect to Stirling Cloud](../Licensing/Connect-to-Stirling-Cloud.md) for allowances and linking.

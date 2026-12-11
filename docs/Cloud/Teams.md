@@ -47,7 +47,7 @@ If the team has connected self-hosted servers, start the transfer on the server 
 
 ## Connected self-hosted servers
 
-A self-hosted server can share your team's processing allowance. Its admin starts the link from the server ([Connect to Stirling Cloud](../Server/Licensing/Connect-to-Stirling-Cloud.md)), which opens **Connect this server?** on Stirling Cloud. The team owner approves it:
+A self-hosted server can share your team's credits. Its admin starts the link from the server ([Connect to Stirling Cloud](../Server/Licensing/Connect-to-Stirling-Cloud.md)), which opens **Connect this server?** on Stirling Cloud. The team owner approves it:
 
 1. Check that the **Address** is your server.
 2. Tick **I recognise this address and want to connect it to my team** and select **Connect server**.

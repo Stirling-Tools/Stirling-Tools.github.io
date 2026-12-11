@@ -30,7 +30,7 @@ Pipelines and sources belong to their owning team. For the other differences on 
 
 ## Credits
 
-Pipeline runs use credits. Manual tools in the editor never do.
+Pipeline runs use credits, counted per file the same way everywhere ([How credits are counted](../Cloud/Plans-and-Billing.md#how-credits-are-counted)). Manual tools in the editor never do.
 
 - **Stirling Cloud:** runs draw on your team's monthly free credits. For more, the team owner turns on the Processor plan. See [Plans, credits and billing](../Cloud/Plans-and-Billing.md).
-- **Self-hosted:** runs use the server's monthly free credits. An administrator can connect the server to a Stirling Cloud team to share that team's allowance; see [Connect to Stirling Cloud](../Server/Licensing/Connect-to-Stirling-Cloud.md). An Enterprise licence includes processing on the server, so connecting is optional.
+- **Self-hosted:** runs use the server's 1,000 free credits a month. An administrator can connect the server to a Stirling Cloud team to share that team's allowance; see [Connect to Stirling Cloud](../Server/Licensing/Connect-to-Stirling-Cloud.md). An Enterprise licence includes processing on the server, so connecting is optional.
