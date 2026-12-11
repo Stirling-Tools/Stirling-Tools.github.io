@@ -43,7 +43,7 @@ The same card also holds the language, upload limit and **Frontend URL** (`syste
 
 ## Replace icons and logos
 
-A file in `customFiles/static/` replaces the file the app serves at the same path, except fonts (see [Text editor fonts](#text-editor-fonts)). In Docker, mount the folder:
+A file in `customFiles/static/` replaces the file the app serves at the same path, except fonts (see [Text editor fonts](./Extra-Settings.md#text-editor-fonts)). In Docker, mount the folder:
 
 ```yaml
 services:
@@ -67,10 +67,6 @@ Other files at the app root, such as `manifest.json`, can be replaced the same w
 :::note
 Some Stirling logos are built into the app and cannot be replaced.
 :::
-
-## Text editor fonts
-
-Put `.ttf` or `.otf` files in `customFiles/static/fonts/` to offer them under **Server fonts** in the PDF text editor. Files over 64 MB and fonts whose licence forbids embedding are skipped.
 
 ## Add custom CSS
 
