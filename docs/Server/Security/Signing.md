@@ -19,6 +19,7 @@ Signed-in users can keep signatures from the **Sign** tool on the server. They a
 | `<username>/` | That user with **Save Personal**, or files you copy in | That user only |
 
 - Files you copy in must be PNG or JPEG (`.png`, `.jpg`, `.jpeg`).
+- Signing a document happens in the browser. A signature image is only stored on the server when a user saves it, and stays until they delete it from **Saved signatures** or you remove the file.
 - Each signature can be up to 2 MB. Each user can save up to 20 personal signatures, 20 MB in total. Shared signatures have no count or total limit.
 - In Docker, mount the folder so the files survive updates:
 
