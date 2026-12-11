@@ -11,7 +11,7 @@ Settings, users, API keys and the database carry over on every upgrade, but the 
 
 ## Which steps you need
 
-- **From 2.0 or later** (for example 2.7.0 or 3.4.0): back up `configs/`, check [Breaking changes](./Breaking-Changes.md) for every version between yours and the new one, then follow [Upgrade](#upgrade) and [After upgrading](#after-upgrading). Your server keeps its user limit and plan.
+- **From 2.0 or later** (for example 2.7.0 or 3.4.0): back up `configs/`, check [Breaking changes](./Breaking-Changes.md) for every version between yours and the new one, then follow [Upgrade](#upgrade) and [After upgrading](#after-upgrading).
 - **From V1** (any 0.x or 1.x release): follow every step on this page. They take a V1 server straight to the current release.
 
 ## Before you upgrade

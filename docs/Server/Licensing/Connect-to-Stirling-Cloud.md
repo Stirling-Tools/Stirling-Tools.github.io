@@ -16,8 +16,6 @@ Linking gives the server:
 - Your team's credits, in place of the server's own 1,000 free credits a month, and pay-as-you-go when the team owner turns on the Processor plan.
 - Access to Stirling Cloud AI. See [Use Stirling Cloud AI from your server](../AI/Use-Stirling-Cloud-AI.md).
 
-<a id="processing-allowance"></a>
-
 ## Credits on your server
 
 Using the tools by hand never uses credits. These do:
@@ -29,7 +27,7 @@ Using the tools by hand never uses credits. These do:
 | AI tools | AI |
 | PDF tool calls made with an API key | API |
 
-A credit is counted the same way as on Stirling Cloud: one credit covers one file of up to 25 pages and 5 MB, every input file of a multi-file operation counts, and failed runs don't count. See [How credits are counted](../../Cloud/Plans-and-Billing.md#how-credits-are-counted).
+A credit is counted the same way as on Stirling Cloud: one credit covers one file of up to 25 pages and 5 MB, every input file of a multi-file operation counts, and a call or step that fails uses no credits. See [How credits are counted](../../Cloud/Plans-and-Billing.md#how-credits-are-counted).
 
 An unlinked server gets 1,000 free credits a month. When they run out, automation, AI and API calls stop until the next month and API calls return HTTP `402` with `ACCOUNT_LINK_REQUIRED`. Manual tools keep working.
 
