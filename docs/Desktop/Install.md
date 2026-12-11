@@ -42,7 +42,7 @@ If the app runs but no window appears, install the [Microsoft Edge WebView2 Runt
 </TabItem>
 <TabItem value="macos" label="macOS">
 
-Requires macOS 12 Monterey or later, on Apple silicon or Intel. macOS 11 Big Sur and earlier, including 10.15 Catalina, are not supported.
+Requires macOS 12 Monterey or later, on Apple silicon or Intel.
 
 **DMG**
 
