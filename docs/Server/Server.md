@@ -46,6 +46,6 @@ The free plan covers up to 5 users. Team and Enterprise add seats and features: 
 <Card title="Configuration" icon="settings" href="./Configuration.md">Settings, files and environment variables.</Card>
 <Card title="Sign-in and security" icon="key" href="./Security/Sign-in-and-Security.md">Login options, email and single sign-on.</Card>
 <Card title="AI on your server" icon="sparkles" href="./AI/AI.md">Turn on the AI assistant and tools.</Card>
-<Card title="Upgrading from V1" icon="upgrade" href="./Upgrading/Upgrading.md">What changes when you move from V1.</Card>
+<Card title="Upgrading your server" icon="upgrade" href="./Upgrading/Upgrading.md">Upgrade from any version, including V1.</Card>
 <Card title="Server FAQ" icon="help" href="./FAQ.md">Common admin questions and fixes.</Card>
 </Cards>

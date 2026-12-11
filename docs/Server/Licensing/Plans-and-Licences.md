@@ -7,15 +7,18 @@ sidebar_label: Plans & licences
 
 # Plans and licences
 
-A self-hosted server runs on the Free plan until you add the Team or Enterprise plan. Prices are on [stirling.com/pricing](https://stirling.com/pricing). For Stirling Cloud plans, see [Plans, credits and billing](../../Cloud/Plans-and-Billing.md).
+A self-hosted server runs on the Free plan until you add the Team or Enterprise plan. The plans, prices and credits are the same as on Stirling Cloud: see [Plans, credits and billing](../../Cloud/Plans-and-Billing.md).
+
+Self-hosted servers use credits too. Tools you run by hand are always free, and automation, AI and API calls use credits, counted the same way as on Stirling Cloud ([How credits are counted](../../Cloud/Plans-and-Billing.md#how-credits-are-counted)).
 
 ## What each plan unlocks
 
 | Feature | Free | Team | Enterprise |
 |---|---|---|---|
-| Users | 5 | 100, more in blocks of 100 | Set by your contract |
+| Price | $0 | $1 per user per month | By quote |
+| Users | 5 | As many as you buy | Set by your contract |
 | All PDF tools, [OAuth2 / OIDC single sign-on](../Security/OAuth-SSO.md), server certificate [signing](../Security/Signing.md) | Yes | Yes | Yes |
-| Monthly [processing allowance](./Connect-to-Stirling-Cloud.md#processing-allowance) (automation, AI and API calls) | 1,000 units | 2,500 units | Unlimited |
+| Monthly [credits](./Connect-to-Stirling-Cloud.md#credits-on-your-server) (automation, AI and API calls) | 1,000 | 2,500 | Unlimited |
 | [External database](../Storage/Database.md) and [clustering](../Operations/Clustering.md) | - | Yes | Yes |
 | S3 or database [file storage](../Storage/File-Storage.md) | - | Yes | Yes |
 | [Encryption at rest](../Storage/File-Storage.md#encryption-at-rest) for stored files | - | Yes | Yes |
@@ -35,7 +38,13 @@ The Team and Enterprise plans need a login-capable build (`latest`, `latest-fat`
 - **Team plan:** the users you bought on stirling.com.
 - **Enterprise plan:** the licence sets the limit.
 
-When the server reaches its limit, no more users can be added and admins see a notice such as **Team plan needed** or **Your server has more users than your plan covers**. To add users on the Team plan, buy another block of 100 on stirling.com. See [Upgrade to Team or add users](../../Cloud/Plans-and-Billing.md#upgrade-to-team-or-add-users).
+When the server reaches its limit, no more users can be added and admins see a notice such as **Team plan needed** or **Your server has more users than your plan covers**. To add users on the Team plan, buy more users on stirling.com, at $1 per user per month. See [Upgrade to Team or add users](../../Cloud/Plans-and-Billing.md#upgrade-to-team-or-add-users).
+
+## Running a paid API service
+
+A server used only through the API, with no one using the tools by hand, still uses credits for every API call. An unlinked server stops API calls when its 1,000 free credits run out, and returns HTTP `402` with `ACCOUNT_LINK_REQUIRED`.
+
+To keep the API running past that, [link the server to your Stirling Cloud account](./Connect-to-Stirling-Cloud.md). The server then uses your team's credits, and the team owner can [turn on the Processor plan](../../Cloud/Plans-and-Billing.md#turn-on-the-processor-plan) to pay as you go up to a monthly spend limit. For unmetered processing, or a server without internet access, ask for an Enterprise licence.
 
 ## Get the Team or Enterprise plan
 
