@@ -67,7 +67,7 @@ async function main() {
     }
     // A built page URL or redirect is fine; anything else that isn't a static asset is broken.
     const asUrl = '/' + noSlash;
-    const isAsset = /\.(png|jpe?g|gif|svg|webp|mp4|pdf|json|ya?ml|zip)$/i.test(noSlash);
+    const isAsset = /\.(png|jpe?g|gif|svg|webp|mp4|pdf|json|ya?ml|zip|xml)$/i.test(noSlash);
     if (!isAsset && !pageUrls.has(asUrl.toLowerCase()) && !redirectUrls.has(asUrl.toLowerCase())) {
       broken.push(`${path.relative(docsDir, page.file)} -> ${rawHref}`);
     }

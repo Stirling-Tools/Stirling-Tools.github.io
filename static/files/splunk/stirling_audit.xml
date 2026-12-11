@@ -1,0 +1,40 @@
+<dashboard version="1.1" theme="light">
+  <label>Stirling-PDF audit</label>
+  <description>Audit events from logs/audit.log (sourcetype stirling:audit)</description>
+  <row>
+    <panel>
+      <title>Events by outcome</title>
+      <single>
+        <search><query>index=stirling_audit | stats count(eval(action="failure")) as Failures</query><earliest>-24h</earliest><latest>now</latest></search>
+        <option name="rangeColors">["0x53a051","0xdc4e41"]</option>
+        <option name="rangeValues">[0]</option>
+        <option name="useColors">1</option>
+        <option name="underLabel">failures (24h)</option>
+      </single>
+    </panel>
+    <panel>
+      <title>Failed logins by source IP</title>
+      <table>
+        <search><query>index=stirling_audit event_type IN (USER_LOGIN, USER_FAILED_LOGIN) action=failure | stats count as attempts latest(_time) as last_seen by src | eval last_seen=strftime(last_seen,"%F %T") | sort - attempts</query><earliest>-24h</earliest><latest>now</latest></search>
+      </table>
+    </panel>
+    <panel>
+      <title>Events by type and outcome</title>
+      <chart>
+        <search><query>index=stirling_audit | chart count over event_type by action</query><earliest>-24h</earliest><latest>now</latest></search>
+        <option name="charting.chart">bar</option>
+        <option name="charting.chart.stackMode">stacked</option>
+        <option name="charting.fieldColors">{"success":0x53a051,"failure":0xdc4e41,"unknown":0x999999}</option>
+      </chart>
+    </panel>
+  </row>
+  <row>
+    <panel>
+      <title>Recent audit events</title>
+      <table>
+        <search><query>index=stirling_audit | table _time event_type action user src uri_path http_status duration_ms request_id</query><earliest>-24h</earliest><latest>now</latest></search>
+        <option name="count">20</option>
+      </table>
+    </panel>
+  </row>
+</dashboard>
