@@ -130,10 +130,4 @@ Stirling PDF deletes the files it works on as soon as each task is done.
 
 - **Uploads and working files** are deleted when the task finishes.
 - **Background job results** are kept for about 30 minutes so you can download them, then deleted. Results from [MCP](./Automation/MCP-Server.md) tools are kept for an hour.
-- **A cleanup check** runs every 30 minutes and removes files a task failed to delete, such as after a crash, once they are 90 minutes old (longer if you raise a processing timeout). In Docker the temp folder is also cleared at startup.
-
-These files are not temporary, and stay until someone deletes them:
-
-- Files users save to [file storage](./Storage/File-Storage.md).
-- Output in `pipeline/finishedFolders/` from [folder scanning](./Storage/Folder-Scanning.md).
-- [Saved signatures](./Security/Signing.md#signature-images). Signing a document happens in the browser, so a signature is only stored on the server if a user saves it.
+- **A cleanup check** runs every 30 minutes and removes files a task failed to delete, such as after a crash. In Docker the temp folder is also cleared at startup.
