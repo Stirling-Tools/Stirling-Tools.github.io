@@ -150,48 +150,14 @@ When running the JAR, put the same `-D` options before `-jar` on the `java` comm
 
 ## Text editor fonts
 
-The **Font family** list in the [PDF Text Editor](../../Tools/Guides/Content-Editing.md#pdf-text-editor) offers, in order:
-
-- **Document font** - the font already in the PDF (**Matched font** on scanned pages).
-- **Built-in fonts** - fonts that ship with Stirling PDF.
-- **Server fonts** - fonts you add to the server. In the desktop app with its own bundled server, this group is called **Included fonts**.
-- **Device fonts** - fonts installed on the user's computer.
-
-The font a user picks is embedded in the saved PDF, so it looks the same on any device. If the font lacks a character the user types, that character uses a standard fallback font.
+The **Font family** list in the [PDF Text Editor](../../Tools/Guides/Content-Editing.md#pdf-text-editor) shows the PDF's own font, the fonts built into Stirling PDF, any fonts you add to the server, and fonts on the user's computer. The chosen font is saved into the PDF, so it looks the same everywhere.
 
 ### Add fonts to the server
 
-Put `.ttf` or `.otf` files in `customFiles/static/fonts/`. In Docker, mount `customFiles` as shown in [Replace icons and logos](./Branding.md#replace-icons-and-logos).
+Put `.ttf` or `.otf` files in `customFiles/static/fonts/` (in Docker, mount `customFiles` as shown in [Replace icons and logos](./Branding.md#replace-icons-and-logos)). They appear under **Server fonts** within a minute, with no restart. Add a file for each style you want, such as Regular, Bold and Italic.
 
-- **No restart needed.** The server checks the folder every 30 seconds, and open editors pick up the change within about 30 seconds more.
-- **Subfolders** up to four levels deep are read, so you can keep one folder per family.
-- **Families come from the font file**, not the filename. Add a separate file for each style you want (Regular, Bold, Italic, Bold Italic) so the editor's bold and italic buttons work.
-- **Same name wins.** A server font with the same family name as a built-in font or a user's device font replaces it in the list.
+Fonts whose licence doesn't allow embedding are not shown.
 
-The server skips these files and writes a `Skipping editor font` line to its log saying why:
+### Fonts on the user's computer
 
-| Skipped | What to do |
-| --- | --- |
-| `.ttc`, `.otc`, `.woff` and `.woff2` files | Convert to single `.ttf` or `.otf` files. |
-| Files over 64 MB | Use a smaller font or a subset of it. |
-| Fonts whose licence forbids embedding, or bitmap-only fonts | Use a font licensed for embedding. |
-| Variable fonts | Use the static files, often in a `static/` folder in the font download. |
-| OpenType fonts with PostScript (CFF) outlines, which most `.otf` files are | Use the TrueType version, usually the `.ttf` file. |
-| Fonts with no family name | Fix the font's name table, or use another copy. |
-
-To see which fonts the server is offering, open `/api/v1/ui-data/editor-fonts` on your server while signed in.
-
-:::note
-Since 3.4.0, fonts in `customFiles/static/fonts/` are no longer served at `/fonts/`. Only the text editor uses them.
-:::
-
-### Device fonts
-
-Users click **Use device fonts** in the **Font family** list to add the fonts installed on their computer.
-
-- **Browser support:** Chrome, Edge and other Chromium browsers only. Firefox and Safari can't list installed fonts, so users there see the built-in and server fonts only.
-- **Permission:** the browser asks once to let the site use the computer's fonts. If a user blocks it, they can allow **Fonts** again in the browser's site settings for your Stirling PDF address.
-- **HTTPS:** browsers only offer installed fonts to sites served over HTTPS, or from `localhost`. See [SSL/TLS configuration](#ssltls-configuration).
-- **Desktop app:** reads installed fonts itself, with no browser prompt.
-
-Device fonts whose licence forbids embedding, or that are not TrueType, can't be embedded. The desktop app also hides variable fonts. To give everyone a font that only some users have installed, add it to the server instead.
+In Chrome or Edge, users click **Use device fonts** in the **Font family** list and allow access when the browser asks. This needs your server to use HTTPS. The desktop app shows installed fonts without asking.
