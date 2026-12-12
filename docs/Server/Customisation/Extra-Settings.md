@@ -2,7 +2,7 @@
 sidebar_position: 3
 title: Extra settings
 sidebar_label: Extra settings
-description: Use custom_settings.yml for logging, HTTPS, ports, header limits, a sub-path and an outgoing proxy on a self-hosted server.
+description: Use custom_settings.yml for logging, HTTPS, ports, header limits, a sub-path and an outgoing proxy, and add fonts for the PDF text editor, on a self-hosted server.
 ---
 
 # Extra settings
@@ -147,3 +147,17 @@ services:
 ```
 
 When running the JAR, put the same `-D` options before `-jar` on the `java` command line.
+
+## Text editor fonts
+
+The **Font family** list in the [PDF Text Editor](../../Tools/Guides/Content-Editing.md#pdf-text-editor) shows the PDF's own font, the fonts built into Stirling PDF, any fonts you add to the server, and fonts on the user's computer. The chosen font is saved into the PDF, so it looks the same everywhere.
+
+### Add fonts to the server
+
+Put `.ttf` or `.otf` files in `customFiles/static/fonts/` (in Docker, mount `customFiles` as shown in [Replace icons and logos](./Branding.md#replace-icons-and-logos)). They appear under **Server fonts** within a minute, with no restart. Add a file for each style you want, such as Regular, Bold and Italic.
+
+Fonts whose licence doesn't allow embedding are not shown.
+
+### Fonts on the user's computer
+
+In Chrome or Edge, users click **Use device fonts** in the **Font family** list and allow access when the browser asks. This needs your server to use HTTPS. The desktop app shows installed fonts without asking.
