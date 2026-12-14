@@ -28,7 +28,7 @@ In the tool picker, these tools sit under **Signing**, **Document Security**, **
 
 - **Validate PDF Signature** - check who signed, whether their certificate is trusted and whether the file changed after signing. See [Validating signatures](./Certificate-Signing.md#validating-signatures).
 - **Get ALL Info on PDF** - show the PDF version, fonts, page sizes, permissions, metadata and more, as tables or JSON.
-- **Check PDF accessibility** - check a PDF against **PDF/UA-1** or **PDF/UA-2** without changing it. Each file gets **Pass**, **Partial** or **Fail**, and **Download accessibility report** saves the results as a PDF.
+- **PDF accessibility** - check a PDF against **PDF/UA-1** or **PDF/UA-2**, then tag and describe its content for screen readers. See [PDF accessibility](../Guides/Accessibility.md).
 
 ## Removal
 
