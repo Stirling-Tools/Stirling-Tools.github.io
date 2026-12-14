@@ -18,7 +18,8 @@ Manual PDF tools on Stirling Cloud are free. Automation, AI and API calls use cr
 | AI tools and the AI assistant | Yes |
 | API calls and MCP actions | Yes |
 
-- Each file processed uses one credit. Very long or very large files can use more.
+- A file uses one credit per 25 pages or per 5 MB, whichever gives more, and at most 1,000.
+- A job on several files counts every file.
 - A file run through several steps of one automation counts once.
 - If a job fails on its first step, the credit is returned.
 - The free allowance belongs to the team and resets each month. **Free credits** in the sidebar shows what is left.

@@ -43,6 +43,8 @@ Only the organization owner can link the server or activate a licence, and login
 
 **Team plan:** link the server to your account on stirling.com, then sign up for the Team plan there. See [Connect to Stirling Cloud](./Connect-to-Stirling-Cloud.md) and [Upgrade to Team or add users](../../Cloud/Plans-and-Billing.md#upgrade-to-team-or-add-users).
 
+**Paid API service:** link the server to Stirling Cloud so API calls use your Stirling Cloud account's allowance and credits. See [Processing allowance](./Connect-to-Stirling-Cloud.md#processing-allowance).
+
 **Enterprise plan:** [book a demo](https://stirling.com/book-a-demo) or email support@stirlingpdf.com. You get a licence key, or a certificate file for servers without internet access.
 
 ## Activating your Enterprise license

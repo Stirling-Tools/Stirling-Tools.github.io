@@ -27,7 +27,7 @@ Using the tools by hand never counts. These do:
 | AI tools | AI |
 | PDF tool calls made with an API key | API |
 
-An unlinked server gets 1,000 units a month. A file uses one unit per 25 pages or per 5 MB, whichever gives more. No file uses more than 1,000 units.
+An unlinked server gets 1,000 units a month. A file uses one unit per 25 pages or per 5 MB, whichever gives more. No file uses more than 1,000 units. A call on several files counts every file, and failed calls don't count. One unit is one Stirling Cloud credit.
 
 When the units run out, automation, AI and API calls stop until the next month. Manual tools keep working.
 
