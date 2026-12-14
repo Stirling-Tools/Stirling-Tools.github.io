@@ -108,33 +108,23 @@ At startup, Stirling PDF looks for these programs and turns off any tool whose p
 
 | Program | Enables |
 |---|---|
-| LibreOffice | Office documents to and from PDF, PDF/A |
 | Tesseract or OCRmyPDF | OCR |
-| Ghostscript | PDF/X, **Replace & Invert Color**, scanner effect, repair and stronger compression |
-| QPDF | Repair and stronger compression |
-| ImageMagick | The **Convert images to line art** option in **Compress** |
-| Python 3 with OpenCV | Detect and split scanned photos |
-| WeasyPrint | HTML, Markdown, email and URL to PDF |
-| unoserver | Faster Office conversions |
-| pdftohtml (Poppler) | PDF to HTML and Markdown |
-| Calibre | eBooks to and from PDF |
+| Ghostscript | PDF/X, **Replace & Invert Color**, scanner effect and repair |
+| QPDF | Repair and compression |
+| Python 3 with `pdf2image` and `Pillow`, plus Poppler | PDF to WebP |
 | rar | PDF to CBR |
+
+Office, HTML, email and eBook conversions and PDF/A are built in and need nothing extra. Line art in **Compress** needs `Stirling-PDF-with-login.jar`.
 
 <Tabs groupId="os">
 <TabItem value="windows" label="Windows" default>
 
 1. Install the programs you need:
-   - [LibreOffice](https://www.libreoffice.org/download/download-libreoffice/)
    - [Tesseract](https://github.com/UB-Mannheim/tesseract/wiki), choosing extra languages during setup
    - [QPDF](https://qpdf.sourceforge.io/)
-   - [Python](https://www.python.org/downloads/), ticking **Add Python to PATH**, then `pip install opencv-python unoserver`
-   - [WeasyPrint](https://github.com/Kozea/WeasyPrint/releases): put `weasyprint.exe` in a folder such as `C:\weasyprint`. Some antivirus tools flag it, so you may need to allow it.
-   - [pdftohtml](https://sourceforge.net/projects/pdftohtml/): put `pdftohtml.exe` in a folder such as `C:\pdftohtml`
 2. Add each program's folder to the system PATH: search Windows for **Edit the system environment variables**, select **Environment Variables**, edit **Path** under **System variables** and add, for example:
-   - `C:\Program Files\LibreOffice\program`
    - `C:\Program Files\Tesseract-OCR`
    - `C:\Program Files\qpdf\bin`
-   - `C:\weasyprint` and `C:\pdftohtml`
 3. Point Stirling PDF at the Tesseract language files in `configs/settings.yml` (or set `SYSTEM_TESSDATADIR`):
 
    ```yaml
@@ -142,15 +132,13 @@ At startup, Stirling PDF looks for these programs and turns off any tool whose p
      tessdataDir: 'C:\Program Files\Tesseract-OCR\tessdata'
    ```
 
-4. Open a new terminal and check each program, for example `tesseract --version` and `python -c "import cv2"`.
+4. Open a new terminal and check each program, for example `tesseract --version` and `qpdf --version`.
 
 </TabItem>
 <TabItem value="mac" label="macOS">
 
 ```bash
-brew install qpdf tesseract tesseract-lang ghostscript imagemagick poppler
-brew install --cask libreoffice
-pip3 install weasyprint unoserver opencv-python-headless
+brew install qpdf tesseract tesseract-lang ghostscript poppler
 ```
 
 Point Stirling PDF at the Homebrew Tesseract files in `configs/settings.yml` (or set `SYSTEM_TESSDATADIR`). Use the output of `brew --prefix` followed by `/share/tessdata`, for example on Apple Silicon:
@@ -166,19 +154,15 @@ system:
 Debian / Ubuntu:
 
 ```bash
-sudo apt-get install -y libreoffice-writer libreoffice-calc libreoffice-impress python3-uno \
-  tesseract-ocr ocrmypdf ghostscript qpdf imagemagick poppler-utils python3-pip
-pip3 install unoserver weasyprint opencv-python-headless --break-system-packages
+sudo apt-get install -y tesseract-ocr ocrmypdf ghostscript qpdf poppler-utils
 ```
 
-Stirling PDF ignores QPDF older than 12 and ImageMagick older than 7, which is what Ubuntu 24.04 and Debian 12 install.
+Stirling PDF ignores QPDF older than 12, which is what Ubuntu 24.04 and Debian 12 install.
 
 Fedora:
 
 ```bash
-sudo dnf install -y libreoffice-writer libreoffice-calc libreoffice-impress libreoffice-pyuno \
-  tesseract ocrmypdf ghostscript qpdf ImageMagick poppler-utils python3-pip
-pip3 install unoserver weasyprint opencv-python-headless
+sudo dnf install -y tesseract ocrmypdf ghostscript qpdf poppler-utils
 ```
 
 Stirling PDF reads Tesseract languages from `/usr/share/tesseract-ocr/5/tessdata`. If your distribution puts them elsewhere, set `system.tessdataDir` in `configs/settings.yml` or the `TESSDATA_PREFIX` environment variable. To add languages, see [OCR languages](../Operations/OCR-Languages.md).
@@ -186,13 +170,7 @@ Stirling PDF reads Tesseract languages from `/usr/share/tesseract-ocr/5/tessdata
 </TabItem>
 </Tabs>
 
-Office conversions work with LibreOffice alone. For faster conversions, also run unoserver next to Stirling PDF, which looks for it on `127.0.0.1:2003`:
-
-```bash
-unoserver --port 2003 --interface 127.0.0.1
-```
-
-If a program is installed but not on the PATH, set its full path under `system.customPaths.operations` (`soffice`, `unoconvert`, `weasyprint`, `ocrmypdf`, `calibre`) in `settings.yml`.
+If OCRmyPDF is installed but not on the PATH, set its full path in `system.customPaths.operations.ocrmypdf` in `settings.yml`.
 
 ## Run as a service on Linux
 

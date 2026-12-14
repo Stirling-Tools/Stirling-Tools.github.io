@@ -37,11 +37,11 @@ Some tools cost far more than others:
 |---|---|---|
 | Merge, split | Low | Grows with total file size |
 | OCR | Very high | High |
-| Office conversions (LibreOffice) | High, one core per conversion | High |
+| Office conversions | High | High |
 | PDF to image | Moderate | Very high |
 | PDF/A conversion, compression | Moderate | High |
 
-If your users mostly OCR or convert office files, size up and raise the matching [process limits](./Process-Limits.md). To run several office conversions at once, see [LibreOffice parallel processing](./LibreOffice.md). For several servers, see [Clustering](./Clustering.md).
+If your users mostly OCR or convert office files, size up and raise the matching [process limits](./Process-Limits.md). For several servers, see [Clustering](./Clustering.md).
 
 ## Processing limits
 
@@ -53,7 +53,7 @@ If your users mostly OCR or convert office files, size up and raise the matching
 
 ## Java memory
 
-The Docker image sets the Java heap automatically from the container's memory limit, up to 70% of it, leaving the rest for LibreOffice, Tesseract and other tools. Without a limit it sizes from the host's total RAM, so always set one.
+The Docker image sets the Java heap automatically from the container's memory limit, up to 70% of it, leaving the rest for Tesseract and other tools. Without a limit it sizes from the host's total RAM, so always set one.
 
 If the container stops under heavy load, give the other tools more room by lowering the heap to 50%:
 

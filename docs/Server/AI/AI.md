@@ -77,5 +77,4 @@ For example, to turn off PDF creation:
 
 - Conversation stays available while either **Chat assistant** or **Document questions** is on. Turn both off to disable it.
 - Processor [Classification](../../Processor/Policies/Classification.md) needs **Document classification**. To route documents without AI, use [Routing](../../Processor/Policies/Routing.md) rules on document properties.
-- **Create PDF from prompt** needs WeasyPrint on the Stirling PDF server. The standard and fat Docker images include it. On a JAR install, put `weasyprint` on the `PATH` or set `system.customPaths.operations.weasyprint` to its location.
 - For AI tools used through MCP clients, see [MCP server settings](../Automation/MCP-Server.md).
