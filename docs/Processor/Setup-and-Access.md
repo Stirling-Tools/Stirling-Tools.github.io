@@ -12,7 +12,7 @@ description: >-
 
 ## Open Processor
 
-Open Stirling PDF in a web browser and select **Processor** in the left bar. On Stirling Cloud you can also go straight to [stirling.com/app/processor](https://stirling.com/app/processor). Processor is not part of the desktop app.
+Select **Processor** in the left bar, in a web browser or the desktop app. On Stirling Cloud you can also go straight to [stirling.com/app/processor](https://stirling.com/app/processor). In the desktop app, sign in to Stirling Cloud or a self-hosted server first ([Connection modes](../Desktop/Connection-Modes.md)).
 
 On a self-hosted server, Processor is in the Docker images and the with-login JAR, but not the ultra-lite image or `Stirling-PDF.jar`.
 

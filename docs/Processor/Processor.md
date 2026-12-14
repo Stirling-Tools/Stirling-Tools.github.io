@@ -12,7 +12,7 @@ Stirling Processor runs PDF workflows for you, in bulk or as new files arrive: *
 
 ![Processor home: documents from five sources flowing through five policies, with 8,788 delivered and 272 failed in 24 hours](/img/processor/processor-home.gif)
 
-Not in the desktop app; see [Setup and access](./Setup-and-Access.md).
+In the desktop app, sign in to Stirling Cloud or a self-hosted server to use it; see [Setup and access](./Setup-and-Access.md).
 
 ## Start here
 
