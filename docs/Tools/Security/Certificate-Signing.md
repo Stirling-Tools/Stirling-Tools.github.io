@@ -17,7 +17,7 @@ On a self-hosted server, an admin sets up the server certificate, which certific
 2. In **Certificate source**, choose where the certificate comes from. This step only appears when there is more than one option.
    - **Upload** - your own certificate file.
    - **Server** - your organisation's certificate, held on the server. **Signs as** shows which certificate it is.
-   - **This device** - a digital ID on your computer, smart card or security key. Desktop app only, see [On the desktop app](#on-the-desktop-app).
+   - **This device** - a digital ID on your computer, smart card or security key, in the desktop app. See [On the desktop app](#on-the-desktop-app).
 3. For **Upload**, in the **Certificate** step pick the **Format**, choose your files, then enter the **Certificate Password** if there is one.
 
    | Format | Files |
