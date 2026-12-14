@@ -64,7 +64,7 @@ Turn a `settings.yml` path into a variable name: join the levels with underscore
 |---|---|
 | `security.enableLogin` | `SECURITY_ENABLELOGIN` |
 | `security.initialLogin.username` | `SECURITY_INITIALLOGIN_USERNAME` |
-| `system.customPaths.operations.soffice` | `SYSTEM_CUSTOMPATHS_OPERATIONS_SOFFICE` |
+| `system.customPaths.operations.ocrmypdf` | `SYSTEM_CUSTOMPATHS_OPERATIONS_OCRMYPDF` |
 | `endpoints.toRemove` (a list) | `ENDPOINTS_TOREMOVE`, comma-separated, such as `img-to-pdf,remove-pages` |
 
 The same settings both ways:

@@ -40,7 +40,7 @@ To run parts on their own, use separate terminals:
 
 With the backend running, the API reference is at `http://localhost:8080/swagger-ui/index.html`. Run `task --list` for every command.
 
-The LibreOffice, Tesseract, qpdf and WeasyPrint features need those programs installed locally. Without them, the matching tools are turned off.
+The Tesseract, qpdf and Ghostscript features need those programs installed locally. Without them, the matching tools are turned off.
 
 If you run the frontend dev server behind a reverse proxy or a custom hostname, list the allowed hostnames in `FRONTEND_ALLOWED_HOSTS`, for example `FRONTEND_ALLOWED_HOSTS=dev.example.com,localhost`.
 

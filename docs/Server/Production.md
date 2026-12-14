@@ -110,5 +110,5 @@ server {
 
 ## 8. Plan for load and updates
 
-- Tune how many OCR and Office jobs run at once in [Process limits](./Operations/Process-Limits.md) and [LibreOffice parallel processing](./Operations/LibreOffice.md). For several nodes, see [Clustering](./Operations/Clustering.md) (Team and Enterprise).
+- Tune how many OCR and Office jobs run at once in [Process limits](./Operations/Process-Limits.md). For several nodes, see [Clustering](./Operations/Clustering.md) (Team and Enterprise).
 - Back up `configs/` before each update. Coming from V1? Read [Upgrading from V1](./Upgrading/Upgrading.md) first.
