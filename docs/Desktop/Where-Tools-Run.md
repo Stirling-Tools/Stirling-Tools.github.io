@@ -24,7 +24,7 @@ If your administrator enables [local document processing](./Managed-Deployment.m
 
 ## Self-Hosted
 
-- Every tool runs on your server, even ones your computer could run.
+- Every tool runs on your server, even ones your computer could run. The exception is **Sign with Certificate** with **This device**, which always signs on your computer.
 - If the server can't be reached, a **Your Stirling-PDF server is unreachable** banner appears and tools the built-in engine supports run on your computer until it's back.
 - Tools your server has turned off appear dimmed.
 
