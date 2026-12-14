@@ -9,13 +9,13 @@ description: Which desktop app tools run on your computer, which go to Stirling 
 
 Whether your file leaves your computer depends on your [connection mode](./Connection-Modes.md).
 
-If your administrator enables [local document processing](./Managed-Deployment.md#document-privacy), documents stay on the device in every mode. Once the app has checked which tools can run on your computer, it shows just those tools and conversion formats. Server storage and shared signing are turned off. You can still sign in and manage your account and billing. The defaults below apply when this policy is not enabled.
+If your administrator enables [local document processing](./Managed-Deployment.md#document-privacy), documents stay on the device in every mode. Once the app has checked which tools can run on your computer, it shows just those tools and conversion formats. Server storage, shared signing and the Processor are turned off. You can still sign in and manage your account and billing. The defaults below apply when this policy is not enabled.
 
 ## Local Only
 
 - Every tool runs on your computer. Nothing is uploaded.
 - Tools with a cloud badge run on Stirling Cloud or your server. Running one asks you to sign in to Stirling Cloud or connect to a server.
-- Converting Office files, HTML, web pages, Markdown, email or eBooks to PDF, PDF to Word, PowerPoint, RTF, HTML, XML, EPUB or PDF/A, and **Detect & Split Scanned Photos** run on your computer once you sign in.
+- Converting Office files, HTML, web pages, Markdown, email or eBooks to PDF, PDF to Word, PowerPoint, RTF, HTML, XML or EPUB, **Prepare for Archive (PDF/A)** and **Detect & Split Scanned Photos** run on your computer once you sign in.
 
 ## Stirling Cloud
 

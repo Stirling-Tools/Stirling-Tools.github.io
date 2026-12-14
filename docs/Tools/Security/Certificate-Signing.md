@@ -31,10 +31,10 @@ On a self-hosted server, an admin sets up the server certificate, which certific
    - **Logo behind signature** (visible signatures, on by default) - your organisation's logo if an admin uploaded one, otherwise the Stirling PDF logo, faded behind the signature.
    - **Certificate details** (visible signatures) - adds the certificate's full name.
    - **Reason** and **Location** - printed on a visible signature and saved in its properties.
-   - **Signer name** - printed only with **Your name**. Otherwise it is saved in the signature's properties only.
+   - **Signer name** - saved in the signature's properties, and printed as the large name when you pick **Your name**.
 6. For a visible signature, choose where it goes in **Signature placement**:
    - If the PDF has empty signature fields, pick **Signature field** and choose one, or pick **Custom position**.
-   - For a custom position, click **Place on the page**, then click the page. Drag the box to move it, or drag a corner to resize it. If you don't place it, it goes in the bottom-right corner of the **Signature page**.
+   - For a custom position, click **Place on the page**, then click the page. Drag the box to move it, or drag a corner to resize it. Unplaced, it goes in the bottom-right corner of the **Signature page**.
 7. Click **Sign PDF**.
 
 Good to know:
