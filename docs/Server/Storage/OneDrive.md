@@ -19,7 +19,7 @@ Let users open files from OneDrive and SharePoint in the editor, save them back,
 
 - Serve Stirling PDF over HTTPS at a stable address. Behind a reverse proxy, set `system.frontendUrl` to the public address so the redirect URIs match.
 - Allow outbound HTTPS from the server to `login.microsoftonline.com`, `graph.microsoft.com` and `*.sharepoint.com`.
-- Microsoft sign-in opens in a pop-up, so users' browsers need pop-ups allowed for Stirling PDF.
+- In a browser, Microsoft sign-in opens in a pop-up, so allow pop-ups for Stirling PDF.
 
 ## 1. Register an Entra app
 
@@ -110,7 +110,7 @@ Use a separate app registration for organisation connections, so these tenant-wi
 - Users sign in with the OAuth 2.0 authorization code flow and PKCE.
 - Refresh tokens for connected accounts and organisation connection secrets are encrypted at rest with AES-256-GCM ([Processor server settings](../Automation/Processor-Settings.md)).
 - The file picker downloads straight from Microsoft 365 to the browser. Saves and pipelines go through the server and Microsoft Graph.
-- Connected accounts reach only what the person can open. To limit who can connect, turn on **Assignment required** for the app under **Enterprise applications** in Entra.
+- Connected accounts reach only what the person can open. To limit who can connect, turn on **Assignment required** for the app under **Enterprise applications** in Entra, then assign the users or groups who need it.
 
 ## Troubleshooting
 

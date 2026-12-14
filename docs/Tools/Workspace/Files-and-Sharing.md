@@ -36,7 +36,7 @@ To save edits back, connect your account once: go to **Settings → Connected ac
 
 | Action | Result |
 |---|---|
-| **Update in OneDrive** | Replaces the original. OneDrive keeps the earlier version in its version history. |
+| **Update in OneDrive** | Replaces the original. The earlier version stays in the file's version history when the library has versioning on, which is the default. |
 | **Save a copy in OneDrive** | Saves `name (edited).pdf` next to the original. |
 | **Upload to OneDrive...** | Saves to a folder you choose. Available for any file. |
 | **Open in OneDrive** | Opens the original in OneDrive. |
