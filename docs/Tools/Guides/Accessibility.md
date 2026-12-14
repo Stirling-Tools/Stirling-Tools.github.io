@@ -14,7 +14,7 @@ sidebar_label: Accessibility
 - Select one or more PDFs and open **PDF accessibility** from the tool picker, under Verification.
 - Or open a PDF in the viewer and click **Accessibility** in the viewer's top bar.
 
-Tagging needs a window wider than 1024 pixels. On smaller screens you get the report only.
+Tagging works in windows wider than 1024 pixels. Smaller windows show the report.
 
 ## Check and fix a PDF
 
