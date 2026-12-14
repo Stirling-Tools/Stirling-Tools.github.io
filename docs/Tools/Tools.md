@@ -45,6 +45,7 @@ The most-used tools sit at the top of the picker. Each one has a keyboard shortc
 - **[Get ALL Info on PDF](./Security/Security.md#verification)** - show the version, fonts, page sizes, permissions and metadata.
 - **[Validate PDF Signature](./Security/Certificate-Signing.md#validating-signatures)** - check who signed a PDF and whether it changed afterwards.
 - **[Check PDF accessibility](./Security/Security.md#verification)** - check a PDF against PDF/UA-1 or PDF/UA-2 without changing it.
+- **[Prepare for Archive (PDF/A)](./Security/Security.md#verification)** - convert PDFs to PDF/A for long-term archiving.
 
 ## Document review
 

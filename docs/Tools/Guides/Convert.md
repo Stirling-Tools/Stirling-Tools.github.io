@@ -36,7 +36,7 @@ Image options: **Color Type** (**Color**, **Grayscale** or **Black & White**), *
 | Text | TXT, RTF, Markdown |
 | Images | PNG, JPG, GIF, TIFF, BMP, WEBP |
 | Web | HTML, XML |
-| Standards | PDF/A (archiving), PDF/X (print), PDF/UA (accessible) |
+| Standards | PDF/X (print), PDF/UA (accessible) |
 | eBook and comics | EPUB, AZW3, CBZ, CBR |
 
 Notes on some targets:
@@ -44,7 +44,8 @@ Notes on some targets:
 - **Images** - set **Color Type**, **DPI** (72-600, default 300) and **Output**: **Multiple** (default) for one image per page, or **Single** for one image containing all pages.
 - **Excel and CSV** - **Table detection** sets how strictly tables are found (**Balanced (recommended)** by default; try **Lenient** if none are found). For CSV, each table is its own file, zipped when there are several, unless you turn on **All tables in one file**.
 - **Word, PowerPoint and Excel** - run [OCR](./OCR.md) on scans first.
-- **PDF/A** - pick the level (default PDF/A-2b). **Strict Mode** stops with an error if the result does not fully conform. Digital signatures are removed.
 - **PDF/UA** - tags the PDF for screen readers. Add a description for each image, or the file comes back tagged but not certified.
+
+To convert to PDF/A, use **[Prepare for Archive (PDF/A)](../Security/Security.md#verification)**.
 
 In the desktop app, some conversions need Stirling Cloud or a server ([Where your tools run](../../Desktop/Where-Tools-Run.md)).
