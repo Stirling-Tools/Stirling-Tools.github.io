@@ -29,7 +29,7 @@ In the tool picker, these tools sit under **Signing**, **Document Security**, **
 - **Validate PDF Signature** - check who signed, whether their certificate is trusted and whether the file changed after signing. See [Validating signatures](./Certificate-Signing.md#validating-signatures).
 - **Get ALL Info on PDF** - show the PDF version, fonts, page sizes, permissions, metadata and more, as tables or JSON.
 - **Check PDF accessibility** - check a PDF against **PDF/UA-1** or **PDF/UA-2** without changing it. Each file gets **Pass**, **Partial** or **Fail**, and **Download accessibility report** saves the results as a PDF.
-- **Prepare for Archive (PDF/A)** - convert PDFs to PDF/A for long-term archiving. Pick the **PDF/A version** (default PDF/A-2b). Versions marked **(accessible)** also tag the document for screen readers. If the result does not fully conform, the tool stops with an error. Digital signatures are removed.
+- **Prepare for Archive (PDF/A)** - convert PDFs to PDF/A for long-term archiving. Pick the **PDF/A version** (default PDF/A-2b). Versions marked **(accessible)** also tag the document for screen readers. You only get a file back when it fully conforms. Conversion removes digital signatures, so sign afterwards.
 
 ## Removal
 
