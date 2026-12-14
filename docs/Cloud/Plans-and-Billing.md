@@ -13,7 +13,7 @@ Manual PDF tools are free, on Stirling Cloud and on your own server. Automation,
 
 | | Free | Team | Enterprise |
 |---|---|---|---|
-| Price | $0 | $1 per user per month | By quote |
+| Price | $0 | $1 per user per month, or $10 per user per year | By quote |
 | Credits each month | 1,000 | 2,500 | Set by your contract, unlimited on a licensed server |
 | Users | 5 | As many as you buy | Set by your contract |
 
@@ -65,10 +65,12 @@ Self-hosted servers [linked to your account](../Server/Licensing/Connect-to-Stir
 
 ## Upgrade to Team or add users
 
-A free team holds up to 5 people. The Team plan is $1 per user per month, and you choose how many users to pay for.
+A free team holds up to 5 people. The Team plan is $1 per user per month, or $10 per user per year, and you choose how many users to pay for.
 
 1. In **Usage & Billing**, select **Compare plans → Upgrade to Team**, or **Add capacity** on the **Users** row.
 2. Choose **Monthly** or **Annually** and the number of users, then select **Continue to payment**.
+
+If you bought users in blocks of 100, changing your number of users moves your subscription to per-user pricing.
 
 For data residency or SCIM, select **Get an enterprise quote**. Single sign-on through your own identity provider needs a self-hosted server ([OAuth2 / OIDC single sign-on](../Server/Security/OAuth-SSO.md)).
 

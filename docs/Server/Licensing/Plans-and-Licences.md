@@ -15,7 +15,7 @@ Self-hosted servers use credits too. Tools you run by hand are always free, and 
 
 | Feature | Free | Team | Enterprise |
 |---|---|---|---|
-| Price | $0 | $1 per user per month | By quote |
+| Price | $0 | $1 per user per month, or $10 per user per year | By quote |
 | Users | 5 | As many as you buy | Set by your contract |
 | All PDF tools, [OAuth2 / OIDC single sign-on](../Security/OAuth-SSO.md), server certificate [signing](../Security/Signing.md) | Yes | Yes | Yes |
 | Monthly [credits](./Connect-to-Stirling-Cloud.md#credits-on-your-server) (automation, AI and API calls) | 1,000 | 2,500 | Unlimited |
