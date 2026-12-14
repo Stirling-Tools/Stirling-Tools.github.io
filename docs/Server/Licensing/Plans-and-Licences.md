@@ -35,7 +35,7 @@ The Team and Enterprise plans need a login-capable build (`latest`, `latest-fat`
 - **Team plan:** the users you bought on stirling.com.
 - **Enterprise plan:** the licence sets the limit.
 
-When the server reaches its limit, no more users can be added and admins see a notice such as **Team plan needed** or **Your server has more users than your plan covers**. To add users on the Team plan, buy another block of 100 on stirling.com. See [Upgrade to Team or add users](../../Cloud/Plans-and-Billing.md#upgrade-to-team-or-add-users).
+When the server reaches its limit, no more users can be added and admins see a notice such as **Team plan needed** or **Your server has more users than your plan covers**. To add users on the Team plan, buy more seats on stirling.com. See [Upgrade to Team or add users](../../Cloud/Plans-and-Billing.md#upgrade-to-team-or-add-users).
 
 ## Get the Team or Enterprise plan
 
