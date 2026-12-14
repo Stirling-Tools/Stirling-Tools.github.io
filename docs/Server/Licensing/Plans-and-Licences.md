@@ -13,7 +13,7 @@ A self-hosted server runs on the Free plan until you add the Team or Enterprise 
 
 | Feature | Free | Team | Enterprise |
 |---|---|---|---|
-| Users | 5 | 100, more in blocks of 100 | Set by your contract |
+| Users | 5 | 5 free, then $1 per user a month | Set by your contract |
 | All PDF tools, [OAuth2 / OIDC single sign-on](../Security/OAuth-SSO.md), server certificate [signing](../Security/Signing.md) | Yes | Yes | Yes |
 | Monthly [processing allowance](./Connect-to-Stirling-Cloud.md#processing-allowance) (automation, AI and API calls) | 1,000 units | 2,500 units | Unlimited |
 | [External database](../Storage/Database.md) and [clustering](../Operations/Clustering.md) | - | Yes | Yes |
@@ -35,7 +35,7 @@ The Team and Enterprise plans need a login-capable build (`latest`, `latest-fat`
 - **Team plan:** the users you bought on stirling.com.
 - **Enterprise plan:** the licence sets the limit.
 
-When the server reaches its limit, no more users can be added and admins see a notice such as **Team plan needed** or **Your server has more users than your plan covers**. To add users on the Team plan, buy more seats on stirling.com. See [Upgrade to Team or add users](../../Cloud/Plans-and-Billing.md#upgrade-to-team-or-add-users).
+When the server reaches its limit, no more users can be added and admins see a notice such as **Team plan needed** or **Your server has more users than your plan covers**. To add users on the Team plan, add users on stirling.com. See [Upgrade to Team or add users](../../Cloud/Plans-and-Billing.md#upgrade-to-team-or-add-users).
 
 ## Get the Team or Enterprise plan
 
@@ -43,7 +43,7 @@ Only the organization owner can link the server or activate a licence, and login
 
 **Team plan:** link the server to your account on stirling.com, then sign up for the Team plan there. See [Connect to Stirling Cloud](./Connect-to-Stirling-Cloud.md) and [Upgrade to Team or add users](../../Cloud/Plans-and-Billing.md#upgrade-to-team-or-add-users).
 
-**Paid API service:** link the server to Stirling Cloud so API calls use your Stirling Cloud account's allowance and credits. See [Processing allowance](./Connect-to-Stirling-Cloud.md#processing-allowance).
+**API calls beyond the allowance:** link the server to Stirling Cloud so API calls use your Stirling Cloud account's allowance and credits. See [Processing allowance](./Connect-to-Stirling-Cloud.md#processing-allowance).
 
 **Enterprise plan:** [book a demo](https://stirling.com/book-a-demo) or email support@stirlingpdf.com. You get a licence key, or a certificate file for servers without internet access.
 
