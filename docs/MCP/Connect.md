@@ -42,7 +42,7 @@ Claude Desktop (`claude_desktop_config.json`) reaches remote servers through the
 }
 ```
 
-Guests can't connect MCP clients. Every tool call counts towards your team's usage, like API calls ([Plans, credits and billing](../Cloud/Plans-and-Billing.md)).
+Guests can't connect MCP clients. Every tool call uses your team's credits, like API calls ([Plans and pricing](../Plans-and-Pricing.md)).
 
   </TabItem>
   <TabItem value="self-hosted" label="Self-hosted">

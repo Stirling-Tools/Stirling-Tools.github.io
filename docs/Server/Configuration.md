@@ -31,7 +31,7 @@ Select your avatar in the left bar, then **Settings**. **Preferences** holds eac
 
 | Page | What you can change | Details |
 |---|---|---|
-| **Workspace → Usage & Billing** | Licence key, plan and seats | [Plans and licences](./Licensing/Plans-and-Licences.md) |
+| **Workspace → Usage & Billing** | Licence key, plan and seats | [Licences](./Licensing/Plans-and-Licences.md) |
 | **Workspace → Users** | Invite people, roles, teams, ownership | [Sign-in and security](./Security/Sign-in-and-Security.md) |
 | **Server → System** | Branding & appearance, User Preference Defaults, Endpoint Management, File Storage & Sharing, Folder Access, Custom Paths, Custom Metadata, Certificate Signing, AI Form Detection | [Turn features on or off](./Customisation/Features-and-Endpoints.md), [UI and branding](./Customisation/Branding.md) |
 | **Server → Sign-in & security** | Login on or off, login method, lockout, single sign-on, PDF permissions, audit logging | [Sign-in and security](./Security/Sign-in-and-Security.md) |

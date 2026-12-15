@@ -7,7 +7,7 @@ sidebar_label: Connect to Stirling Cloud
 
 # Connect to Stirling Cloud
 
-Link your server to your Stirling Cloud account to use its plan, users and credits. Linking is how a Free or Team server gets more than 1,000 credits a month, including for a server used only through the API. It is optional on the Enterprise plan.
+Link your server to your Stirling Cloud account to use its plan, users and credits. Linking is how a server gets the Team plan and your team's credits, including a server used only through the API. It is optional on the Enterprise plan.
 
 Linking gives the server:
 
@@ -27,11 +27,11 @@ Using the tools by hand never uses credits. These do:
 | AI tools | AI |
 | PDF tool calls made with an API key | API |
 
-A credit is counted the same way as on Stirling Cloud: one credit covers one file of up to 25 pages and 5 MB, every input file of a multi-file operation counts, and a call or step that fails uses no credits. See [How credits are counted](../../Cloud/Plans-and-Billing.md#how-credits-are-counted).
+Credits are counted the same way as on Stirling Cloud. See [How credits are counted](../../Plans-and-Pricing.md#how-credits-are-counted).
 
 An unlinked server gets 1,000 free credits a month. When they run out, automation, AI and API calls stop until the next month and API calls return HTTP `402` with `ACCOUNT_LINK_REQUIRED`. Manual tools keep working.
 
-A linked server uses your team's monthly credits instead (2,500 on the Team plan), and pay-as-you-go on the [Processor plan](../../Cloud/Plans-and-Billing.md#turn-on-the-processor-plan).
+A linked server uses your team's monthly credits instead (2,500 on the Team plan), and pay-as-you-go on the [Processor plan](../../Plans-and-Pricing.md#turn-on-the-processor-plan).
 
 ## Connect your server
 
@@ -45,7 +45,7 @@ Only the account owner can approve a server. If the address doesn't use HTTPS, S
 
 ## What is sent
 
-[![Your server sends its user count, usage totals and instance details every 24 hours and receives its plan, Team allowance and processing credits.](/img/account-linking-explained.png)](/img/account-linking-explained.png)
+[![Your server sends its user count, usage totals and instance details every 24 hours and receives its plan and its team's credits.](/img/account-linking-explained.png)](/img/account-linking-explained.png)
 
 When you connect, the server sends its name and address. It then syncs straight away and every 24 hours: it sends its user count, credits used and instance ID, and gets back your account's plan, user allowance and remaining credits. No PDFs, filenames or user lists are sent.
 

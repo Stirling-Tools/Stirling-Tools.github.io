@@ -19,7 +19,7 @@ If your administrator enables [local document processing](./Managed-Deployment.m
 ## Stirling Cloud
 
 - Tools run on your computer whenever the built-in engine can run them. The rest show a cloud badge and are sent to Stirling Cloud ([Files and privacy](../Cloud/Files-and-Privacy.md)).
-- Running tools by hand doesn't use credits. AI, processing folders and pipelines always use Stirling Cloud and use credits ([Plans, credits and billing](../Cloud/Plans-and-Billing.md)).
+- Running tools by hand doesn't use credits. AI, processing folders and pipelines always use Stirling Cloud and use credits ([Plans and pricing](../Plans-and-Pricing.md)).
 
 ## Self-Hosted
 

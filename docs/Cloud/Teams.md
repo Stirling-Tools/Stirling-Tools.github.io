@@ -30,7 +30,7 @@ The person signs in or creates an account with the invited address, then selects
 
 - Invitations expire after 7 days. Withdraw one with **Cancel invitation**.
 - You can't invite someone who pays for their own subscription.
-- A free team holds up to 5 people. For more, [upgrade to Team](./Plans-and-Billing.md#upgrade-to-team-or-add-users).
+- A free team holds up to 5 people. For more, [upgrade to Team](../Plans-and-Pricing.md#upgrade-to-team-or-add-users).
 
 ## Leave or remove
 

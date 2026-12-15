@@ -114,7 +114,7 @@ There are no dedicated plugins for n8n, Zapier, Make or Power Automate. Use the 
 
 Running regular tools yourself in the app doesn't count. Tool calls made with an API key do:
 
-- **Stirling Cloud:** every API-key call uses your team's credits. When the free credits or your spend cap run out, calls return `402` with `PAYG_LIMIT_REACHED`. See [Plans, credits and billing](../Cloud/Plans-and-Billing.md).
+- **Stirling Cloud:** every API-key call uses your team's credits. When the team's credits or your spend cap run out, calls return `402` with `PAYG_LIMIT_REACHED`. See [Plans and pricing](../Plans-and-Pricing.md).
 - **Self-hosted on the Free or Team plan:** calls use the server's 1,000 free credits a month, or the credits of your linked Stirling Cloud account, and return `402` with `ACCOUNT_LINK_REQUIRED` when they run out. To run a paid API service, link the server: see [Running a paid API service](../Server/Licensing/Plans-and-Licences.md#running-a-paid-api-service).
 
-Each call uses at least one credit for each input file, and a call that fails uses none. See [How credits are counted](../Cloud/Plans-and-Billing.md#how-credits-are-counted).
+Each call uses at least one credit for each input file, and a call that fails uses none. See [How credits are counted](../Plans-and-Pricing.md#how-credits-are-counted).

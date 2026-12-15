@@ -11,12 +11,12 @@ Stirling Cloud is Stirling PDF hosted for you at [stirling.com/app](https://stir
 
 Your avatar at the bottom of the left bar opens **Settings** for your account, team, API keys and billing.
 
-Manual tools are free. Automation, AI and API calls use credits ([Plans, credits and billing](./Plans-and-Billing.md)).
+Manual tools are free. Automation, AI and API calls use credits ([Plans and pricing](../Plans-and-Pricing.md)).
 
 <Cards cols="3">
 <Card title="Account and sign-in" icon="key" href="./Account.md">Sign-in options, guest mode and deleting your account.</Card>
 <Card title="Teams" icon="users" href="./Teams.md">Invite people and share a plan.</Card>
-<Card title="Plans, credits and billing" icon="card" href="./Plans-and-Billing.md">Credits, spend caps and invoices.</Card>
+<Card title="Plans and pricing" icon="card" href="../Plans-and-Pricing.md">Credits, spend caps and invoices.</Card>
 <Card title="Files and privacy" icon="lock" href="./Files-and-Privacy.md">Where your files go and how long they are kept.</Card>
 <Card title="Processor and AI on Cloud" icon="sparkles" href="./Processor-and-AI.md">What is different on Cloud.</Card>
 <Card title="API and MCP" icon="code" href="./API-and-MCP.md">Call Stirling from code or an AI assistant.</Card>
