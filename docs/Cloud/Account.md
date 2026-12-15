@@ -11,7 +11,9 @@ description: Sign in to Stirling Cloud or use it as a guest, and manage your pas
 
 Go to [stirling.com/app](https://stirling.com/app) and enter your email and password, or choose **Sign in with Google**, **Sign in with GitHub** or **Use magic link instead** (Stirling emails you a sign-in link).
 
-To use the same account in the desktop app, see [Connection modes](../Desktop/Connection-Modes.md).
+If your team uses [company SSO](./Company-SSO.md#sign-in-with-your-company), open your company sign-in link or select **Continue with company SSO**. If you already belong to the team, [link your existing account](./Company-SSO.md#link-an-existing-stirling-account) to keep your role and data.
+
+Use a web browser for company SSO. For other sign-in options in the desktop app, see [Connection modes](../Desktop/Connection-Modes.md).
 
 ## Create an account
 
@@ -37,4 +39,4 @@ Select your avatar in the left bar and choose **Log out**.
 
 ## Delete your account
 
-Open **Settings → Account Settings → Overview**, select **Delete Account**, type your email address and select **Delete My Account**. Deletion is permanent. Guest accounts do not have this option.
+Open **Settings → Account Settings → Overview**, select **Delete Account**, type your email address and select **Delete My Account**. Deletion is permanent. Guests and members of teams managed through company SSO can't delete their own accounts.

@@ -7,7 +7,7 @@ description: How Stirling Cloud teams share a plan and credits, and how owners i
 
 # Teams
 
-Every Stirling Cloud account belongs to a team, which shares one plan and credit allowance. When you sign up you get a personal team with just you in it.
+Every Stirling Cloud account belongs to a team, which shares one plan and credit allowance. When you sign up you get a personal team with just you in it. If you [join through company SSO](./Company-SSO.md#sign-in-with-your-company), you join your company's team directly.
 
 ## Owners and members
 
@@ -18,13 +18,15 @@ Every Stirling Cloud account belongs to a team, which shares one plan and credit
 | Invite and remove members, rename the team | Yes | No |
 | Manage the plan, spend cap and invoices | Yes | No |
 | Approve self-hosted servers | Yes | No |
-| Leave the team | After handing over ownership | Yes |
+| Leave a team without company SSO | After handing over ownership | Yes |
 
 Owners manage the team in **Settings → Workspace → Users**. Members see it under **Settings → Account Settings → Users**. In the desktop app it is under **Settings → Team**.
 
 ## Invite members
 
-Select **Invite people**, enter the email address and select **Send invite**.
+For an Enterprise team using [company SSO](./Company-SSO.md#set-up-sso), assign people to your sign-in application and share the **Company sign-in link** instead of an email invitation.
+
+For other teams, select **Invite people**, enter the email address and select **Send invite**.
 
 The person signs in or creates an account with the invited address, then selects **Accept** on the banner.
 
@@ -33,6 +35,10 @@ The person signs in or creates an account with the invited address, then selects
 - A free team holds up to 5 people. For more, [upgrade to Team](./Plans-and-Billing.md#upgrade-to-team-or-add-users).
 
 ## Leave or remove
+
+On teams with company SSO enabled, members can't leave on their own. A team leader must [remove access at the provider and in Stirling](./Company-SSO.md#remove-a-member).
+
+For other teams, use the following options.
 
 - **Members:** select **Leave Team** to return to your personal team.
 - **Owners:** select **Remove from team** on a member. They keep their account but lose access to the team.

@@ -49,7 +49,9 @@ A free team holds up to 5 people. The Team plan adds users in blocks of 100.
 1. In **Usage & Billing**, select **Compare plans → Upgrade to Team**, or **Add capacity** on the **Users** row.
 2. Choose **Monthly** or **Annually** and the number of users, then select **Continue to payment**.
 
-For data residency or SCIM, select **Get an enterprise quote**. Single sign-on through your own identity provider needs a self-hosted server ([OAuth2 / OIDC single sign-on](../Server/Security/OAuth-SSO.md)).
+On a Stirling Cloud Enterprise plan or trial, a team leader can [set up company SSO](./Company-SSO.md#set-up-sso) with Microsoft Entra ID or another SAML 2.0 provider. For a self-hosted server, see [SAML](../Server/Security/SAML-SSO.md) or [OAuth2 / OIDC](../Server/Security/OAuth-SSO.md).
+
+For data residency or SCIM, select **Get an enterprise quote**.
 
 ## Payment, invoices and cancelling
 
