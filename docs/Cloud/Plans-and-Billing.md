@@ -33,7 +33,7 @@ The monthly allowance belongs to the team and resets each month. **Free credits*
 ## How credits are counted
 
 - **One credit covers one file of up to 25 pages and 5 MB.**
-- A larger file uses one credit per 25 pages or per 5 MB, whichever gives more, up to 1,000 credits for a single file.
+- A larger file uses one credit per 25 pages or per 5 MB, whichever gives more.
 - An operation that takes several files, such as merge or compare, counts every input file.
 - A file going through the steps of one automation or pipeline run counts once. A very long chain of steps can count again.
 - A call or step that fails uses no credits. If a run fails after earlier steps succeeded, the credit for those steps is kept.
