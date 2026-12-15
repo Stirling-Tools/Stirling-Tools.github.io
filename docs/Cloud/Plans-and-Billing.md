@@ -14,7 +14,7 @@ Manual PDF tools are free, on Stirling Cloud and on your own server. Automation,
 | | Free | Team | Enterprise |
 |---|---|---|---|
 | Price | $0 | $1 per user per month, or $10 per user per year | By quote |
-| Credits each month | 1,000 | 2,500 | Set by your contract, unlimited on a licensed server |
+| Credits each month | 1,000 | 2,500 | Set by your contract |
 | Users | 5 | As many as you buy | Set by your contract |
 
 The current prices are also on [stirling.com/pricing](https://stirling.com/pricing). For what each plan unlocks on a self-hosted server, see [Plans and licences](../Server/Licensing/Plans-and-Licences.md).
