@@ -38,7 +38,7 @@ The monthly allowance belongs to the team and resets each month. **Free credits*
 - A file going through the steps of one automation or pipeline run counts once. A very long chain of steps can count again.
 - A call or step that fails uses no credits.
 
-For example, a 60-page, 2 MB file uses 3 credits. Merging three 10-page files uses 3 credits, one for each file.
+For example, a 60-page, 2 MB file uses 3 credits.
 
 These rules are the same on Stirling Cloud and on a self-hosted server.
 
@@ -69,8 +69,6 @@ A free team holds up to 5 people. The Team plan is $1 per user per month, or $10
 
 1. In **Usage & Billing**, select **Compare plans → Upgrade to Team**, or **Add capacity** on the **Users** row.
 2. Choose **Monthly** or **Annually** and the number of users, then select **Continue to payment**.
-
-If you bought users in blocks of 100, changing your number of users moves your subscription to per-user pricing.
 
 For data residency or SCIM, select **Get an enterprise quote**. Single sign-on through your own identity provider needs a self-hosted server ([OAuth2 / OIDC single sign-on](../Server/Security/OAuth-SSO.md)).
 
