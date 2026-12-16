@@ -1,31 +1,13 @@
 ---
 sidebar_position: 1
-title: Plans and licences
-description: What the Free, Team and Enterprise plans unlock on a self-hosted server, how to get the Team plan, and how to activate an Enterprise licence.
-sidebar_label: Plans & licences
+title: Licences
+description: How to put the Team or Enterprise plan on a self-hosted server, user limits, and how to activate an Enterprise licence.
+sidebar_label: Licences
 ---
 
-# Plans and licences
+# Licences
 
-A self-hosted server runs on the Free plan until you add the Team or Enterprise plan. Prices are on [stirling.com/pricing](https://stirling.com/pricing). For Stirling Cloud plans, see [Plans, credits and billing](../../Cloud/Plans-and-Billing.md).
-
-## What each plan unlocks
-
-| Feature | Free | Team | Enterprise |
-|---|---|---|---|
-| Users | 5 | 100, more in blocks of 100 | Set by your contract |
-| All PDF tools, [OAuth2 / OIDC single sign-on](../Security/OAuth-SSO.md), server certificate [signing](../Security/Signing.md) | Yes | Yes | Yes |
-| Monthly [processing allowance](./Connect-to-Stirling-Cloud.md#processing-allowance) (automation, AI and API calls) | 1,000 units | 2,500 units | Unlimited |
-| [External database](../Storage/Database.md) and [clustering](../Operations/Clustering.md) | - | Yes | Yes |
-| S3 or database [file storage](../Storage/File-Storage.md) | - | Yes | Yes |
-| [Encryption at rest](../Storage/File-Storage.md#encryption-at-rest) for stored files | - | Yes | Yes |
-| Prometheus metrics ([usage monitoring](../Operations/Usage-Monitoring.md)) | - | Yes | Yes |
-| Custom PDF metadata | - | Yes | Yes |
-| [SAML2 single sign-on](../Security/SAML-SSO.md) | - | - | Yes |
-| [SCIM user provisioning](../Security/Sign-in-and-Security.md#scim-user-provisioning) | - | - | Yes |
-| [Audit logging](../Security/Audit-Logging.md) and **Usage Analytics** | - | - | Yes |
-| Database backup and import email notifications | - | - | Yes |
-| Offline activation with a certificate file | - | - | Yes |
+A self-hosted server runs on the Free plan until you add the Team or Enterprise plan. For prices, what each plan includes and how credits work, see [Plans and pricing](../../Plans-and-Pricing.md).
 
 The Team and Enterprise plans need a login-capable build (`latest`, `latest-fat` or `Stirling-PDF-with-login.jar`). The `latest-ultra-lite` image and the other JARs have no plans or admin settings.
 
@@ -35,13 +17,21 @@ The Team and Enterprise plans need a login-capable build (`latest`, `latest-fat`
 - **Team plan:** the users you bought on stirling.com.
 - **Enterprise plan:** the licence sets the limit.
 
-When the server reaches its limit, no more users can be added and admins see a notice such as **Team plan needed** or **Your server has more users than your plan covers**. To add users on the Team plan, buy another block of 100 on stirling.com. See [Upgrade to Team or add users](../../Cloud/Plans-and-Billing.md#upgrade-to-team-or-add-users).
+When the server reaches its limit, no more users can be added and admins see a notice such as **Team plan needed** or **Your server has more users than your plan covers**. To add users on the Team plan, buy more users on stirling.com. See [Upgrade to Team or add users](../../Plans-and-Pricing.md#upgrade-to-team-or-add-users).
+
+## Running a paid API service
+
+A server used only through the API, with no one using the tools by hand, still uses credits for its API calls. An unlinked server stops API calls when its 1,000 free credits run out, and returns HTTP `402` with `ACCOUNT_LINK_REQUIRED`.
+
+To keep the API running past that, [link the server to your Stirling Cloud account](./Connect-to-Stirling-Cloud.md). The server then uses your team's credits, and the team owner can [turn on the Processor plan](../../Plans-and-Pricing.md#turn-on-the-processor-plan) to pay as you go up to a monthly spend limit. For a server without internet access, ask for an Enterprise licence.
+
+Linking needs login, so run `Stirling-PDF-with-login.jar` or the `latest` image with login on, not `Stirling-PDF-server.jar`.
 
 ## Get the Team or Enterprise plan
 
 Only the organization owner can link the server or activate a licence, and login must be on.
 
-**Team plan:** link the server to your account on stirling.com, then sign up for the Team plan there. See [Connect to Stirling Cloud](./Connect-to-Stirling-Cloud.md) and [Upgrade to Team or add users](../../Cloud/Plans-and-Billing.md#upgrade-to-team-or-add-users).
+**Team plan:** link the server to your account on stirling.com, then sign up for the Team plan there. See [Connect to Stirling Cloud](./Connect-to-Stirling-Cloud.md) and [Upgrade to Team or add users](../../Plans-and-Pricing.md#upgrade-to-team-or-add-users).
 
 **Enterprise plan:** [book a demo](https://stirling.com/book-a-demo) or email support@stirlingpdf.com. You get a licence key, or a certificate file for servers without internet access.
 
@@ -80,7 +70,7 @@ For a certificate file, put it in the config folder and point to it with the `fi
 
 ## Billing and the organization owner
 
-- **Team plan:** manage the plan, users, invoices and cancelling on stirling.com. See [Plans, credits and billing](../../Cloud/Plans-and-Billing.md).
+- **Team plan:** manage the plan, users, invoices and cancelling on stirling.com. See [Plans and pricing](../../Plans-and-Pricing.md).
 - **A licence bought in the app:** on **Settings → Workspace → Usage & Billing**, select **Manage** on your current plan to open the Stripe billing portal. Stripe may email you a sign-in link first.
 
 Only the organization owner can manage **Usage & Billing** and the link to Stirling Cloud. The owner is the first admin account. To hand it over, open **Settings → Workspace → Users**, set another user's role to **Org Owner** and confirm **Transfer ownership**. The new owner becomes an admin.

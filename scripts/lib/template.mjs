@@ -199,7 +199,7 @@ const GROUP_LABELS = { setup: 'Setup', guides: 'Guides' };
 const CHEV = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg>';
 
 // Each space is a collapsible section; the current one starts open.
-function sidebarHtml(spaces, page) {
+function sidebarHtml(spaces, page, links = []) {
   const current = page?.space ?? null;
   const currentUrl = page?.url ?? '__none__';
   const section = s => {
@@ -214,7 +214,8 @@ function sidebarHtml(spaces, page) {
   const groups = [...new Set(spaces.map(s => s.group))];
   const body = groups.map(g => `<div class="space-group">${GROUP_LABELS[g] ?? g}</div>${spaces.filter(s => s.group === g).map(section).join('')}`).join('');
   const home = `<a class="space-home" href="${href('/')}"><span class="space-icon">${icon('home', 16)}</span><span class="space-name">Home</span></a>`;
-  return `<aside class="sidebar"><div class="sidebar-search"><div id="docsearch"></div></div><nav class="space-nav" aria-label="Docs">${home}${body}</nav></aside>`;
+  const top = links.map(p => `<a class="space-home space-link${p.url === currentUrl ? ' active' : ''}" href="${href(p.url)}"><span class="space-icon">${icon(p.icon ?? 'link', 16)}</span><span class="space-name">${escapeHtml(p.sidebarLabel)}</span></a>`).join('');
+  return `<aside class="sidebar"><div class="sidebar-search"><div id="docsearch"></div></div><nav class="space-nav" aria-label="Docs">${home}${top}${body}</nav></aside>`;
 }
 
 function categoryContains(cat, url) {
@@ -365,13 +366,13 @@ export function renderFragment({ page, bodyHtml, spaces, prev, next, headings, e
   };
 }
 
-export function renderPage({ page, bodyHtml, spaces, prev, next, headings, siteUrl, editUrl }) {
+export function renderPage({ page, bodyHtml, spaces, links, prev, next, headings, siteUrl, editUrl }) {
   return `${head({ title: page.title, description: page.description, url: page.url, siteUrl, unlisted: page.unlisted })}
 <body data-space="${page.space ?? ''}" data-layout="${page.layout ?? ''}">
 <a class="skip-link" href="#content">Skip to content</a>
 ${navbar()}
 <div class="layout">
-${sidebarHtml(spaces, page)}
+${sidebarHtml(spaces, page, links)}
 <div class="page-panel">
 <main class="content" id="content">
   <article class="doc">
@@ -389,12 +390,12 @@ ${scripts()}
 </html>`;
 }
 
-export function render404({ spaces, siteUrl }) {
+export function render404({ spaces, links, siteUrl }) {
   return `${head({ title: 'Page Not Found', description: null, url: '/404.html', siteUrl })}
 <body data-space="">
 ${navbar()}
 <div class="layout">
-${sidebarHtml(spaces, null)}
+${sidebarHtml(spaces, null, links)}
 <div class="page-panel">
 <main class="content">
   <article class="doc notfound">

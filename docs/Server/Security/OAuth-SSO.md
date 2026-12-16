@@ -188,6 +188,8 @@ If an SSO attempt fails, or after a user signs out, the browser shows the login 
 | Signed in, but sent to the wrong address | Check the reverse proxy forwards the `X-Forwarded-*` headers. |
 | No account created | Set `autoCreateUser: true`, or add the user first when `blockRegistration` is `true`. Check you haven't reached your user limit. |
 | "Attribute value for 'email' cannot be null" | The provider doesn't send the claim named in `useAsUsername` (common with ADFS and Entra ID). See below. |
+| Back on the login page with `errorOAuth=invalidUsername` in the address | The claim in `useAsUsername` is missing or isn't a valid username. It must be an email address, or 2-50 letters and digits with no spaces, where `.`, `_`, `+`, `-` and `@` may appear singly between them. `all_users`, `anonymoususer`, letters such as `ß` that change in upper case, and names mixing lookalike alphabets are also refused. Claims like `name` often hold a full name with a space; use `email` or `preferred_username` instead. |
+| Sign-in fails after returning from the provider, with `OAuth2 token exchange for '<provider>' at <token URL> failed` in the server log | If that line says the reply was compressed in a format Stirling-PDF did not ask for, or the body was cut short, turn off compression or response rewriting for the token URL on the provider or the proxy in front of it. |
 
 To see which claims your provider sends, set `security.oauth2.debugLogging: true` and sign in again; the claims appear in the server log. Pick one that is present for `useAsUsername`, then turn `debugLogging` off, because it logs personal data.
 

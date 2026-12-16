@@ -34,6 +34,8 @@ The server certificate lets users choose **Server** as the certificate source in
 
 On first start the server creates a self-signed certificate and keeps it in `configs/server-certificate.p12`. Change it in **Settings → Server → System → Certificate Signing**, or in `settings.yml`. Changes apply after a restart.
 
+In the same place, **Signature logo** sets the faded logo drawn behind visible signatures. Click **Upload logo** (PNG or JPEG, up to 2 MB and 4096 pixels on each side), or **Use the Stirling PDF logo** to go back to the default. It applies straight away.
+
 | Setting | In the app | Default |
 |---|---|---|
 | `system.serverCertificate.enabled` | **Enable Certificate Signing** | `true` |
@@ -76,6 +78,7 @@ Restart after changing the certificate. Give `server-cert.cer` to anyone who nee
         trust:
           serverAsAnchor: true    # certificates from this server
           useSystemTrust: true    # the Java runtime's trust store
+          useOSTrust: null        # the operating system's trust store; null trusts it only in the desktop app's own backend
           useMozillaBundle: true  # the bundled Mozilla CA list
           useAATL: false          # Adobe Approved Trust List, downloaded at startup
           useEUTL: false          # EU Trusted List (eIDAS), downloaded at startup
@@ -90,6 +93,7 @@ Restart after changing the certificate. Give `server-cert.cer` to anyone who nee
     ```bash
     SECURITY_VALIDATION_TRUST_SERVERASANCHOR=true
     SECURITY_VALIDATION_TRUST_USESYSTEMTRUST=true
+    # SECURITY_VALIDATION_TRUST_USEOSTRUST=true   # leave unset to trust it only in the desktop app's own backend
     SECURITY_VALIDATION_TRUST_USEMOZILLABUNDLE=true
     SECURITY_VALIDATION_TRUST_USEAATL=false
     SECURITY_VALIDATION_TRUST_USEEUTL=false
@@ -101,7 +105,7 @@ Restart after changing the certificate. Give `server-cert.cer` to anyone who nee
 </Tabs>
 
 - Trust sources load at startup, so restart after changing them.
-- To trust your own certificate authority, add it to the Java runtime's trust store.
+- To trust your own certificate authority, add it to the Java runtime's trust store. Or set `useOSTrust: true` to trust the roots your organisation deploys to the operating system (Windows certificate store, macOS keychain or Linux CA bundle).
 - A certificate a user uploads in the tool replaces all of these for that one check.
 
 ### Revocation checking

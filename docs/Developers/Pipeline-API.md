@@ -9,7 +9,7 @@ description: Run several Stirling PDF tools on one or more files in a single req
 
 Send files and a JSON pipeline to `POST /api/v1/pipeline/handleData` to run several tools in one request. The same JSON format is used by server [folder scanning](../Server/Storage/Folder-Scanning.md).
 
-Authentication and base URLs are the same as for the [REST API](./API.md). Pipeline steps count as automation; see [Processing allowance](../Server/Licensing/Connect-to-Stirling-Cloud.md#processing-allowance).
+Authentication and base URLs are the same as for the [REST API](./API.md). Pipeline steps count as automation; see [Credits on your server](../Server/Licensing/Connect-to-Stirling-Cloud.md#credits-on-your-server).
 
 ## JSON format
 

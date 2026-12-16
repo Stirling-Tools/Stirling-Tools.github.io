@@ -26,7 +26,9 @@ export function loadContent(docsDir) {
     if (node.type === 'category' && node.space) navOrder(node).forEach(p => { p.space = node.space.id; });
   }
   for (const p of pages) p.space ??= null;
-  return { tree: listed, pages, spaces };
+  // Listed top-level pages (not the home page) sit under Home in every sidebar
+  const links = listed.items.filter(i => i.type === 'doc' && i.layout !== 'home');
+  return { tree: listed, pages, spaces, links };
 }
 
 function listedNavigation(node) {
@@ -107,6 +109,7 @@ function walkDir(dir, rootDir) {
       description: fm.description ?? null,
       unlisted: fm.unlisted === true,
       layout: fm.layout ?? null,
+      icon: fm.icon ?? null,
       body: content,
       isIndex,
     };

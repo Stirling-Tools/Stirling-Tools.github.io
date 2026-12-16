@@ -55,7 +55,7 @@ With an Enterprise licence and [email](../Security/Sign-in-and-Security.md#email
 
 ## External database
 
-Use PostgreSQL instead of the built-in database, for example to share one database across [clustered](../Operations/Clustering.md) servers or to use your existing backup tooling. It needs a build with login and a Team or Enterprise licence. Without one, a server using an external database refuses to process files; sign-in, settings and licence activation still work ([Plans and licences](../Licensing/Plans-and-Licences.md)).
+Use PostgreSQL instead of the built-in database, for example to share one database across [clustered](../Operations/Clustering.md) servers or to use your existing backup tooling. It needs a build with login and a Team or Enterprise licence. Without one, a server using an external database refuses to process files; sign-in, settings and licence activation still work ([Licences](../Licensing/Plans-and-Licences.md)).
 
 The new database starts empty. If the server already has users, read [Switch an existing server](#switch-an-existing-server) first.
 
