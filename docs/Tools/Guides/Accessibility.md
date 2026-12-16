@@ -20,7 +20,7 @@ Tagging works in windows wider than 1024 pixels. Smaller windows show the report
 
 1. Pick a standard at the top: **PDF/UA-1** or **PDF/UA-2 (PDF 2.0)**. The check runs straight away.
 2. Read the result: **Pass**, **Partial** or **Fail**, with a **Breakdown** of issues and a list of **Manual checks** to tick off yourself. With several files, pick one from the list above the results.
-3. Click **Auto-tag** to tag the whole document in one go. It guesses headings and headers or footers, so check headings, lists and reading order afterwards.
+3. If the PDF doesn't pass, click **Auto-tag** to tag the whole document in one go. It guesses headings and headers or footers, so check headings, lists and reading order afterwards.
 4. Click an issue's fix button, such as **Tag content on page 1** or **Describe the image on page 1**, to jump to that spot in the viewer. The review card beside the page shows how to tag what's selected.
 5. In the **Language** and **Metadata & settings** sections, set the document's **Language** and **Title**.
 6. Once everything is tagged, tick **Mark the document as tagged**. Once the file meets the standard, tick **Declare file as PDF/UA-1 compliant** (or the PDF/UA-2 version).

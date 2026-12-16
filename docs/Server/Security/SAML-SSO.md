@@ -132,7 +132,7 @@ To send users straight to the IdP without the login page, see [Send users straig
 | Certificate file not found | Check the file exists at that path inside the container, the `configs` volume is mounted, and the file is readable. |
 | No account created | Set `autoCreateUser: true`, or add the user first when `blockRegistration` is `true`. Check you haven't reached your user limit. |
 | Redirect loop after sign-in | Clear cookies and check `system.backendUrl` matches the address users open. |
-| Back on the login page with `errorOAuth=invalidUsername` in the address | The username from the assertion isn't valid. Check the IdP sends one of the attributes listed above, or a NameID, containing an email address or a username of 2-50 letters and digits with no spaces. |
+| Back on the login page with `errorOAuth=invalidUsername` in the address | The username from the assertion isn't valid. Check the IdP sends one of the attributes listed above, or a NameID, containing an email address or a username of 2-50 letters and digits with no spaces, where `.`, `_`, `+`, `-` and `@` may appear singly between them. See [OAuth2 / OIDC troubleshooting](./OAuth-SSO.md#troubleshooting) for the other names that are refused. |
 
 To see the attributes your IdP sends and the full SAML flow, add this to `configs/custom_settings.yml` and restart:
 

@@ -21,9 +21,11 @@ When the server reaches its limit, no more users can be added and admins see a n
 
 ## Running a paid API service
 
-A server used only through the API, with no one using the tools by hand, still uses credits for every API call. An unlinked server stops API calls when its 1,000 free credits run out, and returns HTTP `402` with `ACCOUNT_LINK_REQUIRED`.
+A server used only through the API, with no one using the tools by hand, still uses credits for its API calls. An unlinked server stops API calls when its 1,000 free credits run out, and returns HTTP `402` with `ACCOUNT_LINK_REQUIRED`.
 
 To keep the API running past that, [link the server to your Stirling Cloud account](./Connect-to-Stirling-Cloud.md). The server then uses your team's credits, and the team owner can [turn on the Processor plan](../../Plans-and-Pricing.md#turn-on-the-processor-plan) to pay as you go up to a monthly spend limit. For a server without internet access, ask for an Enterprise licence.
+
+Linking needs login, so run `Stirling-PDF-with-login.jar` or the `latest` image with login on, not `Stirling-PDF-server.jar`.
 
 ## Get the Team or Enterprise plan
 

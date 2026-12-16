@@ -23,12 +23,16 @@ Settings, users, API keys and the database carry over on every upgrade, but the 
    - `customFiles`, `pipeline` and any extra OCR language files
    - your external database, with its own backup tool
 
+   Use a new backup folder each time, named after the version you noted:
+
    ```bash
    # Bind mount
-   cp -a ./configs ./configs-backup
-   # Named volume or no mount
-   docker cp stirling-pdf:/configs ./configs-backup
+   cp -a ./configs ./configs-3.6.1
+   # Named volume
+   docker cp stirling-pdf:/configs ./configs-3.6.1
    ```
+
+   If `/configs` has no mount, your settings and database are inside the container and are lost when it is recreated. Copy them out with `docker cp stirling-pdf:/configs ./configs`, add `./configs:/configs` under `volumes:` in your compose file, then back up as above.
 
 4. If you can, try the upgrade on a copy of this data first.
 
@@ -80,11 +84,14 @@ Check that:
 ## Roll back
 
 1. Stop the server.
-2. Move the upgraded config aside and restore your backup:
+2. Restore your backup:
 
    ```bash
+   # Bind mount
    mv ./configs ./configs-after-upgrade
-   cp -a ./configs-backup ./configs
+   cp -a ./configs-3.6.1 ./configs
+   # Named volume, with the container stopped
+   docker cp ./configs-3.6.1/. stirling-pdf:/configs
    ```
 
 3. If you use an external database, restore its pre-upgrade backup.
