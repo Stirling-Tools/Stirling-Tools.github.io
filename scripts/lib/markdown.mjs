@@ -244,7 +244,9 @@ function renderTabsBlock(block, renderInner, state) {
   // Only tab sets with an explicit groupId sync across the site; anonymous
   // ones would otherwise collide on a generated id shared between pages.
   const synced = /groupId="/.test(block.attrs);
-  return `<div class="tabs" data-group="${escapeHtml(groupId)}" data-sync="${synced}" id="${uid}">` +
+  // variant="prominent" makes a pick-one setup choice harder to miss.
+  const prominent = /variant="prominent"/.test(block.attrs);
+  return `<div class="tabs${prominent ? ' tabs-prominent' : ''}" data-group="${escapeHtml(groupId)}" data-sync="${synced}" id="${uid}">` +
     `<div class="tab-list" role="tablist">${tabs}</div>${panels}</div>`;
 }
 

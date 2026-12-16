@@ -15,7 +15,7 @@ Run Stirling PDF on your own servers, on-premises or with your own cloud provide
 |---|---|---|
 | Docker `latest` | Yes | You want the standard server. Start here. |
 | Docker `latest-fat` | Yes | You also want the AI engine inside the same container. AI stays off until you turn it on. |
-| Docker `latest-ultra-lite` | No | Hardware is limited and you only need the core tools. No OCR or Office conversions. |
+| Docker `latest-ultra-lite` | No | Hardware is limited and you only need the core tools. No OCR. |
 | `Stirling-PDF-with-login.jar` | Yes | You can't use Docker and will install Java and the conversion tools yourself. |
 | `Stirling-PDF.jar` | No | As above, for a single user who needs no login. |
 | `Stirling-PDF-server.jar` | No | You only need the [REST API](../Developers/API.md). It has no web interface. |

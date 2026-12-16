@@ -64,7 +64,7 @@ Turn a `settings.yml` path into a variable name: join the levels with underscore
 |---|---|
 | `security.enableLogin` | `SECURITY_ENABLELOGIN` |
 | `security.initialLogin.username` | `SECURITY_INITIALLOGIN_USERNAME` |
-| `system.customPaths.operations.soffice` | `SYSTEM_CUSTOMPATHS_OPERATIONS_SOFFICE` |
+| `system.customPaths.operations.ocrmypdf` | `SYSTEM_CUSTOMPATHS_OPERATIONS_OCRMYPDF` |
 | `endpoints.toRemove` (a list) | `ENDPOINTS_TOREMOVE`, comma-separated, such as `img-to-pdf,remove-pages` |
 
 The same settings both ways:
@@ -104,7 +104,7 @@ Restart the container or service after changing a variable.
 | `system.googlevisibility` | `false` | Let search engines index the server. |
 | `system.showUpdate`, `system.showUpdateOnlyAdmin` | `true`, `true` | Show new-version notices, to admins only. |
 | `system.setupCompleted` | `false` on a new server | `true` once the first-run setup wizard is finished. |
-| `system.tempFileManagement.baseTmpDir` | empty (`java.io.tmpdir/stirling-pdf`) | Temp file folder. Files older than `maxAgeHours` (`24`) are removed every `cleanupIntervalMinutes` (`30`) and at startup. |
+| `system.tempFileManagement.baseTmpDir` | empty (`java.io.tmpdir/stirling-pdf`) | Temp file folder. See [Temporary files](#temporary-files). |
 
 `SYSTEM_ROOTURIPATH` (environment variable only) serves Stirling PDF under a sub-path such as `/pdf`.
 
@@ -123,3 +123,11 @@ In Docker these folders are at the root of the container (`/configs`, `/logs` an
 | `storage/` | Files users save on the server, when [file storage](./Storage/File-Storage.md) is on |
 
 Back up `configs/` to keep your users, settings and keys. See the [Production checklist](./Production.md).
+
+## Temporary files
+
+Stirling PDF deletes the files it works on as soon as each task is done.
+
+- **Uploads and working files** are deleted when the task finishes.
+- **Background job results** are kept for about 30 minutes so you can download them, then deleted. Results from [MCP](./Automation/MCP-Server.md) tools are kept for an hour.
+- **A cleanup check** runs every 30 minutes and removes files a task failed to delete, such as after a crash. In Docker the temp folder is also cleared at startup.

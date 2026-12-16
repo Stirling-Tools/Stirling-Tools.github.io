@@ -11,6 +11,9 @@ Check this list before you upgrade. Most servers only need the backup and upgrad
 
 ## 3.x
 
+- **3.6.0:** files in the PDF to CSV zip are named `<name>_t<n>.csv` instead of `<name>_p<page>.csv`.
+- **3.5.0:** PDF to `.doc` (Word 97-2003) was removed. Use `docx` or `odt` instead. WPD, WPS, LWP, ABW, HWP and XPS files can no longer be converted to PDF.
+- **3.5.0:** LibreOffice, unoserver, Calibre, WeasyPrint, ImageMagick and OpenCV are no longer used, and their `processExecutor` and `customPaths` settings do nothing. The `LibreOffice`, `Unoconvert`, `Calibre`, `Weasyprint`, `OpenCV`, `Pdftohtml`, `ImageMagick` and `Python` groups in `endpoints.groupsToRemove` no longer turn tools off, and `CLI` covers only `compress-pdf`, `ocr-pdf` and `repair`. Remove tools by ID instead, or use the `LineArt` group for line art.
 - **3.4.0:** PostScript, EPS, PCL and XPS conversion was removed (`/api/v1/convert/pdf/vector`, `/api/v1/convert/vector/pdf`).
 - **3.4.0:** fonts in `customFiles/static/fonts/` are no longer served at `/fonts/`. Only the text editor uses them.
 - **3.3.0:** the backend text-editing API was removed (`/api/v1/general/edit-text`, `/api/v1/convert/pdf/text-editor` and related endpoints).
