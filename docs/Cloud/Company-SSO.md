@@ -14,29 +14,19 @@ Use single sign-on (SSO) to access your company's team in [Stirling Cloud](https
 
 ## Sign in with your company
 
-Open the **Company sign-in link** your team leader shared and select **Continue with company SSO**. The link tells Stirling which company to use.
+Open the **Company sign-in link** your team leader shared. Select **Continue with company SSO** and sign in with your work account in the same tab. Stirling opens the app automatically. New employees join as Members. Returning users keep their roles.
 
 **No link?** Select **Continue with company SSO** on the Stirling sign-in page and enter your work email. If Stirling can't find your company by its email domain, ask your team leader for the link.
 
-Sign in with your work account in the same browser tab. When you return to Stirling, check the email under **Company identity**.
-
-| Your account | What to select |
-| --- | --- |
-| You're new to Stirling | **Continue to my company team**. You join as a Member without a separate invitation. |
-| You already belong to this team but haven't linked your account | **Link an existing Stirling account**. [Verify your account](#link-an-existing-stirling-account) to keep your role and data. |
-| You've linked your account or enabled SSO for the team | **Continue to my company team**. You keep your existing role. |
-
-When Stirling shows **Your account is connected**, check the team name and select **Continue**.
-
-![Stirling shows the company identity and offers to continue to the team or link an existing account](/img/cloud/sso-sign-in.jpg)
+![Company link with options to sign in or link an existing Stirling account](/img/cloud/sso-sign-in.jpg)
 
 ### Link an existing Stirling account
 
-Stirling checks that you control both accounts, even when the email addresses match.
+If your team already uses Stirling, link your account once to keep your role and data. The team leader who enabled SSO has already done this.
 
-1. After signing in with your company, select **Link an existing Stirling account**.
-2. Under **Verify your existing account**, check the Stirling account shown or sign in with your usual method. To use a code, enter your Stirling email, open **Use an email verification code** and select **Email me a verification code**. Enter the code in this tab and select **Verify code**.
-3. Select **Connect my existing account**, then **Continue**.
+1. Open the **Company sign-in link**. If you use a different email for Stirling, select **Link an existing Stirling account** before signing in with your company. This avoids creating a separate account. If your email matches an existing account, Stirling prompts you to verify it after work sign-in.
+2. Under **Verify your existing account**, check the account shown or sign in with your usual method. To use a code, enter your Stirling email, open **Use an email verification code** and select **Email me a verification code**. Enter the code in this tab and select **Verify code**.
+3. If prompted, select **Continue with company SSO** and sign in. Check both identities and select **Connect my existing account** to enter the app.
 
 If either account is wrong, select **Cancel linking** and start again. If your existing account belongs to a personal team or another company, ask your team leader for help. Linking can't transfer accounts between teams.
 
@@ -53,12 +43,16 @@ Open **Settings → Workspace → Single Sign On**. Use **Copy** next to each va
 | **Identifier (Entity ID)** | **Identifier (Entity ID)** or **Audience** identifies Stirling to your provider. |
 | **Reply URL (ACS)** | **Reply URL** or **Assertion Consumer Service URL** is where your provider sends the sign-in response. |
 
+**Use a persistent NameID.** This is how Stirling recognises the same person after a name or email change. Choose a unique value that never changes or gets reassigned. Send the work email separately. An email address or user principal name (UPN) can change and make an employee appear to be a new person. Stirling blocks new connections that use an email address as the identifier.
+
 <Tabs groupId="cloud-saml-provider">
+
 <TabItem value="entra" label="Microsoft Entra ID">
 
 1. In the [Microsoft Entra admin center](https://entra.microsoft.com/), open **Enterprise applications → New application → Create your own application**. Name it Stirling and choose the non-gallery option.
 2. Open **Single sign-on → SAML**. Edit [Basic SAML Configuration](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/add-application-portal-setup-sso), paste both values from Stirling and save.
-3. In **Attributes & Claims**, choose [Persistent](https://learn.microsoft.com/en-us/entra/identity-platform/saml-claims-customization#nameid-format) for the Name ID format. Map the email address claim to `user.mail`. Check that your test user has a work email.
+3. In **Attributes & Claims**, edit **Unique User Identifier (Name ID)**. Choose [Persistent](https://learn.microsoft.com/en-us/entra/identity-platform/saml-claims-customization#nameid-format) and a stable source such as `user.objectid`. Map the separate email address claim to `user.mail`. Check that your test user has a work email.
+
 4. In **Properties**, set **Assignment required?** to **Yes** and save. Under **Users and groups**, [assign the team leader's work account](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/assign-user-or-group-access-portal) for testing.
 5. Return to **Single sign-on**. Under **SAML Certificates**, download **Federation Metadata XML**.
 
@@ -66,7 +60,7 @@ Open **Settings → Workspace → Single Sign On**. Use **Copy** next to each va
 <TabItem value="other" label="Other SAML providers">
 
 1. Create a SAML 2.0 application for Stirling and enter the two values above.
-2. Sign the SAML assertion. Send a `persistent` or `emailAddress` NameID and the user's work email in the `email` attribute.
+2. Sign the SAML assertion. Use a persistent NameID with a stable, unique value. Send the user's work email in the separate `email` attribute.
 3. Restrict access to assigned users and assign the team leader's work account for testing.
 4. Export the identity provider's metadata XML for this application.
 
@@ -77,7 +71,7 @@ Open **Settings → Workspace → Single Sign On**. Use **Copy** next to each va
 
 1. In Stirling, upload **Federation Metadata XML** and select **Save SAML connection**. The XML file can be up to 128 KB and must contain the provider's issuer, sign-in URL and public signing certificate.
 2. Stirling displays the **Issuer** from the saved file. Before enabling SSO, you can select **Replace XML** to update the file for the same issuer. Save and test again after replacing it.
-3. Select **Test connection** and sign in with your own work account. Check the work email when you return to Settings. If it's wrong, select **Test again**. If it's missing, check the email claim with your administrator.
+3. Select **Test connection** and sign in with your own work account. Check the work email when you return to Settings. If your provider keeps choosing the wrong account, sign out of the provider first and select **Test again**. If the email is missing, check the work email claim and the user's email field.
 
 ![Single Sign On settings after a successful test, with the work email verified and the confirmation box still unticked](/img/cloud/sso-setup.jpg)
 
@@ -117,6 +111,8 @@ Removing access at the provider alone leaves the Stirling membership in place. A
 | What happened | What to do |
 | --- | --- |
 | Sign-in keeps returning to the company page | Select **Sign out and switch accounts** to use a different account. If the attempt expired, start again from your company link in one tab. |
+| Stirling asks for a persistent NameID | Use a stable identifier and send the email separately. For an active connection, contact Stirling support before changing the NameID mapping. Existing users could lose access to their original accounts. |
+| A work email changed | Keep the same NameID. The original email may still appear in Stirling. Contact support if the user sees a different account. |
 | The provider rejects sign-in | Ask your administrator to check your application assignment, the two SAML values and your email claim. |
 | The signing certificate is expiring | The uploaded XML is a snapshot. Contact Stirling support before rotating a live certificate, changing providers or removing the connection. Keep the current application available until the change is arranged. |
 | The Enterprise plan or trial ended | The existing policy stays in place. Current members can sign in and link their accounts. Renew Enterprise access to change the policy or let new or removed members join. |
