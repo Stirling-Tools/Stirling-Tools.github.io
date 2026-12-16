@@ -129,5 +129,5 @@ Back up `configs/` to keep your users, settings and keys. See the [Production ch
 Stirling PDF deletes the files it works on as soon as each task is done.
 
 - **Uploads and working files** are deleted when the task finishes.
-- **Background job results** are kept for about 30 minutes so you can download them, then deleted. Results from [MCP](./Automation/MCP-Server.md) tools are kept for an hour.
-- **A cleanup check** runs every 30 minutes and removes files a task failed to delete, such as after a crash. In Docker the temp folder is also cleared at startup.
+- **Background job results** are kept briefly so you can download them, then deleted.
+- **A cleanup check** removes files a task failed to delete, such as after a crash. In Docker the temp folder is also cleared at startup.
