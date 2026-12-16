@@ -11,7 +11,7 @@ description: Sign in to Stirling Cloud or use it as a guest, and manage your pas
 
 Go to [stirling.com/app](https://stirling.com/app) and enter your email and password, or choose **Sign in with Google**, **Sign in with GitHub** or **Use magic link instead** (Stirling emails you a sign-in link).
 
-If your team uses [company SSO](./Company-SSO.md#sign-in-with-your-company), open your company sign-in link or select **Continue with company SSO**. If you already belong to the team, [link your existing account](./Company-SSO.md#link-an-existing-stirling-account) to keep your role and data.
+If your team uses [company SSO](./Company-SSO.md#sign-in-with-your-company), open your company sign-in link or select **Continue with company SSO**. If your work email matches your existing team account, [verify it after company sign-in](./Company-SSO.md#verify-your-existing-team-account) to keep your role and data. If the addresses differ, contact your team leader before signing in with SSO.
 
 Use a web browser for company SSO. For other sign-in options in the desktop app, see [Connection modes](../Desktop/Connection-Modes.md).
 

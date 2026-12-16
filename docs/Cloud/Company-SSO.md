@@ -14,19 +14,21 @@ Use single sign-on (SSO) to access your company's team in [Stirling Cloud](https
 
 ## Sign in with your company
 
-Open the **Company sign-in link** your team leader shared. Select **Continue with company SSO** and sign in with your work account in the same tab. Stirling opens the app automatically. New employees join as Members. Returning users keep their roles.
+If you already belong to the team, check your email address before your first company sign-in. If your Stirling account uses a different address from your work account, contact your team leader first. Signing in with a different address can create a separate account. Stirling can't combine those accounts during sign-in.
+
+Open the **Company sign-in link** your team leader shared. Select **Continue with company SSO** and sign in with your work account in the same tab. New employees join as Members and go straight to the app. Returning users keep their roles.
+
+![Company sign-in page with Continue with company SSO](/img/cloud/sso-sign-in.jpg)
 
 **No link?** Select **Continue with company SSO** on the Stirling sign-in page and enter your work email. If Stirling can't find your company by its email domain, ask your team leader for the link.
 
-![Company link with options to sign in or link an existing Stirling account](/img/cloud/sso-sign-in.jpg)
+### Verify your existing team account
 
-### Link an existing Stirling account
+If your work email matches an existing Stirling account, Stirling asks you to verify it after company sign-in. The leader who enabled SSO already connected their tested work account during setup.
 
-If your team already uses Stirling, link your account once to keep your role and data. The team leader who enabled SSO has already done this.
-
-1. Open the **Company sign-in link**. If you use a different email for Stirling, select **Link an existing Stirling account** before signing in with your company. This avoids creating a separate account. If your email matches an existing account, Stirling prompts you to verify it after work sign-in.
-2. Under **Verify your existing account**, check the account shown or sign in with your usual method. To use a code, enter your Stirling email, open **Use an email verification code** and select **Email me a verification code**. Enter the code in this tab and select **Verify code**.
-3. If prompted, select **Continue with company SSO** and sign in. Check both identities and select **Connect my existing account** to enter the app.
+1. Under **Verify your existing account**, check the account shown or sign in with your usual method.
+2. If you prefer an email code, enter your Stirling email, open **Use an email verification code** and select **Email me a verification code**. Enter the code in this tab and select **Verify code**.
+3. Check both identities and select **Connect my existing account** to keep your role and data.
 
 If either account is wrong, select **Cancel linking** and start again. If your existing account belongs to a personal team or another company, ask your team leader for help. Linking can't transfer accounts between teams.
 
@@ -86,7 +88,7 @@ Assign employees to the application in your identity provider. Copy the **Compan
 ## Require SSO for everyone
 
 :::warning[Before you switch]
-Make sure everyone can access the company application. Ask existing members to link their accounts and check any scripts that use personal API keys. Requiring SSO immediately blocks other sign-in methods, existing password sessions and personal API keys.
+Make sure everyone can access the company application. Check that existing members can reach their original accounts through SSO. Review any scripts that use personal API keys. Requiring SSO immediately blocks other sign-in methods, existing password sessions and personal API keys.
 :::
 
 1. Use the **Company sign-in link** to sign in as a team leader, even if you just tested the connection.
