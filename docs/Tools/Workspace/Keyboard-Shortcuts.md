@@ -77,6 +77,16 @@ With the **Rotate** tool open, press `←` to rotate left and `→` to rotate ri
 | `Ctrl + B` / `Ctrl + I` | Bold / italic |
 | `F1` or `?` | Show all shortcuts |
 
+## PDF accessibility shortcuts
+
+These work in the [PDF accessibility](../Guides/Accessibility.md) review while you're not typing in a field.
+
+| Shortcut | Action |
+|---|---|
+| `N` / `Shift + N` | Next / previous untagged item |
+| `1` to `9` | Pick a text type on the review card |
+| `D` | Mark the selected item as decorative |
+
 ## Desktop app shortcuts
 
 | Shortcut | Action |
