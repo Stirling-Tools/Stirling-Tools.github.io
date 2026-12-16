@@ -33,7 +33,7 @@ Manual PDF tools are always free. Automation, AI and API calls use credits from 
 | Database backup and import email notifications | - | - | Yes |
 | Offline activation with a certificate file | - | - | Yes |
 
-A team's credits are shared with every server linked to it. A server that isn't linked gets its own 1,000 credits a month. The current prices are also on [stirling.com/pricing](https://stirling.com/pricing).
+A team's credits are shared with every server linked to it. On the Free or Team plan, a server that isn't linked gets its own 1,000 credits a month. The current prices are also on [stirling.com/pricing](https://stirling.com/pricing).
 
 To put a plan on your own server, see [Licences](./Server/Licensing/Plans-and-Licences.md).
 
@@ -62,12 +62,12 @@ For example, a 60-page, 2 MB file uses 3 credits.
 
 Manual tools keep working. Automations, pipelines and AI tools pause, and API calls return HTTP `402`:
 
-- `PAYG_LIMIT_REACHED` on Stirling Cloud and on linked servers.
-- `ACCOUNT_LINK_REQUIRED` on a server that isn't linked.
+- `PAYG_LIMIT_REACHED` on Stirling Cloud.
+- `ACCOUNT_LINK_REQUIRED` on your own server.
 
 ## The Server plan
 
-The Server plan is closed to new purchases, and existing subscriptions continue. On it, direct API calls don't use credits. Automate runs, Processor pipelines and AI tools do.
+The Server plan is closed to new purchases, and existing subscriptions continue. On it, direct API calls don't use credits. Processor pipelines and AI tools do.
 
 ## Where to manage billing
 
