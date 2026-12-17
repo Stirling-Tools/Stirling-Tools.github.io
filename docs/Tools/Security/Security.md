@@ -26,6 +26,7 @@ In the tool picker, these tools sit under **Signing**, **Document Security**, **
 
 ## Verification
 
+- **Prepare for Archive (PDF/A)** - convert PDFs to PDF/A for long-term archiving. Pick the **PDF/A version** (default PDF/A-2b). Versions such as **PDF/A-2a (accessible)** also tag the document for screen readers. You only get a file back when it fully conforms. Conversion removes digital signatures, so sign afterwards.
 - **Validate PDF Signature** - check who signed, whether their certificate is trusted and whether the file changed after signing. See [Validating signatures](./Certificate-Signing.md#validating-signatures).
 - **Get ALL Info on PDF** - show the PDF version, fonts, page sizes, permissions, metadata and more, as tables or JSON.
 - **Check PDF accessibility** - check a PDF against **PDF/UA-1** or **PDF/UA-2** without changing it. Each file gets **Pass**, **Partial** or **Fail**, and **Download accessibility report** saves the results as a PDF.
