@@ -9,13 +9,13 @@ description: Which desktop app tools run on your computer, which go to Stirling 
 
 Whether your file leaves your computer depends on your [connection mode](./Connection-Modes.md).
 
-If your administrator enables [local document processing](./Managed-Deployment.md#document-privacy), documents stay on the device in every mode. Once the app has checked which tools can run on your computer, unsupported tools and conversion formats are hidden. Server storage and shared signing are unavailable, and operations that cannot run locally are blocked. You can still sign in and manage your account and billing. The defaults below apply when this policy is not enabled.
+If your administrator enables [local document processing](./Managed-Deployment.md#document-privacy), documents stay on the device in every mode. Once the app has checked which tools can run on your computer, it shows just those tools and conversion formats. Server storage, shared signing and the Processor are turned off. You can still sign in and manage your account and billing. The defaults below apply when this policy is not enabled.
 
 ## Local Only
 
 - Every tool runs on your computer. Nothing is uploaded.
-- Tools the built-in engine can't run show a cloud badge. Running one asks you to sign in to Stirling Cloud or connect to a server.
-- Converting Office files, HTML, web pages, Markdown, email or eBooks to PDF, PDF to Word, PowerPoint, RTF, HTML, XML, EPUB or PDF/A, and **Detect & Split Scanned Photos** run on your computer but ask you to sign in first.
+- Tools with a cloud badge run on Stirling Cloud or your server. Running one asks you to sign in to Stirling Cloud or connect to a server.
+- Converting Office files, HTML, web pages, Markdown, email or eBooks to PDF, PDF to Word, PowerPoint, RTF, HTML, XML or EPUB, **Prepare for Archive (PDF/A)** and **Detect & Split Scanned Photos** run on your computer once you sign in.
 
 ## Stirling Cloud
 
@@ -24,7 +24,8 @@ If your administrator enables [local document processing](./Managed-Deployment.m
 
 ## Self-Hosted
 
-- Every tool runs on your server, even ones your computer could run.
+- Tools run on your server, even ones your computer could run.
+- Tools that use something on your computer run on your computer. **Sign with Certificate** with **This device** signs with the digital IDs and smart cards on your computer, so your keys never leave it.
 - If the server can't be reached, a **Your Stirling-PDF server is unreachable** banner appears and tools the built-in engine supports run on your computer until it's back.
 - Tools your server has turned off appear dimmed.
 
