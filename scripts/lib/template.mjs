@@ -213,8 +213,8 @@ function sidebarHtml(spaces, page, links = []) {
   };
   const groups = [...new Set(spaces.map(s => s.group))];
   const body = groups.map(g => `<div class="space-group">${GROUP_LABELS[g] ?? g}</div>${spaces.filter(s => s.group === g).map(section).join('')}`).join('');
-  const home = `<a class="space-home" href="${href('/')}"><span class="space-icon">${icon('home', 16)}</span><span class="space-name">Home</span></a>`;
-  const top = links.map(p => `<a class="space-home" href="${href(p.url)}"><span class="space-icon">${icon(p.icon ?? 'link', 16)}</span><span class="space-name">${escapeHtml(p.sidebarLabel)}</span></a>`).join('');
+  const home = `<a class="space-home${currentUrl === '/' ? ' active' : ''}" href="${href('/')}"><span class="space-icon">${icon('home', 16)}</span><span class="space-name">Home</span></a>`;
+  const top = links.map(p => `<a class="space-home${p.url === currentUrl ? ' active' : ''}" href="${href(p.url)}"><span class="space-icon">${icon(p.icon ?? 'link', 16)}</span><span class="space-name">${escapeHtml(p.sidebarLabel)}</span></a>`).join('');
   return `<aside class="sidebar"><div class="sidebar-search"><div id="docsearch"></div></div><nav class="space-nav" aria-label="Docs">${home}${top}${body}</nav></aside>`;
 }
 

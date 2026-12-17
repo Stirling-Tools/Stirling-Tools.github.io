@@ -17,7 +17,7 @@ The Team and Enterprise plans need a login-capable build (`latest`, `latest-fat`
 - **Team plan:** the users you bought on stirling.com.
 - **Enterprise plan:** the licence sets the limit.
 
-When the server reaches its limit, no more users can be added and admins see a notice such as **Team plan needed** or **Your server has more users than your plan covers**. To add users on the Team plan, buy more users on stirling.com. See [Upgrade to Team or add users](../../Plans-and-Pricing.md#upgrade-to-team-or-add-users).
+When the server reaches its limit, no more users can be added and admins see a notice such as **Team plan needed** or **Your server has more users than your plan covers**. To add users on the Team plan, buy more users on stirling.com. See [Upgrade or add users](../../Plans-and-Pricing.md#upgrade-or-add-users).
 
 ## Running a paid API service
 
@@ -29,7 +29,7 @@ To keep the API running past that, [link the server to your Stirling Cloud accou
 
 Only the organization owner can link the server or activate a licence, and login must be on.
 
-**Team plan:** link the server to your account on stirling.com, then sign up for the Team plan there. See [Connect to Stirling Cloud](./Connect-to-Stirling-Cloud.md) and [Upgrade to Team or add users](../../Plans-and-Pricing.md#upgrade-to-team-or-add-users).
+**Team plan:** link the server to your account on stirling.com, then sign up for the Team plan there. See [Connect to Stirling Cloud](./Connect-to-Stirling-Cloud.md) and [Upgrade or add users](../../Plans-and-Pricing.md#upgrade-or-add-users).
 
 **Enterprise plan:** [book a demo](https://stirling.com/book-a-demo) or email support@stirlingpdf.com. You get a licence key, or a certificate file for servers without internet access.
 

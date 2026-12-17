@@ -21,7 +21,18 @@ Manual PDF tools are always free. Automation, AI and API calls use credits from 
 | Credits each month, per team | 1,000 | 2,500 | Set by your contract |
 | [SCIM user provisioning](./Server/Security/Sign-in-and-Security.md#scim-user-provisioning) | - | - | Yes |
 | Data residency on Stirling Cloud | - | - | Yes |
-| **On your own server** | | | |
+
+A team's credits are shared with every server linked to it. On the Free or Team plan, a server that isn't linked gets its own 1,000 credits a month. The current prices are also on [stirling.com/pricing](https://stirling.com/pricing).
+
+### On your own server
+
+Every plan includes the self-hosted server, with all PDF tools, [OAuth2 / OIDC single sign-on](./Server/Security/OAuth-SSO.md) and server certificate [signing](./Server/Security/Signing.md). The Team and Enterprise plans add features for larger deployments.
+
+<details>
+<summary>Self-hosted features by plan</summary>
+
+| | Free | Team | Enterprise |
+|---|---|---|---|
 | All PDF tools, [OAuth2 / OIDC single sign-on](./Server/Security/OAuth-SSO.md), server certificate [signing](./Server/Security/Signing.md) | Yes | Yes | Yes |
 | [External database](./Server/Storage/Database.md) and [clustering](./Server/Operations/Clustering.md) | - | Yes | Yes |
 | S3 or database [file storage](./Server/Storage/File-Storage.md) | - | Yes | Yes |
@@ -33,11 +44,24 @@ Manual PDF tools are always free. Automation, AI and API calls use credits from 
 | Database backup and import email notifications | - | - | Yes |
 | Offline activation with a certificate file | - | - | Yes |
 
-A team's credits are shared with every server linked to it. On the Free or Team plan, a server that isn't linked gets its own 1,000 credits a month. The current prices are also on [stirling.com/pricing](https://stirling.com/pricing).
+</details>
 
 To put a plan on your own server, see [Licences](./Server/Licensing/Plans-and-Licences.md).
 
-## What uses credits
+## Upgrade or add users
+
+1. In **Usage & Billing**, select **Compare plans → Upgrade to Team**, or **Add capacity** on the **Users** row.
+2. Choose **Monthly** or **Annually** and the number of users, then select **Continue to payment**.
+
+Single sign-on through your own identity provider needs a self-hosted server ([OAuth2 / OIDC single sign-on](./Server/Security/OAuth-SSO.md)).
+
+### Need Enterprise?
+
+For data residency, SAML single sign-on, SCIM provisioning, audit logging or a custom user count, [book a demo](https://stirling.com/book-a-demo) or email support@stirlingpdf.com for a quote.
+
+## Credits and the Processor plan
+
+### What uses credits
 
 | Work | Credits |
 |---|---|
@@ -46,9 +70,9 @@ To put a plan on your own server, see [Licences](./Server/Licensing/Plans-and-Li
 | AI tools and the AI assistant | Yes |
 | API calls and MCP actions | Yes |
 
-The monthly allowance resets each month. **Free credits** in the Stirling Cloud sidebar shows what is left.
+The monthly allowance resets each month. The credits counter in the Stirling Cloud sidebar shows what is left.
 
-## How credits are counted
+### How credits are counted
 
 - **One credit covers one file of up to 25 pages and 5 MB.**
 - A larger file uses one credit per 25 pages or per 5 MB, whichever gives more.
@@ -58,22 +82,14 @@ The monthly allowance resets each month. **Free credits** in the Stirling Cloud 
 
 For example, a 60-page, 2 MB file uses 3 credits.
 
-## When the team hits its limit
+### When the team hits its limit
 
 Manual tools keep working. Automations, pipelines and AI tools pause, and API calls return HTTP `402`:
 
 - `PAYG_LIMIT_REACHED` on Stirling Cloud.
 - `ACCOUNT_LINK_REQUIRED` on your own server.
 
-## The Server plan
-
-The Server plan is closed to new purchases, and existing subscriptions continue. On it, direct API calls don't use credits. Processor pipelines and AI tools do.
-
-## Where to manage billing
-
-Only the team owner can change the plan, in **Settings → Workspace → Usage & Billing**. Members see a read-only view in **Settings → Billing → Plan**. In the desktop app, select **Open Usage & Billing in browser**.
-
-## Turn on the Processor plan
+### Turn on the Processor plan
 
 The Processor plan is pay-as-you-go for everything that uses credits, up to a monthly spend limit you choose. Linked servers use it too.
 
@@ -84,14 +100,9 @@ To change the limit, select **Raise limit** on the **Processor** row and **Save 
 
 Or choose **Prepay a year** to buy 12 months of credits at a discount, by card or bank transfer. Prepaid credits are used first and expire after 12 months.
 
-## Upgrade to Team or add users
-
-1. In **Usage & Billing**, select **Compare plans → Upgrade to Team**, or **Add capacity** on the **Users** row.
-2. Choose **Monthly** or **Annually** and the number of users, then select **Continue to payment**.
-
-For data residency or SCIM, select **Get an enterprise quote**. Single sign-on through your own identity provider needs a self-hosted server ([OAuth2 / OIDC single sign-on](./Server/Security/OAuth-SSO.md)).
-
 ## Payment, invoices and cancelling
+
+Only the team owner can change the plan, in **Settings → Workspace → Usage & Billing**. Members see a read-only view in **Settings → Billing → Plan**. In the desktop app, select **Open Usage & Billing in browser**.
 
 - **Payment method → Update** opens the Stripe billing portal.
 - **Invoices** lists every invoice.
