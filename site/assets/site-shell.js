@@ -287,37 +287,5 @@
     reduced.addEventListener('change', refresh);
   }
 
-  var COMET = 56;
-  var RAIL_SPEED = 260;
-  doc.querySelectorAll('.st-rail').forEach(function (rail) {
-    var comet = rail.querySelector('.st-rail-comet');
-    if (typeof comet.animate !== 'function') return;
-    var reverse = rail.hasAttribute('data-reverse');
-    var anim = null;
-    var update = function () {
-      var h = rail.offsetHeight;
-      if (reduced.matches || h === 0) {
-        if (anim) anim.cancel();
-        anim = null;
-        return;
-      }
-      var from = reverse ? h : -COMET;
-      var to = reverse ? -COMET : h;
-      var duration = (h + COMET) / RAIL_SPEED * 1000;
-      var frames = [{ transform: 'translateY(' + from + 'px)' }, { transform: 'translateY(' + to + 'px)' }];
-      if (!anim) {
-        anim = comet.animate(frames, { duration: duration, iterations: Infinity, easing: 'linear' });
-        return;
-      }
-      var progress = anim.effect.getComputedTiming().progress || 0;
-      anim.effect.setKeyframes(frames);
-      anim.effect.updateTiming({ duration: duration });
-      anim.currentTime = progress * duration;
-    };
-    new ResizeObserver(update).observe(rail);
-    reduced.addEventListener('change', update);
-    update();
-  });
-
   syncThemeButtons();
 })();

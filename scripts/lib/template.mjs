@@ -424,7 +424,6 @@ ${tocHtml(headings)}
 </div>
 ${footerHtml()}
 <div class="sidebar-backdrop"></div>
-<div aria-hidden="true" class="st-rails"><div class="st-rails-frame"><div class="st-rail st-rail-left"><div class="st-rail-comet"></div></div><div class="st-rail st-rail-right" data-reverse><div class="st-rail-comet"></div></div></div></div>
 ${scripts()}
 </body>
 </html>`;
@@ -448,7 +447,6 @@ ${sidebarHtml(spaces, null, links)}
 </div>
 ${footerHtml()}
 <div class="sidebar-backdrop"></div>
-<div aria-hidden="true" class="st-rails"><div class="st-rails-frame"><div class="st-rail st-rail-left"><div class="st-rail-comet"></div></div><div class="st-rail st-rail-right" data-reverse><div class="st-rail-comet"></div></div></div></div>
 ${scripts()}
 </body>
 </html>`;
