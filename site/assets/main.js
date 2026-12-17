@@ -342,6 +342,10 @@
 
   function setSidebarActive(key) {
     doc.querySelectorAll('.side-link.active').forEach(function (a) { a.classList.remove('active'); });
+    // Top-level rows (Home + listed pages) are .space-home, not .side-link; sync them too.
+    doc.querySelectorAll('a.space-home').forEach(function (a) {
+      a.classList.toggle('active', keyFromPath(a.pathname) === key);
+    });
     var links = doc.querySelectorAll('.sidebar-nav a.side-link');
     for (var i = 0; i < links.length; i++) {
       if (keyFromPath(links[i].pathname) === key) {

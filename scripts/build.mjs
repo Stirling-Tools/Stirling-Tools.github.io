@@ -20,7 +20,7 @@ const SITE_URL = 'https://docs.stirlingpdf.com';
 async function main() {
   await initHighlighter();
   const md = createRenderer();
-  const { tree, pages, spaces } = loadContent(docsDir);
+  const { tree, pages, spaces, links } = loadContent(docsDir);
   // prev/next never crosses from one space into another
   const chains = new Map(spaces.map(s => [s.id, navOrder(s.node)]));
 
@@ -116,7 +116,7 @@ async function main() {
     const headings = env.headings.filter(h => h.level <= 3);
 
     const html = renderPage({
-      page, bodyHtml, spaces, prev, next, editUrl, headings,
+      page, bodyHtml, spaces, links, prev, next, editUrl, headings,
       siteUrl: SITE_URL,
     });
     rendered.push({ url: page.url, html });
@@ -176,7 +176,7 @@ async function main() {
 
   // 404 + sitemap
   fs.writeFileSync(path.join(outDir, '404.html'),
-    render404({ spaces, siteUrl: SITE_URL }).split(BUNDLE_TOKEN).join(bundleUrl));
+    render404({ spaces, links, siteUrl: SITE_URL }).split(BUNDLE_TOKEN).join(bundleUrl));
   const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
     pages.filter(p => !p.unlisted).map(p => `  <url><loc>${SITE_URL}${href(p.url)}</loc></url>`).join('\n') +
     `\n</urlset>\n`;
