@@ -11,7 +11,7 @@ sidebar_label: Content & editing
 
 **PDF Text Editor** lets you edit the existing text and images of a PDF. Open it from the tool picker, or click **Edit Text** in the viewer's top bar. Click **Save PDF** to apply your changes to the file in your workspace, or **Download** to save a copy.
 
-- **Font family** lists the matched font, included fonts, **Server fonts** your admin added, and fonts on your device.
+- **Font family** lists the document's font, built-in fonts and any **Server fonts** your admin added. In Chrome or Edge, click **Use device fonts** to add fonts from your computer.
 - On scanned pages, typed text uses the closest matching font. To pick another, click **Font not looking right?**
 - **Ctrl + F** opens find and replace.
 
