@@ -147,7 +147,7 @@ docker rm stirling-pdf
 </TabItem>
 </Tabs>
 
-Your data stays in the volumes. Back up `/configs` before a major upgrade, and read [Upgrading from V1](../Upgrading/Upgrading.md) if you are coming from V1.
+Your data stays in the volumes. Back up `/configs` before a major upgrade, and read [Upgrading your server](../Upgrading/Upgrading.md).
 
 ## Platform quick starts
 

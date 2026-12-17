@@ -7,7 +7,7 @@ sidebar_label: Breaking changes
 
 # Breaking changes
 
-Check this list before you upgrade. Most servers only need the backup and upgrade steps in [Upgrading from V1](./Upgrading.md).
+Check this list before you upgrade. Most servers only need the backup and upgrade steps in [Upgrading your server](./Upgrading.md).
 
 ## 3.x
 
@@ -44,7 +44,7 @@ Some settings were removed or renamed, including `ui.appName` and the `pdf-organ
 
 - The Free plan allows 5 users. An upgraded server keeps its current number of users as its limit if that is higher, but can't add users beyond it without Team or Enterprise.
 - SAML sign-in needs Enterprise. Existing single sign-on users keep it.
-- Some admin features need Team or Enterprise. See [Plans and licences](../Licensing/Plans-and-Licences.md).
+- Some admin features need Team or Enterprise. See [Licences](../Licensing/Plans-and-Licences.md).
 - Old `enterpriseEdition` settings in `settings.yml` move to `premium` automatically.
 
 ## Java 25 for the JAR
