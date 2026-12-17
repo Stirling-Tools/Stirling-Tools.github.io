@@ -42,7 +42,7 @@ Claude Desktop (`claude_desktop_config.json`) reaches remote servers through the
 }
 ```
 
-Guests can't connect MCP clients. Every tool call counts towards your team's usage, like API calls ([Plans, credits and billing](../Cloud/Plans-and-Billing.md)).
+Guests can't connect MCP clients. Every tool call uses your team's credits, like API calls ([Plans and pricing](../Plans-and-Pricing.md)).
 
   </TabItem>
   <TabItem value="self-hosted" label="Self-hosted">
@@ -86,7 +86,7 @@ Claude Desktop through `mcp-remote` (needs Node.js). In OAuth mode, leave out th
 
 To test the connection, run `npx @modelcontextprotocol/inspector`, choose the streamable HTTP transport, enter your `/mcp` URL and add the same header.
 
-PDF tool calls count as automation, so they use the server's allowance on the Free and Team plans ([Processing allowance](../Server/Licensing/Connect-to-Stirling-Cloud.md#processing-allowance)).
+PDF tool calls count as automation, so they use the server's credits on the Free and Team plans ([Credits on your server](../Server/Licensing/Connect-to-Stirling-Cloud.md#credits-on-your-server)).
 
   </TabItem>
 </Tabs>
