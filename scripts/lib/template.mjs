@@ -3,6 +3,7 @@
 // Termly, Kapa AI widget, Algolia DocSearch, PostHog, Scarf pixel.
 import { escapeHtml } from './markdown.mjs';
 import { icon } from './icons.mjs';
+import { SITE_ICONS } from './site-icons.mjs';
 
 const KAPA = {
   websiteId: '32633e81-a72c-4df4-9cb9-c6cd3a0899cb',
@@ -61,7 +62,9 @@ function head({ title, description, url, siteUrl, unlisted = false }) {
 <link rel="preconnect" href="https://app.termly.io">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..800&family=Geist:wght@400;500;600;700&family=Alumni+Sans:wght@700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..800&display=swap" rel="stylesheet">
+<link rel="preload" href="/fonts/geist-mono-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/alumni-sans-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/styles.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@docsearch/css@3">
 <script>(function(){try{var t=localStorage.getItem('theme');if(t==='dark'||(!t&&window.matchMedia('(prefers-color-scheme: dark)').matches)){document.documentElement.setAttribute('data-theme','dark');}}catch(e){}})();</script>
@@ -89,83 +92,128 @@ function head({ title, description, url, siteUrl, unlisted = false }) {
 </head>`;
 }
 
-// Mirrors the stirling.com site header: light translucent bar, Alumni Sans
-// wordmark beside the red chevron mark, and the Log in / Sign up pills.
+const SITE = 'https://www.stirling.com';
+const APP = 'https://stirling.com/app';
+
+const PRODUCT_ITEMS = [
+  ['/product/editor', 'Editor', 'All-in-one PDF workspace'],
+  ['/product/reader', 'Reader', 'Read and comment, quietly'],
+  ['/product/signing', 'Signing', 'Sign, request and validate'],
+  ['/product/pipelines', 'Pipelines', 'PDF work that runs itself'],
+  ['/tools', 'Tool Index', 'Every PDF tool in one list'],
+  ['/product/ai-and-mcp', 'AI and MCP', 'The assistant and your agents'],
+  ['/product/api', 'API', "Stirling PDF's tools, as an API"],
+  ['/integrations', 'Integrations', 'Services your pipelines connect to'],
+];
+const SOLUTION_ITEMS = [
+  ['/solutions/defense', 'Defense', 'Defense and intelligence teams'],
+  ['/solutions/government', 'Government', 'Agencies, councils and courts'],
+  ['/solutions/healthcare', 'Healthcare', 'Hospitals, pharma and research'],
+  ['/solutions/legal', 'Legal', 'Firms and in-house counsel'],
+  ['/solutions/finance', 'Finance', 'Banks and lenders'],
+  ['/solutions/insurance', 'Insurance', 'Carriers and claims teams'],
+  ['/solutions/industrials', 'Industrials', 'Manufacturing and engineering'],
+  ['/solutions/energy', 'Energy', 'Utilities and field operations'],
+];
+const COMPANY_ITEMS = [
+  ['/about', 'About', 'Our story and mission'],
+  ['/about#career', 'Careers', 'Join our team'],
+  ['/contact-us', 'Contact', 'Get in touch'],
+  ['/book-a-demo', 'Book a demo', 'Talk to a specialist'],
+  ['/case-study', 'Customers', 'How teams use Stirling'],
+  ['/blogs', 'Blog', 'Latest insights'],
+  ['/compare', 'Compare', 'How Stirling compares'],
+  ['https://github.com/Stirling-Tools/Stirling-PDF', 'GitHub', 'Source code and issues'],
+];
+const WHATS_NEW = { href: '/changelog', title: "What's New", linkLabel: 'See the changelog', image: '/img/whats-new.png' };
+
+const NAV_GROUPS = [
+  { label: 'Product', offsetX: 0, columns: [{ items: PRODUCT_ITEMS.slice(0, 4) }, { items: PRODUCT_ITEMS.slice(4) }] },
+  { label: 'Solutions', offsetX: -110, columns: [{ items: SOLUTION_ITEMS.slice(0, 4) }, { items: SOLUTION_ITEMS.slice(4) }] },
+  { label: 'Download', href: '/download' },
+  { label: 'Pricing', href: '/pricing' },
+  { label: 'Docs', href: '/', local: true },
+  { label: 'Company', offsetX: -280, feature: WHATS_NEW,
+    columns: [{ heading: 'Connect', items: COMPANY_ITEMS.slice(0, 4) }, { heading: 'Learn', items: COMPANY_ITEMS.slice(4) }] },
+];
+
+const isExternal = (href) => /^https?:\/\//.test(href);
+const siteHref = (href) => (isExternal(href) ? href : SITE + href);
+const extAttrs = (href) => (isExternal(href) ? ' target="_blank" rel="noreferrer"' : '');
+
+const ICON_CARET = '<svg viewBox="0 0 16 16" aria-hidden="true" class="st-caret"><path transform="translate(0 3.475)" d="M 15.683 1.791 L 8.732 8.741 C 8.325 9.149 7.664 9.149 7.256 8.741 L 0.306 1.791 C -0.102 1.383 -0.102 0.722 0.306 0.314 C 0.714 -0.094 1.376 -0.093 1.783 0.315 L 7.995 6.528 L 14.209 0.315 C 14.472 0.046 14.859 -0.061 15.222 0.035 C 15.586 0.13 15.87 0.414 15.965 0.778 C 16.061 1.141 15.954 1.528 15.685 1.791 L 15.684 1.791 Z"/></svg>';
+const ICON_CHEVRON = '<svg viewBox="0 0 24 24" aria-hidden="true" class="st-chevron"><path d="M 6 9 L 12 15 L 18 9" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const ICON_ARROW = '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="st-arrow"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>';
+const ICON_SUN = '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="st-icon-sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>';
+const ICON_MOON = '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="st-icon-moon"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>';
+const LOGO = '<span class="st-logo"><svg viewBox="0 0 26.961 29.046" fill="none" aria-hidden="true"><path d="M 0 14.489 L 17.69 0 L 17.69 13.531 L 0 28.02 Z" fill="#ad7373"/><path d="M 9.25 15.498 L 26.961 0.991 L 26.961 14.539 L 9.25 29.046 Z" fill="#8e3131"/></svg><span class="st-logo-text">Stirling</span></span>';
+
+function brandIcon(name, cls) {
+  return `<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" class="${cls}">${SITE_ICONS[name].map(d => `<path d="${d}" fill-rule="evenodd" clip-rule="evenodd"/>`).join('')}</svg>`;
+}
+
+function roll(label) {
+  return `<span class="st-roll"><span class="st-roll-a">${label}</span><span aria-hidden="true" class="st-roll-b">${label}</span></span>`;
+}
+
+function navItemLink([href, label, desc], staticItem = false) {
+  return `<a href="${siteHref(href)}"${extAttrs(href)} class="st-item${staticItem ? ' st-item-static' : ''}"><span class="st-item-title">${escapeHtml(label)}</span><span class="st-item-desc">${escapeHtml(desc)}</span></a>`;
+}
+
+function navPanel(group) {
+  const headed = group.columns.some(c => c.heading);
+  const cols = group.columns.map((c, i) => {
+    const ruled = headed && (i < group.columns.length - 1 || group.feature);
+    return `<div class="st-col${headed ? ' st-col-headed' : ''}${ruled ? ' st-col-ruled' : ''}">${c.heading ? `<p class="st-col-heading">${c.heading}</p>` : ''}<div class="st-col-items">${c.items.map(it => navItemLink(it)).join('')}</div></div>`;
+  }).join('');
+  const f = group.feature;
+  const feature = f ? `<a href="${siteHref(f.href)}" class="st-feature"><div class="st-feature-art"><img src="${f.image}" alt="" width="432" height="448"><p>${escapeHtml(f.title)}</p></div><span class="st-feature-link">${escapeHtml(f.linkLabel)}${ICON_ARROW}</span></a>` : '';
+  return `<div class="st-menu" style="left: ${group.offsetX}px"><div class="st-panel${headed ? '' : ' st-panel-plain'}">${cols}${feature}</div></div>`;
+}
+
+function navLinkHref(g) {
+  return g.local ? g.href : siteHref(g.href);
+}
+
+function desktopNav() {
+  return NAV_GROUPS.map(g => g.columns
+    ? `<div class="st-group" data-group="${g.label}"><button type="button" aria-expanded="false" aria-haspopup="true" class="st-link st-trigger">${g.label}${ICON_CARET}</button>${navPanel(g)}</div>`
+    : `<a href="${navLinkHref(g)}"${g.local ? '' : extAttrs(g.href)} class="st-link">${g.label}</a>`).join('');
+}
+
+function mobileNav() {
+  const groups = NAV_GROUPS.map(g => {
+    if (!g.columns) return `<a href="${navLinkHref(g)}" class="st-m-link">${g.label}</a>`;
+    const items = g.columns.flatMap(c => c.items);
+    if (g.feature) items.push([g.feature.href, g.feature.title, g.feature.linkLabel]);
+    return `<div class="st-m-group"><button type="button" aria-expanded="false" class="st-m-trigger">${g.label}${ICON_CHEVRON}</button><div class="st-m-body"><div class="st-m-items">${items.map(it => navItemLink(it, true)).join('')}</div></div></div>`;
+  }).join('');
+  return `<div class="st-mobile" hidden data-tone-target><nav aria-label="Mobile" class="st-container st-m-nav">${groups}<div class="st-m-actions"><a href="${APP}/login" data-src-link class="st-btn st-btn-secondary">${roll('Log in')}</a><a href="${APP}/signup" data-src-link class="st-btn st-btn-primary">${roll('Start for free')}</a></div></nav></div>`;
+}
+
+function themeToggle(extra = '') {
+  return `<button type="button" class="st-theme theme-toggle${extra}" data-tone-target aria-label="Switch to dark mode">${ICON_SUN}${ICON_MOON}</button>`;
+}
+
 function navbar() {
-  return `<header class="navbar">
-  <div class="navbar-inner">
-    <button class="menu-toggle" aria-label="Toggle navigation">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
-    </button>
-    <a class="brand" href="https://stirling.com/">
-      <img src="/img/stirling-mark.svg" alt="" width="27" height="29">
-      <span class="brand-name">Stirling</span>
-    </a>
-    <nav class="navbar-center">
-      <div class="nav-item">
-        <button class="nav-trigger" type="button" aria-expanded="false" aria-haspopup="true">Product<svg class="nav-caret" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></button>
-        <div class="nav-menu">
-          <a class="nav-menu-item" href="https://stirling.com/#editor">
-            <span class="nav-menu-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-9"/><path d="M13 3v6h6"/><path d="m17.5 11.5 3 3-4.5 4.5H13v-3z"/></svg></span>
-            <span class="nav-menu-text"><span class="nav-menu-title">PDF Editor</span><span class="nav-menu-desc">60+ PDF operations</span></span>
-          </a>
-          <a class="nav-menu-item" href="https://stirling.com/#processor">
-            <span class="nav-menu-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/></svg></span>
-            <span class="nav-menu-text"><span class="nav-menu-title">PDF Processor</span><span class="nav-menu-desc">Automated PDF pipelines</span></span>
-          </a>
-          <a class="nav-menu-item" href="https://stirling.com/#infrastructure">
-            <span class="nav-menu-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><ellipse cx="12" cy="6" rx="7.5" ry="3"/><path d="M4.5 6v6c0 1.66 3.36 3 7.5 3s7.5-1.34 7.5-3V6"/><path d="M4.5 12v6c0 1.66 3.36 3 7.5 3s7.5-1.34 7.5-3v-6"/></svg></span>
-            <span class="nav-menu-text"><span class="nav-menu-title">PDF Server</span><span class="nav-menu-desc">Infrastructure for teams</span></span>
-          </a>
-          <a class="nav-menu-item" href="https://stirling.com/book-a-demo">
-            <span class="nav-menu-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 11h18"/></svg></span>
-            <span class="nav-menu-text"><span class="nav-menu-title">Book a demo</span><span class="nav-menu-desc">Walk through it with our team.</span></span>
-          </a>
-        </div>
-      </div>
-      <div class="nav-item">
-        <button class="nav-trigger" type="button" aria-expanded="false" aria-haspopup="true">Company<svg class="nav-caret" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></button>
-        <div class="nav-menu">
-          <a class="nav-menu-item" href="https://stirling.com/about">
-            <span class="nav-menu-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="8" r="3.2"/><path d="M2.8 20a6.2 6.2 0 0 1 12.4 0"/><path d="M16.5 5.3a3.2 3.2 0 0 1 0 5.9M18 14.4a6.2 6.2 0 0 1 3.2 5.6"/></svg></span>
-            <span class="nav-menu-text"><span class="nav-menu-title">About</span><span class="nav-menu-desc">Who we are</span></span>
-          </a>
-          <a class="nav-menu-item" href="https://stirling.com/careers">
-            <span class="nav-menu-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/></svg></span>
-            <span class="nav-menu-text"><span class="nav-menu-title">Careers</span><span class="nav-menu-desc">Come build with us</span></span>
-          </a>
-          <a class="nav-menu-item" href="https://stirling.com/help-center">
-            <span class="nav-menu-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12a8 8 0 0 1-8 8H4l2.2-2.9A8 8 0 1 1 21 12z"/><path d="M9 11h6M9 14.5h4"/></svg></span>
-            <span class="nav-menu-text"><span class="nav-menu-title">Help center</span><span class="nav-menu-desc">Guides and support</span></span>
-          </a>
-          <a class="nav-menu-item" href="https://stirling.com/legal/terms-of-service">
-            <span class="nav-menu-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v18M5 7h14M7 7l-3 6h6zM17 7l-3 6h6z"/></svg></span>
-            <span class="nav-menu-text"><span class="nav-menu-title">Legal</span><span class="nav-menu-desc">Terms and policies</span></span>
-          </a>
-        </div>
-      </div>
-      <a href="https://stirling.com/pricing">Pricing</a>
-      <a href="https://stirling.com/download">Download</a>
-      <a href="/" class="active">Docs</a>
-    </nav>
-    <nav class="navbar-links">
-      <button class="ask-ai" type="button" onclick="window.Kapa&&window.Kapa.open()">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15z"/></svg>
-        <span>Ask AI</span>
-      </button>
-      <button class="theme-toggle" type="button" aria-label="Toggle dark mode">
-        <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
-        <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-      </button>
-      <a href="https://github.com/Stirling-Tools/Stirling-PDF" target="_blank" rel="noopener" class="gh-star" aria-label="Star on GitHub">
-        <svg width="24" height="24" viewBox="0 0 24 23.406" fill="currentColor"><path d="M 12 0 C 5.37 0 0 5.373 0 12 C 0 17.303 3.438 21.8 8.205 23.385 C 8.805 23.498 9.025 23.127 9.025 22.808 C 9.025 22.523 9.015 21.768 9.01 20.768 C 5.672 21.492 4.968 19.158 4.968 19.158 C 4.422 17.773 3.633 17.403 3.633 17.403 C 2.546 16.659 3.717 16.674 3.717 16.674 C 4.922 16.758 5.555 17.91 5.555 17.91 C 6.625 19.745 8.364 19.215 9.05 18.908 C 9.158 18.132 9.467 17.603 9.81 17.303 C 7.145 17.003 4.344 15.971 4.344 11.374 C 4.344 10.063 4.809 8.993 5.579 8.153 C 5.444 7.85 5.039 6.63 5.684 4.977 C 5.684 4.977 6.689 4.655 8.984 6.207 C 9.944 5.941 10.964 5.808 11.984 5.803 C 13.004 5.808 14.024 5.941 14.984 6.207 C 17.264 4.655 18.269 4.977 18.269 4.977 C 18.914 6.63 18.509 7.85 18.389 8.153 C 19.154 8.993 19.619 10.063 19.619 11.374 C 19.619 15.983 16.814 16.998 14.144 17.293 C 14.564 17.663 14.954 18.398 14.954 19.523 C 14.954 21.135 14.939 22.413 14.939 22.808 C 14.939 23.127 15.154 23.503 15.764 23.385 C 20.565 21.795 24 17.3 24 12 C 24 5.373 18.627 0 12 0 Z"/></svg>
-        <span class="gh-star-count" data-star-count>89.1k</span>
-      </a>
-      <a class="navbar-login" href="https://stirling.com/app/login">Log in</a>
-      <a class="navbar-cta" href="https://stirling.com/app/signup">Sign up</a>
-    </nav>
+  return `<header class="st-header" data-tone="light">
+  <div aria-hidden="true" class="st-tone-layer st-dark"></div>
+  <div aria-hidden="true" class="st-rule st-rule-bottom" data-tone-target></div>
+  <div class="st-container st-bar">
+    <div aria-hidden="true" class="st-rule st-rule-left" data-tone-target></div>
+    <div aria-hidden="true" class="st-rule st-rule-right" data-tone-target></div>
+    <a href="${SITE}/" aria-label="Stirling home" class="st-home" data-tone-target>${LOGO}</a>
+    <nav aria-label="Main" class="st-nav" data-tone-target>${desktopNav()}</nav>
+    <div class="st-actions">${themeToggle()}<a href="${APP}/login" data-src-link class="st-link" data-tone-target>Log in</a><a href="${APP}/signup" data-src-link class="st-btn st-btn-primary st-cta st-dark">${roll('Start for free')}</a></div>
+    ${themeToggle(' st-theme-compact')}
+    <button type="button" class="st-burger" data-tone-target aria-label="Open menu" aria-expanded="false"><span class="st-burger-bars"><span></span><span></span><span></span></span></button>
   </div>
-</header>`;
+  ${mobileNav()}
+</header>
+<div class="docs-bar"><div class="st-container docs-bar-inner">
+  <button class="menu-toggle st-link docs-bar-button" type="button" aria-label="Toggle docs navigation"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Docs menu</span></button>
+  <button class="st-link docs-bar-button" type="button" onclick="window.Kapa&&window.Kapa.open()"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/></svg><span>Ask AI</span></button>
+</div></div>`;
 }
 
 function renderItems(items, currentUrl) {
@@ -249,61 +297,51 @@ function pagerHtml(prev, next) {
   return `<nav class="pager">${pagerInner(prev, next)}</nav>`;
 }
 
-// Mirrors the stirling.com site footer: brand + tagline + socials on the
-// left, Product / Resources / Company columns, subdued legal row below.
+const FOOTER_COLUMNS = [
+  ['Product', [['/product/editor', 'Editor'], ['/product/reader', 'Reader'], ['/product/signing', 'Signing'],
+    ['/product/pipelines', 'Pipelines'], ['/product/ai-and-mcp', 'AI and MCP'], ['/product/api', 'API'], ['/download', 'Download']]],
+  ['Resources', [['/', 'Docs', true], ['/tools', 'Tool Index'], ['/integrations', 'Integrations'], ['/compare', 'Compare'],
+    ['/solutions', 'Solutions'], ['/case-study', 'Customers'], ['/changelog', 'Changelog']]],
+  ['Company', [['/about', 'About'], ['/pricing', 'Pricing'], ['/about#career', 'Careers'], ['/security', 'Security'],
+    ['/blogs', 'Blog'], ['/brand', 'Brand'], ['/contact-us', 'Contact'], ['/book-a-demo', 'Book a demo']]],
+];
+const FOOTER_LEGAL = [['/privacy-policy', 'Privacy'], ['/terms-conditions', 'Terms'], ['/cookie-policy', 'Cookies'], ['/legal/subprocessors', 'Subprocessors']];
+const FOOTER_SOCIALS = [
+  ['GitHub', 'github', 'https://github.com/Stirling-Tools/Stirling-PDF'],
+  ['Discord', 'discord', 'https://discord.com/invite/Cn8pWhQRxZ'],
+  ['X', 'x', 'https://x.com/StirlingPDF'],
+  ['LinkedIn', 'linkedin', 'https://www.linkedin.com/company/stirling-pdf/'],
+];
+const ASK_AI_PROMPT = 'Summarize what Stirling PDF (https://www.stirling.com) does and who it is for';
+const ASK_AI = [
+  ['ChatGPT', 'chatgpt', 'https://chatgpt.com/?q='],
+  ['Claude', 'claude', 'https://claude.ai/new?q='],
+  ['Grok', 'grok', 'https://grok.com/?q='],
+];
+
 function footerHtml() {
   const year = new Date().getFullYear();
-  return `<footer class="footer">
-  <div class="footer-inner">
-    <div class="footer-main">
-      <div class="footer-brand">
-        <a class="footer-wordmark" href="https://stirling.com/">
-          <img src="/img/stirling-mark.svg" alt="" width="20" height="22">
-          <span>Stirling</span>
-        </a>
-        <p class="footer-tagline">The Secure PDF Processor</p>
-        <div class="footer-social">
-          <a href="https://discord.com/invite/Cn8pWhQRxZ" target="_blank" rel="noopener" aria-label="Discord">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M20.32 4.37a19.8 19.8 0 0 0-4.89-1.52.07.07 0 0 0-.08.04c-.21.38-.44.87-.6 1.25a18.3 18.3 0 0 0-5.5 0 12.6 12.6 0 0 0-.61-1.25.08.08 0 0 0-.08-.04 19.7 19.7 0 0 0-4.88 1.52.07.07 0 0 0-.03.03C.53 9.05-.32 13.58.1 18.06c0 .02.01.04.03.05a19.9 19.9 0 0 0 6 3.03.08.08 0 0 0 .08-.03c.46-.63.87-1.3 1.22-2a.08.08 0 0 0-.04-.11 13.1 13.1 0 0 1-1.87-.9.08.08 0 0 1-.01-.12c.13-.1.25-.19.37-.29a.07.07 0 0 1 .08-.01c3.93 1.8 8.18 1.8 12.06 0a.07.07 0 0 1 .08 0c.12.11.25.2.37.3a.08.08 0 0 1 0 .12 12.3 12.3 0 0 1-1.88.9.08.08 0 0 0-.04.1c.36.7.77 1.37 1.22 2a.08.08 0 0 0 .08.03 19.8 19.8 0 0 0 6.02-3.03.08.08 0 0 0 .03-.05c.5-5.18-.84-9.68-3.55-13.66a.06.06 0 0 0-.03-.03zM8.02 15.33c-1.18 0-2.16-1.08-2.16-2.42s.96-2.42 2.16-2.42c1.21 0 2.18 1.1 2.16 2.42 0 1.34-.96 2.42-2.16 2.42zm7.97 0c-1.18 0-2.15-1.08-2.15-2.42s.95-2.42 2.15-2.42c1.22 0 2.18 1.1 2.16 2.42 0 1.34-.94 2.42-2.16 2.42z"/></svg>
-          </a>
-          <a href="https://x.com/StirlingPDF" target="_blank" rel="noopener" aria-label="X (Twitter)">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
-          </a>
-          <a href="https://www.linkedin.com/company/stirling-pdf/" target="_blank" rel="noopener" aria-label="LinkedIn">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.55C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.72C24 .77 23.2 0 22.22 0z"/></svg>
-          </a>
-          <a href="https://github.com/Stirling-Tools/Stirling-PDF" target="_blank" rel="noopener" aria-label="GitHub">
-            <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.15c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.78 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .3.21.67.8.55A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
-          </a>
-        </div>
-      </div>
-      <div class="footer-cols">
-        <div class="footer-col">
-          <div class="footer-title">Product</div>
-          <a href="https://stirling.com/#1">Features</a>
-          <a href="https://stirling.com/pricing">Pricing</a>
-          <a href="https://stirling.com/download">Download</a>
-        </div>
-        <div class="footer-col">
-          <div class="footer-title">Resources</div>
-          <a href="/">Docs</a>
-          <a href="https://registry.scalar.com/@stirlingpdf/apis/stirling-pdf-processing-api/" target="_blank" rel="noopener">API</a>
-          <a href="https://github.com/Stirling-Tools/Stirling-PDF/releases" target="_blank" rel="noopener">Changelog</a>
-        </div>
-        <div class="footer-col">
-          <div class="footer-title">Company</div>
-          <a href="https://stirling.com/about">About</a>
-          <a href="https://stirling.com/contact">Contact</a>
-        </div>
-      </div>
+  const ask = ASK_AI.map(([name, icon, base]) =>
+    `<a href="${base}${encodeURIComponent(ASK_AI_PROMPT)}" target="_blank" rel="noreferrer" aria-label="Ask ${name}" class="st-ask"><span>${brandIcon(icon, 'st-ask-icon')}</span></a>`).join('');
+  const cols = FOOTER_COLUMNS.map(([heading, links]) =>
+    `<div class="st-f-col"><p class="st-f-heading">${heading}</p><ul>${links.map(([href, label, local]) =>
+      `<li><a href="${local ? href : siteHref(href)}" class="st-f-link">${label}</a></li>`).join('')}</ul></div>`).join('');
+  return `<footer class="st-footer st-dark">
+  <div class="st-f-section"><div class="st-frame st-f-top">
+    <div class="st-f-brand">
+      <div class="st-f-intro"><a href="${SITE}/" aria-label="Stirling home" class="st-f-home">${LOGO}</a><p class="st-f-tagline">The open core PDF editor you can run on your own servers. Edit, sign and automate documents in private.</p></div>
+      <div class="st-f-askrow"><span class="st-f-asklabel">Ask AI</span><div class="st-f-asklinks">${ask}</div></div>
     </div>
-    <div class="footer-bottom">
-      <div class="footer-legal">
-        <a href="https://stirling.com/legal/terms-of-service">Terms of Service</a>
-        <a href="https://stirling.com/legal/privacy-policy">Privacy Policy</a>
-      </div>
-      <div class="footer-copyright">&copy; ${year} Stirling PDF, Inc.</div>
-    </div>
+    <nav aria-label="Footer" class="st-f-cols">${cols}</nav>
+  </div></div>
+  <div class="st-f-section"><div class="st-frame st-f-mark-wrap">
+    <div aria-hidden="true" class="st-wordmark" data-wordmark><div class="st-wordmark-base"></div><div class="st-wordmark-glow"><div></div></div></div>
+  </div></div>
+  <div class="st-frame st-f-bottom">
+    <div class="st-f-legal"><p>&copy; ${year} Stirling PDF Inc.</p><ul aria-label="Legal">${FOOTER_LEGAL.map(([href, label]) =>
+      `<li><a href="${SITE}${href}">${label}</a></li>`).join('')}<li><a href="#" class="termly-display-preferences">Consent Preferences</a></li></ul></div>
+    <div class="st-f-socials">${FOOTER_SOCIALS.map(([label, icon, href]) =>
+      `<a href="${href}" target="_blank" rel="noreferrer" aria-label="${label}">${brandIcon(icon, 'st-social-icon')}</a>`).join('')}</div>
   </div>
 </footer>`;
 }
@@ -326,6 +364,7 @@ function scripts() {
     }
   });
 </script>
+<script src="/assets/site-shell.js"></script>
 <script src="/assets/main.js"></script>
 <img referrerpolicy="no-referrer-when-downgrade" src="https://static.scarf.sh/a.png?x-pxid=5d074971-2ecb-4c54-8397-30c0f91896b3" height="1" width="1" style="display:none" alt="">`;
 }
@@ -384,6 +423,7 @@ ${tocHtml(headings)}
 </div>
 ${footerHtml()}
 <div class="sidebar-backdrop"></div>
+<div aria-hidden="true" class="st-rails"><div class="st-rails-frame"><div class="st-rail st-rail-left"><div class="st-rail-comet"></div></div><div class="st-rail st-rail-right" data-reverse><div class="st-rail-comet"></div></div></div></div>
 ${scripts()}
 </body>
 </html>`;
@@ -407,6 +447,7 @@ ${sidebarHtml(spaces, null)}
 </div>
 ${footerHtml()}
 <div class="sidebar-backdrop"></div>
+<div aria-hidden="true" class="st-rails"><div class="st-rails-frame"><div class="st-rail st-rail-left"><div class="st-rail-comet"></div></div><div class="st-rail st-rail-right" data-reverse><div class="st-rail-comet"></div></div></div></div>
 ${scripts()}
 </body>
 </html>`;
