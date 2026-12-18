@@ -88,7 +88,7 @@ Assign employees to the application in your identity provider. Copy the **Compan
 ## Require SSO for everyone
 
 :::warning[Before you switch]
-Make sure everyone can access the company application. Check that existing members can reach their original accounts through SSO. Review any scripts that use personal API keys. Requiring SSO immediately blocks other sign-in methods, existing password sessions and personal API keys.
+Make sure everyone can access the company application. Check that existing members can reach their original accounts through SSO. Requiring SSO immediately blocks other web sign-in methods and existing password sessions. API keys and MCP connections keep working.
 :::
 
 1. Use the **Company sign-in link** to sign in as a team leader, even if you just tested the connection.
@@ -97,7 +97,7 @@ Make sure everyone can access the company application. Check that existing membe
 
 If the switch is disabled, hover over it or focus it with **Tab** to see why. Only a team leader signed in through company SSO can change this setting, and the Enterprise plan or trial must be active.
 
-To restore previous sign-in methods and personal API keys, turn off the switch and confirm **Make SSO optional**. The provider and linked accounts stay connected. People who joined only through SSO still use SSO.
+To restore previous sign-in methods, turn off the switch and confirm **Make SSO optional**. The provider and linked accounts stay connected. People who joined only through SSO still use SSO.
 
 ## Remove a member
 
