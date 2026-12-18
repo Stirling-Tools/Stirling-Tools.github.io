@@ -20,7 +20,7 @@ Open the **Company sign-in link** your team leader shared. Select **Continue wit
 
 ![Company sign-in page with Continue with company SSO](/img/cloud/sso-sign-in.jpg)
 
-**No link?** Select **Continue with company SSO** on the Stirling sign-in page and enter your work email. If Stirling can't find your company by its email domain, ask your team leader for the link.
+**Sign in with your work email.** If Stirling has added your company's email domain, select **Continue with company SSO** on the Stirling sign-in page and enter your work email. Stirling sends you to your company's sign-in page. If it can't find your company, ask your team leader for the link.
 
 ### Verify your existing team account
 
@@ -84,6 +84,8 @@ Testing leaves your original Stirling session in place. The team leader who ran 
 **1 account connected** means your account is linked. SSO is now optional. Existing members can still sign in as before.
 
 Assign employees to the application in your identity provider. Copy the **Company sign-in link** from Stirling and send it with the [sign-in instructions](#sign-in-with-your-company). Start with a few people and check that they can reach the right team.
+
+**Let employees find SSO by email.** Your link works as soon as you enable SSO. To use work email as well, send your Stirling contact the company sign-in link and each email domain you use, such as `example.com` and `uk.example.com`. Stirling adds each domain separately. Check the info icon beside **Company sign-in link** to see which domains are set up.
 
 ## Require SSO for everyone
 
