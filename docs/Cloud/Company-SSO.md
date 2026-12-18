@@ -38,7 +38,7 @@ Sign in as a team leader on an active Enterprise plan or trial. If a colleague m
 
 ### Configure your identity provider
 
-Open **Settings → Workspace → Single Sign On**. Use **Copy** next to each value in your workspace. The screenshot below shows example values.
+Open **Settings → Workspace → Single Sign On**. Select **Setup guide** and choose **Microsoft Entra ID** or **Other SAML**. Use **Copy** beside each value. The last page explains how employees can sign in after you enable SSO.
 
 | Copy from Stirling | Where it goes in the SAML application |
 | --- | --- |
@@ -85,7 +85,7 @@ Testing leaves your original Stirling session in place. The team leader who ran 
 
 Assign employees to the application in your identity provider. Copy the **Company sign-in link** from Stirling and send it with the [sign-in instructions](#sign-in-with-your-company). Start with a few people and check that they can reach the right team.
 
-**Let employees find SSO by email.** Your link works as soon as you enable SSO. To use work email as well, send your Stirling contact the company sign-in link and each email domain you use, such as `example.com` and `uk.example.com`. Stirling adds each domain separately. Check the info icon beside **Company sign-in link** to see which domains are set up.
+**Let employees find SSO by email.** Your link works as soon as you enable SSO. To use work email as well, send your Stirling contact the company sign-in link and each email domain you use, such as `example.com` and `uk.example.com`. Stirling adds each domain separately. Refresh **Workspace → Single Sign On** and check **Work email sign-in** for your domains. Employees with other email domains can still use the company link if you assigned them to the application.
 
 ## Require SSO for everyone
 
