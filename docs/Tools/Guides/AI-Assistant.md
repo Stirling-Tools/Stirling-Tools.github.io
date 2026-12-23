@@ -11,7 +11,7 @@ The AI assistant answers questions about the files in your workspace and runs to
 
 ## Where it's available
 
-- **Stirling Cloud:** included for signed-in accounts. AI use draws on your team's credits ([Plans, credits and billing](../../Cloud/Plans-and-Billing.md)). Guests are asked to create an account.
+- **Stirling Cloud:** included for signed-in accounts. AI use draws on your team's credits ([Plans and pricing](../../Plans-and-Pricing.md)). Guests are asked to create an account.
 - **Desktop app:** sign in to Stirling Cloud, or connect to a self-hosted server that has AI turned on ([Connection modes](../../Desktop/Connection-Modes.md)). It isn't available in Local Only mode.
 - **Self-hosted server:** AI is off until an admin sets it up ([AI on your server](../../Server/AI/AI.md)). The admin can also turn off individual capabilities, so you may not see all of them.
 

@@ -60,7 +60,7 @@ The most-used tools sit at the top of the picker. Each one has a keyboard shortc
 - **[Split](./Guides/Page-Operations.md#split)** - split one PDF into several files.
 - **[Reorganize Pages](./Guides/Page-Operations.md#reorder-and-rotate)** - rearrange, duplicate or delete pages.
 - **[Adjust page size/scale](./Guides/Page-Operations.md#page-size-and-layout)** - change the page size and how big the content sits on it.
-- **[Add Page Numbers](./Guides/Page-Operations.md#add-to-pages)** - number pages in a set position and format.
+- **[Add Page Numbers](./Guides/Page-Operations.md#add-to-pages)** - number pages, or add Bates numbers, in a set position and format.
 - **[Multi-Page Layout](./Guides/Page-Operations.md#page-size-and-layout)** - put several pages on each sheet.
 - **[Booklet Imposition](./Guides/Page-Operations.md#page-size-and-layout)** - order pages for printing and folding into a booklet.
 - **[PDF to Single Large Page](./Guides/Page-Operations.md#page-size-and-layout)** - join all pages into one long page.

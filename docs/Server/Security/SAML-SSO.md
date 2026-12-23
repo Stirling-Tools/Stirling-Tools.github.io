@@ -14,7 +14,7 @@ Let users sign in through a SAML 2.0 identity provider (IdP) such as Okta, Micro
 ## Before you start
 
 - `/configs` mounted as a volume.
-- An active Enterprise licence ([Plans and licences](../Licensing/Plans-and-Licences.md)).
+- An active Enterprise licence ([Licences](../Licensing/Plans-and-Licences.md)).
 - `system.backendUrl` set to your public URL, such as `https://pdf.example.com`. SAML uses it to build every URL it sends to the IdP. Users return to `system.frontendUrl` after signing in, if set. Check that `https://pdf.example.com/api/v1/info/status` loads. `security.saml2.redirectBaseUrl` overrides it for SAML only.
 - A reverse proxy, if any, that forwards the `X-Forwarded-Proto`, `X-Forwarded-Host` and `X-Forwarded-Port` headers ([nginx example](../Production.md#example-nginx)).
 
@@ -126,7 +126,7 @@ To send users straight to the IdP without the login page, see [Send users straig
 
 | Problem | Fix |
 |---|---|
-| SAML sign-in is refused for licence reasons | Check the Enterprise licence is active ([Plans and licences](../Licensing/Plans-and-Licences.md)). |
+| SAML sign-in is refused for licence reasons | Check the Enterprise licence is active ([Licences](../Licensing/Plans-and-Licences.md)). |
 | Response signature error in the server log | `idpCert` doesn't match the IdP's signing certificate, is expired, or isn't PEM (it must start with `-----BEGIN CERTIFICATE-----`). Download it again. |
 | ACS URL mismatch | Set `system.backendUrl` to the public HTTPS URL, check the proxy forwards the `X-Forwarded-*` headers, and make sure `registrationId` matches the URLs in the IdP. |
 | Certificate file not found | Check the file exists at that path inside the container, the `configs` volume is mounted, and the file is readable. |

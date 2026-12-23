@@ -45,7 +45,7 @@ This account isn't asked to change its password. Both settings are ignored once 
    - **Invite by email** creates the account and emails a sign-in link with a temporary password. It needs [email](#email-configuration) set up.
    - **Create account directly** lets you set the username, **Sign-in method** (**Password**, **OAuth2 / SSO** or **SAML 2.0**), role and team. For password accounts, **Require a password change on first login** is ticked by default.
 
-The Free plan allows 5 users ([Plans and licences](../Licensing/Plans-and-Licences.md)).
+The Free plan allows 5 users ([Licences](../Licensing/Plans-and-Licences.md)).
 
 ## Login settings
 
