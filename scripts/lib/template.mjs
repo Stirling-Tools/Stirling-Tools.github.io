@@ -186,7 +186,7 @@ function mobileNav() {
     if (!g.columns) return `<a href="${navLinkHref(g)}" class="st-m-link">${g.label}</a>`;
     const items = g.columns.flatMap(c => c.items);
     if (g.feature) items.push([g.feature.href, g.feature.title, g.feature.linkLabel]);
-    return `<div class="st-m-group"><button type="button" aria-expanded="false" class="st-m-trigger">${g.label}${ICON_CHEVRON}</button><div class="st-m-body"><div class="st-m-items">${items.map(it => navItemLink(it, true)).join('')}</div></div></div>`;
+    return `<div class="st-m-group"><button type="button" aria-expanded="false" class="st-m-trigger">${g.label}${ICON_CHEVRON}</button><div class="st-m-body" inert><div class="st-m-items">${items.map(it => navItemLink(it, true)).join('')}</div></div></div>`;
   }).join('');
   return `<div class="st-mobile" hidden data-tone-target><nav aria-label="Mobile" class="st-container st-m-nav">${groups}<div class="st-m-actions"><a href="${APP}/login" data-src-link class="st-btn st-btn-secondary">${roll('Log in')}</a><a href="${APP}/signup" data-src-link class="st-btn st-btn-primary">${roll('Start for free')}</a></div></nav></div>`;
 }

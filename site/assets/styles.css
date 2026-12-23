@@ -419,12 +419,8 @@ body {
 .st-theme:hover { background: var(--st-hover); }
 .st-theme svg { width: 16px; height: 16px; }
 .st-icon-sun { display: none !important; }
-[data-theme="dark"] .st-icon-sun,
-.st-dark .st-icon-sun,
-.st-theme.st-dark .st-icon-sun { display: block !important; }
-[data-theme="dark"] .st-icon-moon,
-.st-dark .st-icon-moon,
-.st-theme.st-dark .st-icon-moon { display: none !important; }
+[data-theme="dark"] .st-icon-sun { display: block !important; }
+[data-theme="dark"] .st-icon-moon { display: none !important; }
 
 .st-theme-compact { margin-left: auto; width: 44px; height: 44px; }
 .st-burger { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; }
@@ -476,6 +472,8 @@ body {
   box-shadow: inset 0 0 0 1px var(--st-btn2-border), 0 1px 2px 0 rgb(0 0 0 / 0.08);
 }
 .st-btn:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+/* Its text colour matches the bar behind it; its background is what stands out there. */
+.st-btn-primary:focus-visible { outline-color: var(--st-btn-bg); }
 .st-roll { position: relative; display: inline-flex; height: 20px; align-items: center; overflow: hidden; }
 .st-roll-a,
 .st-roll-b {
@@ -1327,7 +1325,18 @@ body[data-layout="home"] .doc { max-width: 58rem; }
   mask-repeat: no-repeat;
 }
 .st-wordmark-glow.on { opacity: 1; }
-@media (prefers-reduced-motion: reduce) { .st-wordmark-glow { transition: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .st-wordmark-glow,
+  .st-mobile,
+  .st-mobile .st-m-nav,
+  .st-m-body,
+  .st-chevron,
+  .st-burger-bars span,
+  .st-roll-a,
+  .st-roll-b { transition: none; }
+  .st-btn:hover .st-roll-a,
+  .st-btn:hover .st-roll-b { transform: none; }
+}
 .st-wordmark-glow > div {
   background-image: linear-gradient(90deg, color-mix(in srgb, currentColor 10%, transparent) 0%, currentColor 50%, color-mix(in srgb, currentColor 10%, transparent) 100%);
   background-size: 240px 240px;
@@ -1433,6 +1442,7 @@ body[data-layout="home"] .doc { max-width: 58rem; }
   /* Phones: the page panel goes edge to edge. */
   .page-panel { border-width: 0; border-radius: 0; }
   .docs-bar { display: block; }
+  .doc :is(h2, h3, h4) { scroll-margin-top: calc(var(--st-bar-h) + 45px + 1rem); }
 
   .sidebar {
     position: fixed;
