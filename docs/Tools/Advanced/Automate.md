@@ -23,7 +23,7 @@ Interactive tools, such as PDF Text Editor, Sign, Annotate and Compare, can't be
 
 ## Run an automation
 
-Before you start: in the desktop app, sign in to Stirling Cloud or a self-hosted server. On Stirling Cloud, each run uses your team's credits ([Plans, credits and billing](../../Cloud/Plans-and-Billing.md)).
+Before you start: in the desktop app, sign in to Stirling Cloud or a self-hosted server. On Stirling Cloud, each run uses your team's credits ([Plans and pricing](../../Plans-and-Pricing.md)).
 
 1. Add the files to your workspace.
 2. In **Automate**, click the automation.

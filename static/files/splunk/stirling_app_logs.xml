@@ -1,0 +1,62 @@
+<dashboard version="1.1" theme="light">
+  <label>Stirling-PDF application logs</label>
+  <description>Application logs from logs/info.log in JSON (system.logFormat: json), sourcetype stirling:app</description>
+  <row>
+    <panel>
+      <title>Errors (24h)</title>
+      <single>
+        <search><query>index=stirling_app log.level=ERROR | stats count</query><earliest>-24h</earliest><latest>now</latest></search>
+        <option name="rangeColors">["0x53a051","0xdc4e41"]</option>
+        <option name="rangeValues">[0]</option>
+        <option name="useColors">1</option>
+      </single>
+    </panel>
+    <panel>
+      <title>Warnings (24h)</title>
+      <single>
+        <search><query>index=stirling_app log.level=WARN | stats count</query><earliest>-24h</earliest><latest>now</latest></search>
+        <option name="rangeColors">["0x53a051","0xf8be34"]</option>
+        <option name="rangeValues">[0]</option>
+        <option name="useColors">1</option>
+      </single>
+    </panel>
+    <panel>
+      <title>Log volume by level (last 2 hours)</title>
+      <chart>
+        <search><query>index=stirling_app log.level=* | timechart span=5m count by log.level</query><earliest>-2h</earliest><latest>now</latest></search>
+        <option name="charting.chart">column</option>
+        <option name="charting.chart.stackMode">stacked</option>
+        <option name="charting.fieldColors">{"ERROR":0xdc4e41,"WARN":0xf8be34,"INFO":0x5a8fd6,"DEBUG":0x999999}</option>
+      </chart>
+    </panel>
+  </row>
+  <row>
+    <panel>
+      <title>Components raising warnings and errors</title>
+      <table>
+        <search><query>index=stirling_app log.level IN (WARN, ERROR) | rex field=log.logger "(?&lt;component&gt;[^.]+)$" | stats count(eval('log.level'="ERROR")) as errors count(eval('log.level'="WARN")) as warnings latest(message) as latest_message by component | sort - errors - warnings</query><earliest>-24h</earliest><latest>now</latest></search>
+      </table>
+    </panel>
+  </row>
+  <row>
+    <panel>
+      <title>Recent errors and warnings (click a row to see the audit event for the same request)</title>
+      <table>
+        <search><query>index=stirling_app log.level IN (WARN, ERROR) | rex field=log.logger "(?&lt;component&gt;[^.]+)$" | table _time log.level component message error.type requestId | sort - _time</query><earliest>-24h</earliest><latest>now</latest></search>
+        <option name="count">15</option>
+        <drilldown>
+          <link target="_blank">search?q=search%20index%3Dstirling_audit%20request_id%3D%22$row.requestId$%22&amp;earliest=-24h&amp;latest=now</link>
+        </drilldown>
+      </table>
+    </panel>
+  </row>
+  <row>
+    <panel>
+      <title>Latest stack traces</title>
+      <event>
+        <search><query>index=stirling_app error.stack_trace=* | head 5</query><earliest>-24h</earliest><latest>now</latest></search>
+        <option name="list.drilldown">none</option>
+      </event>
+    </panel>
+  </row>
+</dashboard>

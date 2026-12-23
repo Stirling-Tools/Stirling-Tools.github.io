@@ -16,7 +16,7 @@ Run PDF tools from your own scripts, or let an AI assistant such as Claude use t
 
 To make requests with your key, see [REST API](../Developers/API.md).
 
-API calls use team credits ([Plans, credits and billing](./Plans-and-Billing.md)).
+API calls use team credits ([Plans and pricing](../Plans-and-Pricing.md)).
 
 ## Connect an AI assistant (MCP)
 

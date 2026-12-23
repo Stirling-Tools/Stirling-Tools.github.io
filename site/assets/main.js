@@ -28,18 +28,6 @@
     return '/_content/pages' + p.split('/').map(encodeURIComponent).join('/') + '.json';
   }
 
-  // ── Theme ────────────────────────────────────────────────────────────────
-
-  var themeBtn = doc.querySelector('.theme-toggle');
-  if (themeBtn) {
-    themeBtn.addEventListener('click', function () {
-      var dark = doc.documentElement.getAttribute('data-theme') === 'dark';
-      if (dark) doc.documentElement.removeAttribute('data-theme');
-      else doc.documentElement.setAttribute('data-theme', 'dark');
-      try { localStorage.setItem('theme', dark ? 'light' : 'dark'); } catch (e) {}
-    });
-  }
-
   // ── Mobile drawer ────────────────────────────────────────────────────────
 
   var menuBtn = doc.querySelector('.menu-toggle');
@@ -50,75 +38,6 @@
   if (backdrop) {
     backdrop.addEventListener('click', function () { doc.body.classList.remove('nav-open'); });
   }
-
-  // ── GitHub star count (cached a day; falls back to the baked-in value) ────
-
-  var starEl = doc.querySelector('[data-star-count]');
-  if (starEl) {
-    var renderStars = function (n) {
-      starEl.textContent = n >= 1000 ? (Math.round(n / 100) / 10) + 'k' : String(n);
-    };
-    try {
-      var cached = JSON.parse(localStorage.getItem('gh-stars') || 'null');
-      if (cached && Date.now() - cached.t < 864e5) {
-        renderStars(cached.n);
-      } else {
-        fetch('https://api.github.com/repos/Stirling-Tools/Stirling-PDF')
-          .then(function (r) { return r.json(); })
-          .then(function (d) {
-            if (d && typeof d.stargazers_count === 'number') {
-              renderStars(d.stargazers_count);
-              localStorage.setItem('gh-stars', JSON.stringify({ n: d.stargazers_count, t: Date.now() }));
-            }
-          })
-          .catch(function () {});
-      }
-    } catch (e) {}
-  }
-
-  // ── Kapa launcher hover colour ───────────────────────────────────────────
-  // Its hover derives from the project colour (bright blue). Keep a subtle
-  // override alive; the widget re-renders and re-injects styles at will, so an
-  // observer re-asserts it (last in DOM, current hashed classes) each time.
-
-  (function fixKapaHover(attempts) {
-    var c = doc.querySelector('#kapa-widget-container');
-    if (!c || !c.shadowRoot) {
-      if (attempts > 0) setTimeout(function () { fixKapaHover(attempts - 1); }, 500);
-      return;
-    }
-    var root = c.shadowRoot;
-    var ensure = function () {
-      var btn = root.querySelector('button');
-      var sels = ['button:has(img)'];
-      if (btn) {
-        [].forEach.call(btn.classList, function (x) {
-          if (/^mantine-[a-z0-9]+$/.test(x) && x !== 'mantine-active' && x !== 'mantine-focus-auto') {
-            sels.push('.' + x);
-          }
-        });
-      }
-      // Kapa tints the launcher's border with the project colour; on the black
-      // button that reads as a stray coloured outline, so neutralise it.
-      var css = sels.join(', ') +
-        ' { border-color: rgba(255, 255, 255, 0.16) !important; }\n' +
-        sels.map(function (s) { return s + ':hover'; }).join(', ') +
-        ' { background-color: #1f1f23 !important; }';
-      var style = root.querySelector('#stirling-kapa-hover');
-      if (!style) {
-        style = doc.createElement('style');
-        style.id = 'stirling-kapa-hover';
-      }
-      if (style.textContent !== css) style.textContent = css;
-      if (root.lastElementChild !== style) root.appendChild(style);
-    };
-    ensure();
-    var pending = null;
-    new MutationObserver(function () {
-      if (pending) return;
-      pending = setTimeout(function () { pending = null; ensure(); }, 100);
-    }).observe(root, { childList: true, subtree: true });
-  })(20);
 
   // ── Delegated interactions (attached once, survive every content swap) ────
 
@@ -172,27 +91,6 @@
       return;
     }
 
-    // Navbar dropdowns: hover/focus is handled in CSS; this adds click
-    // toggling so they work on touch, and closes them on outside clicks.
-    var trigger = t.closest('.nav-trigger');
-    if (trigger) {
-      var item = trigger.closest('.nav-item');
-      var wasOpen = item.classList.contains('open');
-      doc.querySelectorAll('.nav-item.open').forEach(function (n) {
-        n.classList.remove('open');
-        var b = n.querySelector('.nav-trigger');
-        if (b) b.setAttribute('aria-expanded', 'false');
-      });
-      item.classList.toggle('open', !wasOpen);
-      trigger.setAttribute('aria-expanded', String(!wasOpen));
-      return;
-    }
-    doc.querySelectorAll('.nav-item.open').forEach(function (n) {
-      n.classList.remove('open');
-      var b = n.querySelector('.nav-trigger');
-      if (b) b.setAttribute('aria-expanded', 'false');
-    });
-
     // Tabs (synced by groupId, remembered across pages)
     var tabBtn = t.closest('.tab-btn');
     if (tabBtn) {
@@ -225,15 +123,6 @@
       }).catch(function () {});
       return;
     }
-  });
-
-  doc.addEventListener('keydown', function (e) {
-    if (e.key !== 'Escape') return;
-    doc.querySelectorAll('.nav-item.open').forEach(function (n) {
-      n.classList.remove('open');
-      var b = n.querySelector('.nav-trigger');
-      if (b) { b.setAttribute('aria-expanded', 'false'); b.blur(); }
-    });
   });
 
   // ── ToC scroll-spy (one listener; heading list rebuilt per page) ──────────
@@ -386,6 +275,10 @@
 
   function setSidebarActive(key) {
     doc.querySelectorAll('.side-link.active').forEach(function (a) { a.classList.remove('active'); });
+    // Top-level rows (Home + listed pages) are .space-home, not .side-link; sync them too.
+    doc.querySelectorAll('a.space-home').forEach(function (a) {
+      a.classList.toggle('active', keyFromPath(a.pathname) === key);
+    });
     var links = doc.querySelectorAll('.sidebar-nav a.side-link');
     for (var i = 0; i < links.length; i++) {
       if (keyFromPath(links[i].pathname) === key) {

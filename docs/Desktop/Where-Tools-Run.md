@@ -15,11 +15,12 @@ If your administrator enables [local document processing](./Managed-Deployment.m
 
 - Every tool runs on your computer. Nothing is uploaded.
 - Tools the built-in engine can't run show a cloud badge. Running one asks you to sign in to Stirling Cloud or connect to a server.
+- Converting Office files, HTML, web pages, Markdown, email or eBooks to PDF, PDF to Word, PowerPoint, RTF, HTML, XML, EPUB or PDF/A, and **Detect & Split Scanned Photos** run on your computer but ask you to sign in first.
 
 ## Stirling Cloud
 
 - Tools run on your computer whenever the built-in engine can run them. The rest show a cloud badge and are sent to Stirling Cloud ([Files and privacy](../Cloud/Files-and-Privacy.md)).
-- Running tools by hand doesn't use credits. AI, processing folders and pipelines always use Stirling Cloud and use credits ([Plans, credits and billing](../Cloud/Plans-and-Billing.md)).
+- Running tools by hand doesn't use credits. AI, processing folders and pipelines always use Stirling Cloud and use credits ([Plans and pricing](../Plans-and-Pricing.md)).
 
 ## Self-Hosted
 
@@ -30,9 +31,8 @@ If your administrator enables [local document processing](./Managed-Deployment.m
 ## Tools that usually need Cloud or a server
 
 - OCR and **Auto Rotate**
-- Converting Office documents, eBooks, HTML, web pages or email to PDF
-- Converting PDF to Word, PowerPoint, RTF, HTML, Markdown, XML, PDF/A, EPUB or CBR
-- **Repair**, **Detect & Split Scanned Photos** and **Replace & Invert Color**
+- Converting PDF to CBR
+- **Repair** and **Replace & Invert Color**
 - The **Convert images to line art** option in **Compress**
 
 ## Features that need Cloud or a server

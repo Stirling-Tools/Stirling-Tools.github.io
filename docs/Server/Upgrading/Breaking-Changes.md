@@ -7,10 +7,13 @@ sidebar_label: Breaking changes
 
 # Breaking changes
 
-Check this list before you upgrade. Most servers only need the backup and upgrade steps in [Upgrading from V1](./Upgrading.md).
+Check this list before you upgrade. Most servers only need the backup and upgrade steps in [Upgrading your server](./Upgrading.md).
 
 ## 3.x
 
+- **3.6.0:** files in the PDF to CSV zip are named `<name>_t<n>.csv` instead of `<name>_p<page>.csv`.
+- **3.5.0:** PDF to `.doc` (Word 97-2003) was removed. Use `docx` or `odt` instead. WPD, WPS, LWP, ABW, HWP and XPS files can no longer be converted to PDF.
+- **3.5.0:** LibreOffice, unoserver, Calibre, WeasyPrint, ImageMagick and OpenCV are no longer used, and their `processExecutor` and `customPaths` settings do nothing. The `LibreOffice`, `Unoconvert`, `Calibre`, `Weasyprint`, `OpenCV`, `Pdftohtml`, `ImageMagick` and `Python` groups in `endpoints.groupsToRemove` no longer turn tools off, and `CLI` covers only `compress-pdf`, `ocr-pdf` and `repair`. Remove tools by ID instead, or use the `LineArt` group for line art.
 - **3.4.0:** PostScript, EPS, PCL and XPS conversion was removed (`/api/v1/convert/pdf/vector`, `/api/v1/convert/vector/pdf`).
 - **3.4.0:** fonts in `customFiles/static/fonts/` are no longer served at `/fonts/`. Only the text editor uses them.
 - **3.3.0:** the backend text-editing API was removed (`/api/v1/general/edit-text`, `/api/v1/convert/pdf/text-editor` and related endpoints).
@@ -41,7 +44,7 @@ Some settings were removed or renamed, including `ui.appName` and the `pdf-organ
 
 - The Free plan allows 5 users. An upgraded server keeps its current number of users as its limit if that is higher, but can't add users beyond it without Team or Enterprise.
 - SAML sign-in needs Enterprise. Existing single sign-on users keep it.
-- Some admin features need Team or Enterprise. See [Plans and licences](../Licensing/Plans-and-Licences.md).
+- Some admin features need Team or Enterprise. See [Licences](../Licensing/Plans-and-Licences.md).
 - Old `enterpriseEdition` settings in `settings.yml` move to `premium` automatically.
 
 ## Java 25 for the JAR

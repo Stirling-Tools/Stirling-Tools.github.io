@@ -21,4 +21,4 @@ Stirling Cloud has no **Folder** sources or destinations and no **Custom API** i
 
 ## AI on Cloud
 
-AI tools are on for every signed-in account. AI requests, pipelines and policies use team credits and pause at the limit ([Plans, credits and billing](./Plans-and-Billing.md)). For what AI providers receive, see [Files and privacy](./Files-and-Privacy.md#what-ai-tools-send).
+AI tools are on for every signed-in account. AI requests, pipelines and policies use team credits and pause at the limit ([Plans and pricing](../Plans-and-Pricing.md)). For what AI providers receive, see [Files and privacy](./Files-and-Privacy.md#what-ai-tools-send).

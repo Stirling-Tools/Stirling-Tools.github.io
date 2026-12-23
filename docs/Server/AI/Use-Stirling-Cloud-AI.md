@@ -67,7 +67,7 @@ Your PDF files stay on your server. Each AI tool sends Stirling Cloud only the p
 - **Models & Providers** and **Documents & RAG** show **Managed by Stirling Cloud**. Your model, document and limit settings are not used.
 - **Capabilities** still apply; see [Turn capabilities on or off](./AI.md#turn-capabilities-on-or-off).
 - Processor [Ingestion](../../Processor/Policies/Ingestion.md) can't prepare searchable chunks through Stirling Cloud. That step needs [your own engine](./Run-the-AI-Engine.md).
-- AI usage counts against the linked account's processing allowance; see [Connect to Stirling Cloud](../Licensing/Connect-to-Stirling-Cloud.md).
+- AI usage uses the linked account's credits; see [Connect to Stirling Cloud](../Licensing/Connect-to-Stirling-Cloud.md).
 - For what Stirling Cloud receives, see [Where document content goes](./AI-Security.md#where-document-content-goes).
 
 If **Status** shows **Stirling Cloud unreachable**, check the account link and that the server can reach the internet. **Stirling Cloud is refusing this server** means the account link may have been revoked; reconnect the server.
