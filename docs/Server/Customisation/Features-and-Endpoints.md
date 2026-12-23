@@ -23,13 +23,13 @@ Or set them in configuration. As environment variables, separate values with com
         - sign
         - add-watermark
       groupsToRemove:
-        - LibreOffice
+        - Ghostscript
     ```
   </TabItem>
   <TabItem value="env" label="Environment Variable">
     ```bash
     ENDPOINTS_TOREMOVE=sign,add-watermark
-    ENDPOINTS_GROUPSTOREMOVE=LibreOffice
+    ENDPOINTS_GROUPSTOREMOVE=Ghostscript
     ```
   </TabItem>
 </Tabs>
@@ -66,23 +66,16 @@ These groups are named after what a tool needs to run. When a program is missing
 
 | Group | Tools that use it |
 |---|---|
-| `LibreOffice` | `file-to-pdf`, `pdf-to-html`, `pdf-to-pdfa`, `pdf-to-presentation`, `pdf-to-rtf`, `pdf-to-word`, `pdf-to-xml` |
-| `Unoconvert` | `file-to-pdf` |
-| `Python` | `extract-image-scans`, `file-to-pdf`, `html-to-pdf`, `url-to-pdf` |
-| `OpenCV` | `extract-image-scans` |
-| `Weasyprint` | `eml-to-pdf`, `html-to-pdf`, `markdown-to-pdf`, `url-to-pdf` |
-| `Calibre` | `ebook-to-pdf`, `pdf-to-epub` |
 | `qpdf` | `compress-pdf`, `repair` |
-| `Ghostscript` | `compress-pdf`, `crop`, `repair`, `replace-invert-pdf`, `scanner-effect` |
-| `ImageMagick` | `compress-pdf` |
+| `Ghostscript` | `crop`, `repair`, `replace-invert-pdf`, `scanner-effect` |
+| `LineArt` | The **Convert images to line art** option in `compress-pdf` |
 | `OCRmyPDF` | `ocr-pdf` (runs with either `OCRmyPDF` or `tesseract`) |
 | `tesseract` | `auto-rotate-pdf`, `ocr-pdf` |
-| `Pdftohtml` | `pdf-to-html`, `pdf-to-markdown` |
 | `veraPDF` | `accessibility-report`, `pdf-to-ua`, `validate-compliance`, `verify-pdf` |
 | `Java` | Built-in tools that need no extra program, such as `merge-pdfs`, `split-pages`, `compress-pdf` and `pdf-to-img`. Removing this group turns off most of the app. |
 | `Javascript` | `adjust-contrast`, `compare`, `rearrange-pages`, `sign`, `text-editor-pdf` |
 | `rar` | `pdf-to-cbr` (see [PDF to CBR conversion](./PDF-to-CBR.md)) |
-| `CLI` | `compress-pdf`, `extract-image-scans`, `file-to-pdf`, `html-to-pdf`, `ocr-pdf`, `pdf-to-html`, `pdf-to-pdfa`, `pdf-to-presentation`, `pdf-to-rtf`, `pdf-to-word`, `pdf-to-xml`, `repair`, `url-to-pdf`. The ultra-lite image removes this group. |
+| `CLI` | `compress-pdf`, `ocr-pdf`, `repair`. The ultra-lite image removes this group. |
 
 ## Tools that are off by default
 

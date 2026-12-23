@@ -15,7 +15,7 @@ Run Stirling PDF on your own servers, on-premises or with your own cloud provide
 |---|---|---|
 | Docker `latest` | Yes | You want the standard server. Start here. |
 | Docker `latest-fat` | Yes | You also want the AI engine inside the same container. AI stays off until you turn it on. |
-| Docker `latest-ultra-lite` | No | Hardware is limited and you only need the core tools. No OCR or Office conversions. |
+| Docker `latest-ultra-lite` | No | Hardware is limited and you only need the core tools. No OCR. |
 | `Stirling-PDF-with-login.jar` | Yes | You can't use Docker and will install Java and the conversion tools yourself. |
 | `Stirling-PDF.jar` | No | As above, for a single user who needs no login. |
 | `Stirling-PDF-server.jar` | No | You only need the [REST API](../Developers/API.md). It has no web interface. |
@@ -34,7 +34,7 @@ To create your own first admin instead, set `SECURITY_INITIALLOGIN_USERNAME` and
 
 To run with no login at all, set `SECURITY_ENABLELOGIN=false`. Anyone who can reach the server can then use it.
 
-The free plan covers up to 5 users. Team and Enterprise add seats and features: see [Plans and licences](./Licensing/Plans-and-Licences.md).
+The free plan covers up to 5 users. Team and Enterprise add seats and features: see [Licences](./Licensing/Plans-and-Licences.md).
 
 ## Next steps
 
@@ -46,6 +46,6 @@ The free plan covers up to 5 users. Team and Enterprise add seats and features: 
 <Card title="Configuration" icon="settings" href="./Configuration.md">Settings, files and environment variables.</Card>
 <Card title="Sign-in and security" icon="key" href="./Security/Sign-in-and-Security.md">Login options, email and single sign-on.</Card>
 <Card title="AI on your server" icon="sparkles" href="./AI/AI.md">Turn on the AI assistant and tools.</Card>
-<Card title="Upgrading from V1" icon="upgrade" href="./Upgrading/Upgrading.md">What changes when you move from V1.</Card>
+<Card title="Upgrading your server" icon="upgrade" href="./Upgrading/Upgrading.md">Upgrade from any version, including V1.</Card>
 <Card title="Server FAQ" icon="help" href="./FAQ.md">Common admin questions and fixes.</Card>
 </Cards>

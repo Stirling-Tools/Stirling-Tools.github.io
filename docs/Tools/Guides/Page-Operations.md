@@ -57,5 +57,6 @@ In **Extract Pages** and **Remove Pages**, enter single pages and ranges such as
 
 ## Add to pages
 
-- **Add Page Numbers** - choose the position, which pages to number, the starting number and a custom format such as `Page {n}`. **Zero-pad Width (Bates Stamping)** pads numbers to a fixed width, for example `001`.
+- **Add Page Numbers** - choose the position, which pages to number, the starting number and a custom format such as `Page {n} of {total}`. **Variables** inserts `{n}` (page number), `{total}` (number of pages in the file) or `{filename}` (file name without the extension). **Zero-pad** pads numbers to a fixed width, for example `001`.
+  - Set **Style** to **Bates** to number every page with a **Prefix**, **Suffix**, **Digits** (1-15, default 6) and **Start at**, for example `ABC000001`. The number runs on across all selected files in the order shown. In an automation, each file starts from **Start at**.
 - **Manage Attachments** - add, extract, rename or delete files embedded in the PDF.
