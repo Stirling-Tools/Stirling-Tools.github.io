@@ -156,7 +156,7 @@ The **Font family** list in the [PDF Text Editor](../../Tools/Guides/Content-Edi
 
 Put `.ttf` or `.otf` files in `customFiles/static/fonts/` (in Docker, mount `customFiles` as shown in [Replace icons and logos](./Branding.md#replace-icons-and-logos)). They appear under **Server fonts** within a minute, with no restart. Add a file for each style you want, such as Regular, Bold and Italic.
 
-Fonts whose licence doesn't allow embedding are not shown.
+Some files are skipped, and the server log says why: files over 64 MB, variable fonts, `.otf` files with PostScript (CFF) outlines, and fonts whose licence doesn't allow embedding.
 
 ### Fonts on the user's computer
 
