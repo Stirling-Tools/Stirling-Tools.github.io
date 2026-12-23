@@ -167,7 +167,7 @@ Team or Enterprise. Encrypts stored files with AES-256.
 | `storage.encryption.enabled` | `false` | Encrypt new writes. Existing files are encrypted through migration. |
 | `storage.encryption.auditReads` | `true` | Audit every decrypt. Audit events need Enterprise. |
 
-Back up the active master key before enabling encryption. The server checks `stirling.security.fileEncryptionKey` first, then `STIRLING_FILE_ENCRYPTION_KEY`, then the generated `configs/file-encryption.key`. Back up the value or file the server actually uses. Losing it makes encrypted files unrecoverable.
+Back up the active master key. The server checks `stirling.security.fileEncryptionKey` first, then `STIRLING_FILE_ENCRYPTION_KEY`, then `configs/file-encryption.key`, which it creates the first time it starts with encryption on. Back up the value or file the server actually uses, before you add files. Losing it makes encrypted files unrecoverable.
 
 Existing files remain readable in plaintext until migrated. After enabling encryption, use an authenticated admin session to start migration with `POST /api/v1/admin/storage-encryption/migrate` and check progress with `GET /api/v1/admin/storage-encryption/migrate/status`. Run the migration on one node in a cluster. If the server restarts, rerun it to resume. The job skips files that are already encrypted.
 
