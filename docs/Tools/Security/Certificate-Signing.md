@@ -28,7 +28,7 @@ On a self-hosted server, an admin sets up the server certificate, which certific
 
 4. In **Signature appearance**, leave **Show signature on page** unticked for an invisible signature. For a visible one, tick it. With **Add your signature** ticked, pick **Your name**, a saved signature, or **New signature** to draw, type or upload one.
 5. Optional: open **More options**:
-   - **Logo behind signature** (visible signatures, on by default) - your organisation's logo if an admin uploaded one, otherwise the Stirling PDF logo, faded behind the signature.
+   - **Logo behind signature** (visible signatures, on by default) - your organisation's logo if an admin uploaded one, otherwise the Stirling PDF logo, faded behind the signature. **This device** uses the Stirling PDF logo.
    - **Certificate details** (visible signatures) - adds the certificate's full name.
    - **Reason** and **Location** - printed on a visible signature and saved in its properties.
    - **Signer name** - saved in the signature's properties, and printed as the large name when you pick **Your name**.

@@ -34,7 +34,7 @@ The server certificate lets users choose **Server** as the certificate source in
 
 On first start the server creates a self-signed certificate and keeps it in `configs/server-certificate.p12`. Change it in **Settings → Server → System → Certificate Signing**, or in `settings.yml`. Changes apply after a restart.
 
-In the same place, **Signature logo** sets the faded logo drawn behind visible signatures. Click **Upload logo** (PNG or JPEG, up to 2 MB and 4096 pixels on each side), or **Use the Stirling PDF logo** to go back to the default. It applies straight away.
+In the same place, **Signature logo** sets the faded logo drawn behind visible signatures. Click **Upload logo** (PNG or JPEG, up to 2 MB and 4096 pixels on each side), or **Use the Stirling PDF logo** to go back to the default. It applies straight away. Signatures made in the desktop app with **This device** use the Stirling PDF logo, because that computer signs them, not the server.
 
 | Setting | In the app | Default |
 |---|---|---|
