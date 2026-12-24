@@ -1,0 +1,60 @@
+<dashboard version="1.1" theme="light">
+  <label>Stirling-PDF document operations</label>
+  <description>PDF tool runs from the audit stream (event_type=PDF_PROCESS)</description>
+  <row>
+    <panel>
+      <title>Operations (24h)</title>
+      <single>
+        <search><query>index=stirling_audit event_type=PDF_PROCESS | stats count</query><earliest>-24h</earliest><latest>now</latest></search>
+      </single>
+    </panel>
+    <panel>
+      <title>Failure rate</title>
+      <single>
+        <search><query>index=stirling_audit event_type=PDF_PROCESS | stats count(eval(action="failure")) as f count as n | eval rate=round(100*f/n,1) | fields rate</query><earliest>-24h</earliest><latest>now</latest></search>
+        <option name="unit">%</option>
+        <option name="rangeColors">["0x53a051","0xf8be34","0xdc4e41"]</option>
+        <option name="rangeValues">[5,20]</option>
+        <option name="useColors">1</option>
+      </single>
+    </panel>
+    <panel>
+      <title>Median duration</title>
+      <single>
+        <search><query>index=stirling_audit event_type=PDF_PROCESS action=success | stats median(duration_ms) as ms</query><earliest>-24h</earliest><latest>now</latest></search>
+        <option name="unit">ms</option>
+      </single>
+    </panel>
+    <panel>
+      <title>Active users</title>
+      <single>
+        <search><query>index=stirling_audit event_type=PDF_PROCESS | stats dc(user)</query><earliest>-24h</earliest><latest>now</latest></search>
+      </single>
+    </panel>
+  </row>
+  <row>
+    <panel>
+      <title>Runs by tool</title>
+      <chart>
+        <search><query>index=stirling_audit event_type=PDF_PROCESS | rex field=uri_path "/api/v1/[^/]+/(?&lt;tool&gt;[^/?]+)" | chart count over tool by action</query><earliest>-24h</earliest><latest>now</latest></search>
+        <option name="charting.chart">bar</option>
+        <option name="charting.chart.stackMode">stacked</option>
+        <option name="charting.fieldColors">{"success":0x53a051,"failure":0xdc4e41}</option>
+      </chart>
+    </panel>
+    <panel>
+      <title>Duration by tool</title>
+      <table>
+        <search><query>index=stirling_audit event_type=PDF_PROCESS action=success | rex field=uri_path "/api/v1/[^/]+/(?&lt;tool&gt;[^/?]+)" | stats count as runs median(duration_ms) as median_ms perc95(duration_ms) as p95_ms max(duration_ms) as max_ms by tool | eval median_ms=round(median_ms), p95_ms=round(p95_ms) | sort - p95_ms</query><earliest>-24h</earliest><latest>now</latest></search>
+      </table>
+    </panel>
+  </row>
+  <row>
+    <panel>
+      <title>Recent failures, with the error the app logged for the same request</title>
+      <table>
+        <search><query>index=stirling_audit event_type=PDF_PROCESS action=failure | rex field=uri_path "/api/v1/[^/]+/(?&lt;tool&gt;[^/?]+)" | join type=left request_id [ search index=stirling_app log.level IN (WARN, ERROR) requestId=* | rename requestId as request_id | stats latest(message) as error_logged by request_id ] | table _time user src tool error_logged request_id | sort - _time</query><earliest>-24h</earliest><latest>now</latest></search>
+      </table>
+    </panel>
+  </row>
+</dashboard>
