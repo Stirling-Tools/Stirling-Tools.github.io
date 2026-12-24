@@ -13,7 +13,7 @@ The connection mode decides where your tools run and which account you use. Chan
 |---|---|---|
 | **Local Only** | None | On your computer. Tools that need a server are blocked. |
 | **Stirling Cloud** | Your Stirling account | On your computer when possible, otherwise in Stirling Cloud. |
-| **Self-Hosted** | An account on your organisation's server | On that server. |
+| **Self-Hosted** | An account on your organisation's server | On that server. Signing with **This device** stays on your computer. |
 
 See [Where your tools run](./Where-Tools-Run.md) for details.
 
