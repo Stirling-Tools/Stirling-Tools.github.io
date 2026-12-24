@@ -472,8 +472,10 @@ body {
   box-shadow: inset 0 0 0 1px var(--st-btn2-border), 0 1px 2px 0 rgb(0 0 0 / 0.08);
 }
 .st-btn:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
-/* Its text colour matches the bar behind it; its background is what stands out there. */
-.st-btn-primary:focus-visible { outline-color: var(--st-btn-bg); }
+/* The ring sits on the bar, not the button, so it follows the bar's tone. */
+.st-header[data-tone="light"] .st-cta:focus-visible { outline-color: #0e0b0a; }
+.st-header[data-tone="dark"] .st-cta:focus-visible { outline-color: #fafafa; }
+.st-mobile .st-btn-primary:focus-visible { outline-color: var(--st-text); }
 .st-roll { position: relative; display: inline-flex; height: 20px; align-items: center; overflow: hidden; }
 .st-roll-a,
 .st-roll-b {
