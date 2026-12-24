@@ -17,7 +17,7 @@ The connection mode decides where your tools run and which account you use. Chan
 
 See [Where your tools run](./Where-Tools-Run.md) for details.
 
-On a [managed installation](./Managed-Deployment.md), your administrator can require sign-in, remove self-hosted connections, or require local document processing in either signed-in mode. These policies override the defaults below. When sign-in is required, signing out returns to the sign-in screen and closes access to the workspace.
+On a [managed installation](./Managed-Deployment.md), your administrator can require sign-in, allow only your company's SSO, remove self-hosted connections, or require local document processing in either signed-in mode. These policies override the defaults below. When sign-in is required, signing out returns to the sign-in screen and closes access to the workspace.
 
 ## Local Only
 
@@ -27,6 +27,8 @@ You get this mode if you select **Continue without signing in** on first launch,
 
 1. Go to **Settings → Connection Mode** and select **Sign In**.
 2. On **Sign in to Stirling**, choose **Google** or **GitHub** (finish in your browser), or enter your email and password under **Or continue with email** and select **Login**. **Forgot your password?** opens the reset page in your browser.
+
+If your team uses company SSO, select **Continue with company SSO** instead and enter your work email or company sign-in link. This needs version 3.6.3 or later. See [Sign in on the desktop app](../Cloud/Company-SSO.md#sign-in-on-the-desktop-app).
 
 Once signed in, Settings also shows **Workspace** and **Team**. See [Account and sign-in](../Cloud/Account.md).
 

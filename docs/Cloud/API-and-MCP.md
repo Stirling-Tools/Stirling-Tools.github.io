@@ -9,7 +9,7 @@ description: Call Stirling Cloud from your own code with an API key, or connect 
 
 Run PDF tools from your own scripts, or let an AI assistant such as Claude use them over MCP. Guests can't use the API or MCP, so [create an account](./Account.md) first.
 
-If your team [requires company SSO](./Company-SSO.md#require-sso-for-everyone), personal API keys and automatic sign-in from MCP clients are unavailable.
+If your team [requires company SSO](./Company-SSO.md#require-sso-for-everyone), API keys and MCP connections keep working.
 
 ## Get an API key
 

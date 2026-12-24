@@ -7,7 +7,7 @@ description: Sign in to your Stirling Cloud team with your work account, or set 
 
 # Company single sign-on
 
-Use single sign-on (SSO) to access your company's team in [Stirling Cloud](https://stirling.com/app) with your work account. Company SSO is available in the web app.
+Use single sign-on (SSO) to access your company's team in [Stirling Cloud](https://stirling.com/app) with your work account, in the web app or the [desktop app](#sign-in-on-the-desktop-app).
 
 - **Joining your team?** [Sign in with your company](#sign-in-with-your-company) using the link from your team leader.
 - **Managing a team?** [Set up SSO](#set-up-sso) on an Enterprise plan or trial. [Requiring SSO](#require-sso-for-everyone) is a separate step.
@@ -21,6 +21,16 @@ Open the **Company sign-in link** your team leader shared. Select **Continue wit
 ![Company sign-in page with Continue with company SSO](/img/cloud/sso-sign-in.jpg)
 
 **Sign in with your work email.** If Stirling has added your company's email domain, select **Continue with company SSO** on the Stirling sign-in page and enter your work email. Stirling sends you to your company's sign-in page. If it can't find your company, ask your team leader for the link.
+
+### Sign in on the desktop app
+
+You need desktop version 3.6.3 or later.
+
+1. On **Sign in to Stirling**, select **Continue with company SSO**. If the app is already open without an account, go to **Settings → Connection Mode** and select **Sign In** first.
+2. Enter your work email or paste the **Company sign-in link**, then select **Continue with company SSO**. If your organisation has locked the app to its SSO, there is nothing to enter.
+3. Finish signing in with your work account in the browser window that opens. The app then signs you in.
+
+If your work email already has a Stirling account, the app asks you to link it first. Select **Connect account in browser**, [verify your account](#verify-your-existing-team-account), then return to the app and sign in again. You only do this once.
 
 ### Verify your existing team account
 
@@ -87,10 +97,16 @@ Assign employees to the application in your identity provider. Copy the **Compan
 
 **Let employees find SSO by email.** Your link works as soon as you enable SSO. To use work email as well, send your Stirling contact the company sign-in link and each email domain you use, such as `example.com` and `uk.example.com`. Stirling adds each domain separately. Refresh **Workspace → Single Sign On** and check **Work email sign-in** for your domains. Employees with other email domains can still use the company link if you assigned them to the application.
 
+### Prepare the desktop app
+
+Update every device to desktop version 3.6.3 or later before you require SSO. Earlier versions can't use company SSO, so they lose access to Stirling Cloud once it is required.
+
+To stop people using other accounts on managed devices, [lock the desktop app to your company's SSO](../Desktop/Managed-Deployment.md#lock-sign-in-to-your-companys-sso).
+
 ## Require SSO for everyone
 
 :::warning[Before you switch]
-Make sure everyone can access the company application. Check that existing members can reach their original accounts through SSO. Requiring SSO immediately blocks other web sign-in methods and existing password sessions. API keys and MCP connections keep working.
+Make sure everyone can access the company application. Check that existing members can reach their original accounts through SSO. [Update the desktop app](#prepare-the-desktop-app) on every device. Requiring SSO immediately blocks other sign-in methods and existing password sessions. API keys and MCP connections keep working.
 :::
 
 1. Use the **Company sign-in link** to sign in as a team leader, even if you just tested the connection.
@@ -115,6 +131,7 @@ Removing access at the provider alone leaves the Stirling membership in place. A
 | What happened | What to do |
 | --- | --- |
 | Sign-in keeps returning to the company page | Select **Sign out and switch accounts** to use a different account. If the attempt expired, start again from your company link in one tab. |
+| The desktop app shows access errors after SSO becomes required | Check that the app is version 3.6.3 or later. Log out, then select **Continue with company SSO**. |
 | Stirling asks for a persistent NameID | Use a stable identifier and send the email separately. For an active connection, contact Stirling support before changing the NameID mapping. Existing users could lose access to their original accounts. |
 | A work email changed | Keep the same NameID. The original email may still appear in Stirling. Contact support if the user sees a different account. |
 | The provider rejects sign-in | Ask your administrator to check your application assignment, the two SAML values and your email claim. |

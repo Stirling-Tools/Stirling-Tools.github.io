@@ -13,7 +13,7 @@ Go to [stirling.com/app](https://stirling.com/app) and enter your email and pass
 
 If your team uses [company SSO](./Company-SSO.md#sign-in-with-your-company), open your company sign-in link or select **Continue with company SSO**. If your work email matches your existing team account, [verify it after company sign-in](./Company-SSO.md#verify-your-existing-team-account) to keep your role and data. If the addresses differ, contact your team leader before signing in with SSO.
 
-Use a web browser for company SSO. For other sign-in options in the desktop app, see [Connection modes](../Desktop/Connection-Modes.md).
+To sign in on the desktop app, see [Connection modes](../Desktop/Connection-Modes.md#sign-in-to-stirling-cloud). Company SSO needs desktop version 3.6.3 or later.
 
 ## Create an account
 
