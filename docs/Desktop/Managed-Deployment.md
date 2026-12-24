@@ -72,14 +72,12 @@ A team leader can copy the **Company sign-in link** from **Settings → Workspac
 
 ```json
 {
-  "companySsoUrl": "https://stirling.com/app/company-sso?connection=<id>",
-  "localProcessingOnly": true
+  "companySsoUrl": "https://stirling.com/app/company-sso?connection=<id>"
 }
 ```
 
 - The app offers only **Continue with company SSO**. Guest use and self-hosted, password, Google and GitHub sign-in are unavailable. Anyone signed in another way must sign in again.
 - `requireSignIn` and `cloudOnly` are always on while the link is set, even if the file sets them to `false`.
-- `localProcessingOnly` is optional and keeps documents on the device.
 - The link stays in force after updates and if the field is later omitted. To remove it, set `"companySsoUrl": ""` or install the MSI with `STIRLING_COMPANY_SSO_URL=none`.
 - An invalid link, or a link combined with `serverUrl`, is an error.
 
@@ -157,7 +155,7 @@ To allow only your company's SSO, replace the two sign-in properties with your *
 msiexec.exe /i "Stirling-PDF-windows-x86_64.msi" /qn ALLUSERS=1 STIRLING_COMPANY_SSO_URL="https://stirling.com/app/company-sso?connection=<id>" STIRLING_LOCAL_PROCESSING_ONLY=1 STIRLING_UPDATE_MODE=disabled
 ```
 
-For an existing installation, including Windows on ARM, deploy the matching JSON example above to `%PROGRAMDATA%\Stirling-PDF\stirling-provisioning.json` as an administrator and restart the app.
+For an existing installation, including Windows on ARM, deploy the matching JSON example above to `%PROGRAMDATA%\Stirling-PDF\stirling-provisioning.json` as an administrator and restart the app. With the company SSO example, add `"localProcessingOnly": true` to keep documents local.
 
 When the MSI enables Cloud-only sign-in or company SSO, it removes any previous self-hosted URL and connection lock from its provisioning output. When editing JSON directly, remove the `serverUrl` field yourself.
 

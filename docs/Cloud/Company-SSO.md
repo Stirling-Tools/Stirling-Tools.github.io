@@ -106,7 +106,7 @@ To stop people using other accounts on managed devices, [lock the desktop app to
 ## Require SSO for everyone
 
 :::warning[Before you switch]
-Make sure everyone can access the company application. Check that existing members can reach their original accounts through SSO. [Update the desktop app](#prepare-the-desktop-app) on every device. Requiring SSO immediately blocks other sign-in methods and existing password sessions. API keys and MCP connections keep working.
+Make sure everyone can access the company application. Check that existing members can reach their original accounts through SSO. [Update the desktop app](#prepare-the-desktop-app) on every device. Requiring SSO immediately blocks other sign-in methods and existing password sessions.
 :::
 
 1. Use the **Company sign-in link** to sign in as a team leader, even if you just tested the connection.
