@@ -10,6 +10,7 @@ description: Sign in to your Stirling Cloud team with your work account, or set 
 Use single sign-on (SSO) to access your company's team in [Stirling Cloud](https://stirling.com/app) with your work account, in the web app or the [desktop app](#sign-in-on-the-desktop-app).
 
 - **Joining your team?** [Sign in with your company](#sign-in-with-your-company) using the link from your team leader.
+- **Already in the team?** See [what you need to do](#what-team-members-need-to-do) when SSO is turned on or required.
 - **Managing a team?** [Set up SSO](#set-up-sso) on an Enterprise plan or trial. [Requiring SSO](#require-sso-for-everyone) is a separate step.
 
 ## Sign in with your company
@@ -40,7 +41,21 @@ If your work email matches an existing Stirling account, Stirling asks you to ve
 2. If you prefer an email code, enter your Stirling email, open **Use an email verification code** and select **Email me a verification code**. Enter the code in this tab and select **Verify code**.
 3. Check both identities and select **Connect my existing account** to keep your role and data.
 
-If either account is wrong, select **Cancel linking** and start again. If your existing account belongs to a personal team or another company, ask your team leader for help. Linking can't transfer accounts between teams.
+If either account is wrong, select **Cancel linking** and start again. Linking can't transfer accounts between teams. If your existing account isn't in your company's team, see the table below.
+
+### What team members need to do
+
+Your team leader first turns on SSO as an option, and can later require it for everyone.
+
+| Your situation | When SSO is optional | When SSO is required |
+| --- | --- | --- |
+| You're in the team but haven't used SSO | Keep signing in as before, or [link your account](#verify-your-existing-team-account) early. | Your current session stops working. Sign in with company SSO and link your account. You keep your role and data. |
+| You're new to Stirling | Open the company link to join. | The same. |
+| Your company hasn't given you access to the Stirling application | Keep signing in as before. | You can't sign in until your IT team gives you access. |
+| Your Stirling account uses a different address from your work email | Keep signing in as before. Don't use SSO yet, as it can create a separate account. | You can't sign in to that account. Contact your team leader before this happens. |
+| Your work email has a Stirling account outside the team | You can't join the team with SSO or accept an invitation. Ask your team leader to contact Stirling support. | The same. |
+
+You can still link your account after SSO is required. On the desktop app, [update to version 3.6.3 or later](#sign-in-on-the-desktop-app), log out, then sign in with company SSO.
 
 ## Set up SSO
 
@@ -89,6 +104,8 @@ Open **Settings → Workspace → Single Sign On**. Select **Setup guide** and c
 
 ### Enable SSO and share the link
 
+**Add people who already use Stirling first.** If someone has a Stirling account on their work email but isn't in your team, [invite them](./Teams.md#invite-members) and ask them to accept before you enable SSO. Invitations stop working once SSO is on, and SSO can't move their account into your team.
+
 Testing leaves your original Stirling session in place. The team leader who ran the test must check the provider name, tick the confirmation box and select **Enable company SSO**. This links the tested work account to that leader's Stirling account and preserves their role, billing and data.
 
 **1 account connected** means your account is linked. SSO is now optional. Existing members can still sign in as before.
@@ -106,7 +123,7 @@ To stop people using other accounts on managed devices, [lock the desktop app to
 ## Require SSO for everyone
 
 :::warning[Before you switch]
-Make sure everyone can access the company application. Check that existing members can reach their original accounts through SSO. [Update the desktop app](#prepare-the-desktop-app) on every device. Requiring SSO immediately blocks other sign-in methods and existing password sessions.
+Make sure everyone can access the company application. Check that existing members can reach their original accounts through SSO. Compare the **accounts connected** count with your member list to see how many still need to link. Members can link later, but anyone whose Stirling account uses a different address from their work email will lose access to it. Contact Stirling support about those accounts first. [Update the desktop app](#prepare-the-desktop-app) on every device. Requiring SSO immediately blocks other sign-in methods and existing password sessions.
 :::
 
 1. Use the **Company sign-in link** to sign in as a team leader, even if you just tested the connection.

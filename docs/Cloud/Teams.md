@@ -24,7 +24,7 @@ Owners manage the team in **Settings → Workspace → Users**. Members see it u
 
 ## Invite members
 
-For an Enterprise team using [company SSO](./Company-SSO.md#set-up-sso), assign people to your sign-in application and share the **Company sign-in link** instead of an email invitation.
+For an Enterprise team using [company SSO](./Company-SSO.md#set-up-sso), assign people to your sign-in application and share the **Company sign-in link** instead of an email invitation. Invite anyone who already has a Stirling account [before you enable SSO](./Company-SSO.md#enable-sso-and-share-the-link).
 
 For other teams, select **Invite people**, enter the email address and select **Send invite**.
 
