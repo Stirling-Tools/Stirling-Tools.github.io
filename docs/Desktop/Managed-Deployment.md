@@ -197,6 +197,7 @@ The policy disables:
 - Mobile document and signature transfer.
 - AI chat and document classification.
 - Server pipelines and processing folders.
+- The Processor.
 - Timestamping, because it sends a document digest to a timestamp authority.
 
 Local files, local signing, and mounted local folders remain available. Cached server files and folders are hidden without being deleted, and the library's local view is labelled **Local files**. Sign-in, account management, and billing remain available.
