@@ -1,13 +1,13 @@
 ---
 sidebar_position: 6
 title: Managed deployment
-description: Manage desktop sign-in, Cloud-only accounts, local document processing, server connections and updates with Intune, Jamf, SCCM or Group Policy.
+description: Manage desktop sign-in, company SSO, Cloud-only accounts, local document processing, server connections and updates with Intune, Jamf, SCCM or Group Policy.
 sidebar_label: Managed deployment
 ---
 
 # Managed deployment
 
-Use a provisioning file to require sign-in, restrict accounts to Stirling Cloud, keep document processing on the device, lock a self-hosted server connection, and control updates across your desktop installations.
+Use a provisioning file to require sign-in, restrict accounts to Stirling Cloud or your company's SSO, keep document processing on the device, lock a self-hosted server connection, and control updates across your desktop installations.
 
 For self-hosted connections, your server must have login turned on, with an account or single sign-on for each user ([Sign-in and security](../Server/Security/Sign-in-and-Security.md)).
 
@@ -44,12 +44,13 @@ Every field is optional:
 | `lockConnectionMode` | boolean | `true` stops users connecting to a different server or to Stirling Cloud. Only applies when `serverUrl` is set, and is turned off if omitted alongside it. Users can still choose **Use local tools instead** unless `requireSignIn` is enabled. |
 | `requireSignIn` | boolean | Requires a verified account session before users can access the workspace or background file processing. Hides guest access and returns to sign-in after logout or session expiry. Defaults to `false`. |
 | `cloudOnly` | boolean | Restricts account connections to Stirling Cloud and removes self-hosted sign-in. On its own, it still permits guest use. Defaults to `false`. |
+| `companySsoUrl` | string | Your **Company sign-in link**. Allows sign-in only through that company's SSO, and turns on `requireSignIn` and `cloudOnly`. An empty value clears it. Needs version 3.6.3 or later. See [Lock sign-in to your company's SSO](#lock-sign-in-to-your-companys-sso). |
 | `localProcessingOnly` | boolean | Keeps document operations on the device, hides tools and conversion formats unavailable locally, and disables server document storage and sharing. Account and billing requests remain available. Defaults to `false`. |
 | `loginAgreementEnabled` | boolean | `true` turns on the login agreement dialog. Works without `serverUrl`. See the note below. |
 | `blockSignedPdfEdits` | boolean | `true` stops the app changing digitally signed PDFs. They can still be viewed, printed, converted and signed again. When connected to a self-hosted server, the server's setting applies. Defaults to `false`. |
 | `updateMode` | string | `prompt` (default) asks before installing, `auto` installs updates at startup, `disabled` never checks. |
 
-The three sign-in and privacy policies are independent. Omitted policy fields preserve their stored values; explicitly use `false` to clear a previously enabled policy.
+`requireSignIn`, `cloudOnly` and `localProcessingOnly` are independent. Omitted policy fields preserve their stored values; explicitly use `false` to clear a previously enabled policy, or an empty value for `companySsoUrl`.
 
 ### Require Stirling Cloud sign-in and local document processing
 
@@ -62,6 +63,25 @@ The three sign-in and privacy policies are independent. Omitted policy fields pr
 ```
 
 Use `requireSignIn` and `cloudOnly` together to require a Stirling Cloud account. Add `localProcessingOnly` when documents must stay on the device even while signed in. With `requireSignIn` alone, either Stirling Cloud or a self-hosted account is allowed.
+
+### Lock sign-in to your company's SSO
+
+If your Enterprise team uses [company SSO](../Cloud/Company-SSO.md) on Stirling Cloud, you can stop people signing in to the app with any other account. This needs version 3.6.3 or later. Earlier versions ignore the setting.
+
+A team leader can copy the **Company sign-in link** from **Settings → Workspace → Single Sign On**. Use the whole link:
+
+```json
+{
+  "companySsoUrl": "https://stirling.com/app/company-sso?connection=<id>"
+}
+```
+
+- The app offers only **Continue with company SSO**. Guest use and self-hosted, password, Google and GitHub sign-in are unavailable. Anyone signed in another way must sign in again.
+- `requireSignIn` and `cloudOnly` are always on while the link is set, even if the file sets them to `false`.
+- The link stays in force after updates and if the field is later omitted. To remove it, set `"companySsoUrl": ""` or install the MSI with `STIRLING_COMPANY_SSO_URL=none`.
+- An invalid link, or a link combined with `serverUrl`, is an error.
+
+This lock applies only to the desktop app on that device. To block other sign-in methods for your team everywhere, also turn on [**Require company SSO**](../Cloud/Company-SSO.md#require-sso-for-everyone). Update every device first.
 
 ### Require sign-in to a specific self-hosted server
 
@@ -92,6 +112,7 @@ The x64 MSI accepts these properties and writes the provisioning file for you:
 | `STIRLING_LOCK_CONNECTION` | Lock the connection (`1`, `true`, `yes` or `y`) | `1` |
 | `STIRLING_REQUIRE_SIGN_IN` | Require sign-in before using the app (`1` = enabled, `0` = disabled) | `1` |
 | `STIRLING_CLOUD_ONLY` | Restrict accounts to Stirling Cloud (`1` = enabled, `0` = disabled) | `1` |
+| `STIRLING_COMPANY_SSO_URL` | [Company sign-in link](#lock-sign-in-to-your-companys-sso), to allow only that company's SSO. `none` clears it. An invalid link makes the install fail. Needs 3.6.3 or later. | `https://stirling.com/app/company-sso?connection=<id>` |
 | `STIRLING_LOCAL_PROCESSING_ONLY` | Keep document operations on the device (`1` = enabled, `0` = disabled) | `1` |
 | `STIRLING_LOGIN_AGREEMENT` | Turn on the login agreement dialog (`1`, `true`, `yes` or `y`) | `1` |
 | `STIRLING_BLOCK_SIGNED_PDF_EDITS` | Block changes to signed PDFs (`1` = enabled, `0` = disabled) | `1` |
@@ -128,9 +149,15 @@ msiexec.exe /i "Stirling-PDF-windows-x86_64.msi" /qn ALLUSERS=1 STIRLING_REQUIRE
 
 This installs the app for all users, requires Stirling Cloud sign-in, and keeps document processing on the device. Updates are managed through Intune. For a manual installation with the same settings, run the command from PowerShell as an administrator.
 
-For an existing installation, including Windows on ARM, deploy the JSON example above to `%PROGRAMDATA%\Stirling-PDF\stirling-provisioning.json` as an administrator and restart the app.
+To allow only your company's SSO, replace the two sign-in properties with your **Company sign-in link**:
 
-When the MSI enables Cloud-only sign-in, it removes any previous self-hosted URL and connection lock from its provisioning output. When editing JSON directly, remove the `serverUrl` field yourself.
+```powershell
+msiexec.exe /i "Stirling-PDF-windows-x86_64.msi" /qn ALLUSERS=1 STIRLING_COMPANY_SSO_URL="https://stirling.com/app/company-sso?connection=<id>" STIRLING_LOCAL_PROCESSING_ONLY=1 STIRLING_UPDATE_MODE=disabled
+```
+
+For an existing installation, including Windows on ARM, deploy the matching JSON example above to `%PROGRAMDATA%\Stirling-PDF\stirling-provisioning.json` as an administrator and restart the app. With the company SSO example, add `"localProcessingOnly": true` to keep documents local.
+
+When the MSI enables Cloud-only sign-in or company SSO, it removes any previous self-hosted URL and connection lock from its provisioning output. When editing JSON directly, remove the `serverUrl` field yourself.
 
 ### Reinstalls and changing account types
 
@@ -142,11 +169,13 @@ To switch a Cloud-only installation to a self-hosted server, explicitly remove t
 msiexec.exe /i "Stirling-PDF-windows-x86_64.msi" /qn ALLUSERS=1 STIRLING_SERVER_URL="https://pdf.example.com" STIRLING_LOCK_CONNECTION=1 STIRLING_CLOUD_ONLY=0
 ```
 
-Required sign-in and local-processing restrictions remain in effect unless you explicitly change them. Supplying a server URL while leaving an existing `cloudOnly: true` policy enabled is a conflict and stops installation.
+If the installation is locked to your company's SSO, add `STIRLING_COMPANY_SSO_URL=none` as well.
 
-The MSI reads and updates the provisioning file only when at least one of these properties has a nonempty value: `STIRLING_SERVER_URL`, `STIRLING_LOGIN_AGREEMENT`, `STIRLING_UPDATE_MODE`, `STIRLING_REQUIRE_SIGN_IN`, `STIRLING_CLOUD_ONLY`, `STIRLING_LOCAL_PROCESSING_ONLY`, or `STIRLING_BLOCK_SIGNED_PDF_EDITS`. With none supplied, the installer leaves the file untouched; an invalid machine file is reported by the app at startup instead.
+Required sign-in and local-processing restrictions remain in effect unless you explicitly change them. Supplying a server URL while leaving an existing `cloudOnly: true` or `companySsoUrl` policy in place is a conflict and stops installation.
 
-If that provisioning step runs and the existing file is corrupt, installation stops without replacing it: omitted policies cannot be recovered safely. As an administrator, back up the file and replace it with valid JSON containing the complete intended policy, then retry the installation. The error identifies the file. Use the provisioning examples above and explicitly specify the desired values of all three sign-in and privacy policies.
+The MSI reads and updates the provisioning file only when at least one of these properties has a nonempty value: `STIRLING_SERVER_URL`, `STIRLING_LOGIN_AGREEMENT`, `STIRLING_UPDATE_MODE`, `STIRLING_REQUIRE_SIGN_IN`, `STIRLING_CLOUD_ONLY`, `STIRLING_COMPANY_SSO_URL`, `STIRLING_LOCAL_PROCESSING_ONLY`, or `STIRLING_BLOCK_SIGNED_PDF_EDITS`. With none supplied, the installer leaves the file untouched; an invalid machine file is reported by the app at startup instead.
+
+If that provisioning step runs and the existing file is corrupt, installation stops without replacing it: omitted policies cannot be recovered safely. As an administrator, back up the file and replace it with valid JSON containing the complete intended policy, then retry the installation. The error identifies the file. Use the provisioning examples above and explicitly specify the desired value of every sign-in and privacy policy.
 
 ## macOS (Jamf, MDM)
 
@@ -180,7 +209,7 @@ When sign-in is required, users must sign in before opening the workspace or pro
 
 With required sign-in enabled, each time the app starts it needs an internet or server connection to verify the user's account. After verification, users can continue using local tools offline in that app session until their sign-in expires. A successful session renewal extends access. Temporary connection problems or rate limiting during renewal do not end a verified session that is still valid. If the server rejects the sign-in, or the session expires and cannot be renewed, the user must sign in again.
 
-These policies control access to the desktop application. They do not add password protection to the local processing service or restrict sign-in to a particular Stirling Cloud organisation or email domain.
+These policies control access to the desktop application. They do not add password protection to the local processing service. `requireSignIn` and `cloudOnly` accept any Stirling Cloud account. To allow only your organisation's accounts, [lock sign-in to your company's SSO](#lock-sign-in-to-your-companys-sso).
 
 ## Verify a deployment
 
@@ -190,6 +219,7 @@ Before rolling out to all users, install your organisation's chosen desktop vers
 | --- | --- |
 | `requireSignIn: true` | With no valid session, startup shows sign-in. Guest access is absent. After signing in and then signing out, both the workspace and sidebar disappear. |
 | `cloudOnly: true` | Self-hosted sign-in and connection choices are absent. Stirling Cloud sign-in works. Guest use remains available unless `requireSignIn` is also enabled. |
+| `companySsoUrl` | Sign-in offers only **Continue with company SSO** and opens your company's sign-in page in the browser. Someone already signed in another way must sign in again. |
 | `localProcessingOnly: true` | While signed in, local tools remain available. Once the app has checked which tools can run on the device, unsupported tools and conversion formats are hidden; server library, sharing, and shared signing are unavailable. |
 
 ## Provisioning errors and recovery
@@ -205,4 +235,4 @@ The app keeps provisioned values and locks after the file is gone, so don't rely
 - **Change the server or lock:** deploy an updated system file with `serverUrl` and the `lockConnectionMode` you want, then restart the app.
 - **Reset a user completely:** quit the app and delete that user's `stirling.pdf.dev` folders ([Data and log locations](./Updates-and-Data.md#data-and-log-locations)). A system file is applied again at the next launch.
 
-To remove sign-in or privacy requirements, deploy explicit `false` values for the corresponding JSON fields, or use MSI properties set to `0`, then restart. Omitted fields preserve existing values. Later MSI provisioning updates merge with the existing file so an update-only change preserves all three policies.
+To remove sign-in or privacy requirements, deploy explicit `false` values for the corresponding JSON fields, or use MSI properties set to `0`, then restart. If the app is locked to your company's SSO, also clear the link in the same update with an empty `companySsoUrl` or `STIRLING_COMPANY_SSO_URL=none`. Otherwise sign-in stays required. Omitted fields preserve existing values. Later MSI provisioning updates merge with the existing file so an update-only change preserves all of these policies.

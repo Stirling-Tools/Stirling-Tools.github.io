@@ -20,6 +20,7 @@ Manual PDF tools are always free. Automation, AI and API calls use credits from 
 | Users | 5 | As many as you buy | Set by your contract |
 | Credits each month, per team | 1,000 | 2,500 | Set by your contract |
 | [SCIM user provisioning](./Server/Security/Sign-in-and-Security.md#scim-user-provisioning) | - | - | Yes |
+| [Company SSO on Stirling Cloud](./Cloud/Company-SSO.md) | - | - | Yes |
 | Data residency on Stirling Cloud | - | - | Yes |
 
 A team's credits are shared with every server linked to it. On the Free or Team plan, a server that isn't linked gets its own 1,000 credits a month. The current prices are also on [stirling.com/pricing](https://stirling.com/pricing).
@@ -53,7 +54,7 @@ To put a plan on your own server, see [Licences](./Server/Licensing/Plans-and-Li
 1. In **Usage & Billing**, select **Compare plans → Upgrade to Team**, or **Add capacity** on the **Users** row.
 2. Choose **Monthly** or **Annually** and the number of users, then select **Continue to payment**.
 
-Single sign-on through your own identity provider needs a self-hosted server ([OAuth2 / OIDC single sign-on](./Server/Security/OAuth-SSO.md)).
+On a Stirling Cloud Enterprise plan or trial, a team leader can [set up company SSO](./Cloud/Company-SSO.md#set-up-sso) with Microsoft Entra ID or another SAML 2.0 provider. For a self-hosted server, see [SAML](./Server/Security/SAML-SSO.md) or [OAuth2 / OIDC](./Server/Security/OAuth-SSO.md).
 
 ### Need Enterprise?
 

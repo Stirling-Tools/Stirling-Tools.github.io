@@ -105,4 +105,4 @@ On an unmanaged installation, **Sign in to Stirling** gives three choices:
 
 You can change this later in **Settings → Connection Mode**. If a tool says **Backend starting up...**, wait a few seconds.
 
-<a id="automated-installation-msi-installer"></a>Administrators can require sign-in, restrict accounts to Stirling Cloud, and keep document processing local. For silent installation and these policies, see [Managed deployment](./Managed-Deployment.md#windows-intune-sccm-group-policy).
+<a id="automated-installation-msi-installer"></a>Administrators can require sign-in, restrict accounts to Stirling Cloud or your company's SSO, and keep document processing local. For silent installation and these policies, see [Managed deployment](./Managed-Deployment.md#windows-intune-sccm-group-policy).
