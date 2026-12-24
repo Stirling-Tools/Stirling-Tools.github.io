@@ -160,4 +160,4 @@ Some files are skipped, and the server log says why: files over 64 MB, variable 
 
 ### Fonts on the user's computer
 
-In Chrome or Edge, users click **Use device fonts** in the **Font family** list and allow access when the browser asks. This needs your server to use HTTPS. The desktop app shows installed fonts without asking.
+In Chrome or Edge on a computer, users click **Use device fonts** in the **Font family** list and allow access when the browser asks. This needs your server to use HTTPS. The desktop app shows installed fonts without asking.
