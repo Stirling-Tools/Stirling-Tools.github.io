@@ -64,6 +64,7 @@
 
   var groups = Array.prototype.slice.call(header.querySelectorAll('.st-group'));
   var openLabel = null;
+  var restoringFocus = false;
 
   function setOpen(label) {
     openLabel = label;
@@ -78,8 +79,14 @@
     var label = g.getAttribute('data-group');
     var trigger = g.querySelector('.st-trigger');
     g.addEventListener('mouseenter', function () { setOpen(label); });
-    g.addEventListener('mouseleave', function () { if (openLabel === label) setOpen(null); });
-    trigger.addEventListener('focus', function () { setOpen(label); });
+    g.addEventListener('mouseleave', function () {
+      var focused = doc.activeElement;
+      if (openLabel === label && !(g.contains(focused) && focused.matches(':focus-visible'))) setOpen(null);
+    });
+    g.addEventListener('focusout', function (e) {
+      if (openLabel === label && !g.contains(e.relatedTarget) && !g.matches(':hover')) setOpen(null);
+    });
+    trigger.addEventListener('focus', function () { if (!restoringFocus) setOpen(label); });
     trigger.addEventListener('click', function () { setOpen(label); });
   });
 
@@ -99,13 +106,14 @@
     burger.setAttribute('aria-expanded', String(open));
     burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
     clearTimeout(mobileHideTimer);
+    mobile.inert = !open;
     if (open) {
       mobile.hidden = false;
       void mobile.offsetHeight;
       mobile.classList.add('open');
     } else {
       mobile.classList.remove('open');
-      mobileHideTimer = setTimeout(function () { mobile.hidden = true; }, 400);
+      mobileHideTimer = setTimeout(function () { mobile.hidden = true; }, reduced.matches ? 0 : 400);
     }
   }
 
@@ -120,7 +128,11 @@
     var trigger = group.querySelector('.st-m-trigger');
     var body = group.querySelector('.st-m-body');
     trigger.setAttribute('aria-expanded', String(open));
-    if (open) {
+    body.inert = !open;
+    if (reduced.matches) {
+      // No transition runs, so transitionend would never set the final height.
+      body.style.height = open ? 'auto' : '0px';
+    } else if (open) {
       body.style.height = body.scrollHeight + 'px';
       body.addEventListener('transitionend', function done(ev) {
         if (ev.propertyName !== 'height') return;
@@ -145,10 +157,31 @@
     });
   });
 
+  function trapMobileFocus(e) {
+    var stops = Array.prototype.filter.call(header.querySelectorAll('a[href], button'), function (el) {
+      return el.getClientRects().length > 0 && !el.closest('[inert]') && getComputedStyle(el).visibility !== 'hidden';
+    });
+    var edge = e.shiftKey ? stops[0] : stops[stops.length - 1];
+    if (doc.activeElement !== edge && header.contains(doc.activeElement)) return;
+    e.preventDefault();
+    (e.shiftKey ? stops[stops.length - 1] : stops[0]).focus();
+  }
+
   doc.addEventListener('keydown', function (e) {
+    var mobileOpen = burger.getAttribute('aria-expanded') === 'true' && burger.getClientRects().length > 0;
+    if (e.key === 'Tab' && mobileOpen) trapMobileFocus(e);
     if (e.key !== 'Escape') return;
+    var group = doc.activeElement && doc.activeElement.closest('.st-group');
+    if (group && openLabel) {
+      restoringFocus = true;
+      group.querySelector('.st-trigger').focus();
+      restoringFocus = false;
+    }
     setOpen(null);
-    if (burger.getAttribute('aria-expanded') === 'true') setMobile(false);
+    if (mobileOpen) {
+      burger.focus();
+      setMobile(false);
+    }
   });
 
   var docsBar = doc.querySelector('.docs-bar');
@@ -188,8 +221,8 @@
   function updateTone() {
     toneFrame = 0;
     if (doc.hidden) return;
-    var t = sampleTone();
-    if (t === null || t === tone) { pendingTone = null; return; }
+    var t = sampleTone() || currentTheme();
+    if (t === tone) { pendingTone = null; return; }
     if (tone === null || pendingTone === t) {
       tone = t;
       pendingTone = null;
@@ -269,8 +302,8 @@
     });
     mark.addEventListener('pointermove', follow);
     mark.addEventListener('pointerleave', function () {
-      if (!canHover()) return;
       hovering = false;
+      if (!canHover()) return;
       resetPos();
       restart = true;
       glow.classList.add('on');
