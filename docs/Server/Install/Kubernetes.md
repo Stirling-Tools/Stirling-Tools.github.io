@@ -15,13 +15,23 @@ helm repo update
 helm install stirling-pdf stirling-pdf/stirling-pdf-chart --namespace stirling-pdf --create-namespace -f values.yaml
 ```
 
+## Choose a setup
+
+| You are | Setup | Pods | Start from |
+|---|---|---|---|
+| One team or a small office | [One pod](#valuesyaml) with a volume | 1 | [single-node.yaml](https://github.com/Stirling-Tools/Stirling-PDF-chart/blob/main/charts/stirling-pdf/examples/single-node.yaml) |
+| A company that can't stop for updates | [Cluster](#clustering) | 2 | [multi-node.yaml](https://github.com/Stirling-Tools/Stirling-PDF-chart/blob/main/charts/stirling-pdf/examples/multi-node.yaml) |
+| A large company with changing load | [Cluster that scales itself](#large-deployments) | 2 to 8 | [enterprise.yaml](https://github.com/Stirling-Tools/Stirling-PDF-chart/blob/main/charts/stirling-pdf/examples/enterprise.yaml) |
+
+One large pod serves many people, so start with one unless you need to stay up during updates or when a machine fails. For CPU and memory, see [Sizing](../Operations/Performance.md#sizing).
+
 ## values.yaml
 
-Put your overrides in `values.yaml`. The chart's [default values.yaml](https://github.com/Stirling-Tools/Stirling-PDF-chart/blob/main/charts/stirling-pdf/values.yaml) lists every option with comments, and its [examples](https://github.com/Stirling-Tools/Stirling-PDF-chart/tree/main/charts/stirling-pdf/examples) cover a single node and a cluster.
+Put your overrides in `values.yaml`. The chart's [default values.yaml](https://github.com/Stirling-Tools/Stirling-PDF-chart/blob/main/charts/stirling-pdf/values.yaml) lists every option with comments, and its [examples](https://github.com/Stirling-Tools/Stirling-PDF-chart/tree/main/charts/stirling-pdf/examples) cover each setup above.
 
 ```yaml
 image:
-  tag: "3.2.0"
+  tag: "3.6.3"
 
 persistence:
   enabled: true
@@ -67,6 +77,58 @@ envs:
         name: stirling-sso
         key: client-secret
 ```
+
+## Private certificates
+
+If PostgreSQL, Valkey, S3 or your sign-in provider uses a certificate from your company's own CA, put the CA certificate in a Secret:
+
+```bash
+kubectl create secret generic company-ca --namespace stirling-pdf --from-file=ca.crt
+```
+
+```yaml
+trustedCertificates:
+  existingSecret: company-ca
+```
+
+For PostgreSQL, also set `externalDatabase.jdbcUrl`, ending in `?sslmode=verify-full&sslfactory=org.postgresql.ssl.DefaultJavaSSLFactory`.
+
+## Locked-down clusters
+
+The chart runs on OpenShift as it is. For clusters that enforce the `restricted` Pod Security Standard, add:
+
+```yaml
+securityContext:
+  enabled: true
+  runAsNonRoot: true
+  runAsUser: 1000
+  runAsGroup: 1000
+  fsGroup: 1000
+  seccompProfile:
+    type: RuntimeDefault
+
+containerSecurityContext:
+  allowPrivilegeEscalation: false
+  capabilities:
+    drop: [ALL]
+```
+
+## AI engine
+
+The chart can run the [AI engine](../AI/Run-the-AI-Engine.md) in its own pod. Create a Secret with a long random shared secret and your provider keys:
+
+```bash
+kubectl create secret generic stirling-ai --namespace stirling-pdf --from-literal=STIRLING_ENGINE_SHARED_SECRET=<random-string> --from-literal=ANTHROPIC_API_KEY=<key> --from-literal=VOYAGE_API_KEY=<key>
+```
+
+```yaml
+engine:
+  enabled: true
+  existingSecret: stirling-ai
+```
+
+- **Other providers:** set the engine's environment variables in `engine.envs`. See [Model providers](../AI/Model-Providers.md).
+- **Storage:** the engine keeps indexed documents and AI settings saved in the admin UI on its own volume. Leave `engine.persistence` on.
 
 ## Clustering
 
@@ -121,9 +183,9 @@ resources:
 
 Install it with the `helm install` command at the top of this page.
 
-- **Autoscaling:** replace `replicaCount` with `autoscaling.enabled: true`.
 - **PostgreSQL:** the database and user default to `stirling`. For options such as `?sslmode=require`, set `externalDatabase.jdbcUrl` instead of `host`.
 - **Valkey TLS:** set `externalValkey.tls: true`.
+- **Valkey Sentinel or Cluster:** set `externalValkey.mode` to `sentinel` or `cluster` and list the servers in `externalValkey.nodes`. For Sentinel, also set `sentinelMaster`.
 - **S3 on AWS:** remove `existingSecret` to use the pod's IAM role (IRSA).
 - **MinIO, SeaweedFS or another in-cluster S3:** also set `endpoint`, `pathStyleAccess: true` and `allowPrivateEndpoints: true`.
 
@@ -135,10 +197,39 @@ Install it with the `helm install` command at the top of this page.
 - **S3:** short-lived job files any pod can serve, and files users save on the server.
 - **Shared keys:** the encryption keys every pod shares. The chart generates them once and keeps them in the `stirling-pdf-stirling-pdf-chart-keys` Secret.
 
+### Large deployments
+
+These settings add pods when they are busy and keep the service up when a machine fails. They need a metrics server in the cluster.
+
+```yaml
+autoscaling:
+  enabled: true
+  minReplicas: 2
+  maxReplicas: 8
+  targetCPUUtilizationPercentage: 70
+
+podDisruptionBudget:
+  enabled: true
+
+topologySpreadConstraints:
+  - maxSkew: 1
+    topologyKey: kubernetes.io/hostname
+    whenUnsatisfiable: ScheduleAnyway
+    labelSelector:
+      matchLabels:
+        app.kubernetes.io/name: stirling-pdf-chart
+        app.kubernetes.io/instance: stirling-pdf
+```
+
+- **PostgreSQL connections:** each pod opens up to 10, and an update briefly runs extra pods. For 8 pods, raise PostgreSQL's `max_connections` from its default of 100 to 150 or more.
+- **First install:** start with 1 or 2 pods so one of them can create the database tables, then scale up.
+- **Valkey:** use Sentinel or Cluster mode, so losing one Valkey server doesn't stop new pods from starting.
+
 ### Before going live
 
+- Give running jobs time to finish when a pod is replaced. The [cluster examples](https://github.com/Stirling-Tools/Stirling-PDF-chart/tree/main/charts/stirling-pdf/examples) allow 2 minutes. If your jobs run longer, raise `deployment.preStopSleepSeconds`, and keep `deployment.terminationGracePeriodSeconds` 60 above it.
 - Add an S3 lifecycle rule that deletes objects under `transient/` only, after a day.
-- The chart turns on sticky sessions for Traefik and ingress-nginx. For any other load balancer or Gateway, turn on cookie-based session affinity yourself.
+- The chart turns on sticky sessions for Traefik and ingress-nginx. For any other load balancer or Gateway, turn on cookie-based session affinity yourself. Scripts that use `?async=true` must send the cookie back too.
 - Back up the `stirling-pdf-stirling-pdf-chart-keys` Secret. For `helm template` or GitOps, create your own with the keys `credential-encryption-key` (`openssl rand -base64 32`), `automatically-generated-key` and `automatically-generated-uuid` (any UUIDs), and set `sharedKeys.existingSecret`.
 - Change settings through `envs`. See [Change settings](#change-settings).
 - Leave `persistence` off.
@@ -152,19 +243,7 @@ helm repo update
 helm upgrade stirling-pdf stirling-pdf/stirling-pdf-chart --namespace stirling-pdf -f values.yaml
 ```
 
-<details>
-<summary>Upgrading from chart 3.x</summary>
-
-- Pass your values file with `-f`, or use `--reset-then-reuse-values`. `--reuse-values` fails.
-- Chart 4 mounts the volume at `/configs` itself. If your `values.yaml` mounts `storage-volume` at `/configs` and `/storage` with `deployment.extraVolumeMounts`, keep those mounts and add this to `envs`:
-
-```yaml
-envs:
-  - name: STORAGE_LOCAL_BASEPATH
-    value: /storage
-```
-
-</details>
+If you change a Secret you created yourself, restart the pods to load it: `kubectl rollout restart deployment/stirling-pdf-stirling-pdf-chart --namespace stirling-pdf`. For the AI engine's Secret, also restart `deployment/stirling-pdf-stirling-pdf-chart-engine`.
 
 <details>
 <summary>Upgrading when you use the latest tag</summary>

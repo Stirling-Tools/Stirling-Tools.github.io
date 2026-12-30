@@ -66,7 +66,7 @@ Operations live at `/api/v1/<category>/<operation>`, for example `/api/v1/misc/c
 - Some operations exist only in the API: decompressing a PDF's streams (`/api/v1/misc/decompress-pdf`) and the `normalize` option of `/api/v1/misc/compress-pdf`.
 - File storage and sharing (`/api/v1/storage/...`) is in Swagger UI and `/v1/api-docs`, but not in the Processing API reference. On a self-hosted server it needs login ([File storage and sharing](../Server/Storage/File-Storage.md)).
 - `GET /api/v1/info/status` is a health check that needs no key. On a self-hosted server, the uptime and request-count endpoints are listed in [Usage monitoring](../Server/Operations/Usage-Monitoring.md).
-- Add `?async=true` to a tool call to get a job ID back instead of the file. Poll `GET /api/v1/general/job/{jobId}`, then download the output from `GET /api/v1/general/job/{jobId}/result`.
+- Add `?async=true` to a tool call to get a job ID back instead of the file. Poll `GET /api/v1/general/job/{jobId}`, then download the output from `GET /api/v1/general/job/{jobId}/result`. If the server is a [cluster](../Server/Operations/Clustering.md), keep the cookies from the first response and send them with these requests.
 - To run several tools in one request, use the [Pipeline API](./Pipeline-API.md). To let an AI assistant call the tools, use the [MCP server](../MCP/MCP.md).
 
 ## Examples
