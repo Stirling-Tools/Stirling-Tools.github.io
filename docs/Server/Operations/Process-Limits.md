@@ -14,6 +14,8 @@ Office conversions and tools that run external programs, such as Tesseract or Gh
 
 Change them under **Settings → Server → Advanced → Process Executor Limits**, or under `processExecutor` in `settings.yml`. A value of `0` or less uses the default. Restart Stirling PDF after editing the file.
 
+Up to version 3.6.3, only the Office and Tesseract settings take effect. The others always use their defaults.
+
 ## Session limits
 
 | Setting | Default | Used for |

@@ -13,6 +13,7 @@ Run more than one Stirling PDF node behind a load balancer.
 
 - A Team or Enterprise licence.
 - Shared by every node: one [external database](../Storage/Database.md), one Valkey (or Redis) server, an S3-compatible bucket for job results, and a load balancer with session affinity. Persistent uploads must use S3 or database [file storage](../Storage/File-Storage.md).
+- Enough database connections: each node opens up to 10. Count the extra nodes that run during an update too.
 - Valkey running with `maxmemory-policy noeviction`. Any eviction policy can drop live locks and node registrations.
 - The same secrets on every node:
   - `STIRLING_CREDENTIAL_ENCRYPTION_KEY`, a base64 256-bit key made once with `openssl rand -base64 32`. A clustered node refuses to start without it. See [Processor server settings](../Automation/Processor-Settings.md#credential-encryption-key).
@@ -70,6 +71,6 @@ Two deployments sharing one standalone Valkey need different database indexes in
 
 ## Limits
 
-- Job results live on the node that ran the job. A request for them on another node returns HTTP 410, which is why session affinity is required.
+- Job results live on the node that ran the job. A request for them on another node returns HTTP 410, which is why session affinity is required. API clients that poll jobs must keep and send the load balancer's cookie.
 - Per-user rate limits are counted once across the whole cluster, through Valkey.
 - Pause Processor work before restarting a node. A restart interrupts documents that Processor is handling across the cluster.
