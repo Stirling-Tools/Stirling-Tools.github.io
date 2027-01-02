@@ -31,7 +31,7 @@ If you installed with a package manager, you can also update with it:
 
 ```bash
 winget upgrade StirlingTools.StirlingPDF   # Windows
-brew upgrade --cask stirling-tools/stirling-pdf/stirling-pdf   # macOS
+brew upgrade --cask stirling-pdf           # macOS
 paru -Syu                                  # Arch Linux (AUR)
 ```
 
@@ -83,7 +83,10 @@ Open Windows **Settings → Apps → Installed apps**, find **Stirling PDF** and
 </TabItem>
 <TabItem value="macos" label="macOS">
 
-Quit the app and drag **Stirling PDF** from **Applications** to the **Trash**. With Homebrew, run `brew uninstall --cask stirling-tools/stirling-pdf/stirling-pdf`.
+Quit **Stirling PDF**, then follow the steps for your installation method.
+
+- **Homebrew** — Run `brew uninstall --cask stirling-pdf`.
+- **DMG** — Drag **Stirling PDF** from **Applications** to the **Trash**.
 
 </TabItem>
 <TabItem value="linux" label="Linux">
