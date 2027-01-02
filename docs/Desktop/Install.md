@@ -54,8 +54,9 @@ If macOS blocks the app, open **System Settings → Privacy & Security**, select
 
 **Homebrew**
 
+The [Homebrew cask](https://formulae.brew.sh/cask/stirling-pdf) downloads the app directly from Stirling PDF's GitHub releases.
+
 ```bash
-brew tap stirling-tools/stirling-pdf
 brew install --cask stirling-pdf
 ```
 
